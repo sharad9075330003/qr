@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>गजानन सेल्स - Gajanan Sales</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #e84518;
+      --primary-dark: #c1310a;
+      --text-muted: #666666;
+      --badge-bg: #fff0eb;
+      --badge-border: #ffd8cc;
+      --badge-text: #d33c16;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top right, #ffefe6, #fde2d4, #f4f6f9);
+      padding: 32px 16px;
+      color: #333;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Common Main Brand Header */
+    .main-brand-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand-img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .tagline {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tagline span {
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--badge-border);
+      box-shadow: 0 2px 5px rgba(232, 69, 24, 0.08);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      width: 100%;
+    }
+
+    .smart-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 15px 35px rgba(227, 43, 27, 0.08), 0 5px 15px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      margin-bottom: 8px;
+    }
+
+    .branch-badge {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      padding: 7px 20px;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(232, 69, 24, 0.25);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--badge-border), transparent);
+      margin: 16px auto;
+      width: 85%;
+    }
+
+    .links-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+      will-change: transform;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-link .left-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-link i.main-icon {
+      font-size: 18px;
+      width: 22px;
+      text-align: center;
+    }
+
+    .btn-link .arrow-icon {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .btn-save    { background: linear-gradient(135deg, #e65100, #ff8f00); }
+    .btn-review  { background: linear-gradient(135deg, #4285f4, #34a853); }
+    .btn-wa      { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .btn-group   { background: linear-gradient(135deg, #075e54, #128c7e); }
+    .btn-ig      { background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    .btn-fb      { background: linear-gradient(135deg, #1877f2, #0d5ec4); }
+
+    .main-footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="main-wrapper">
+    
+    <header class="main-brand-header">
+      <img src="lettering.jpg" alt="गजानन सेल्स" class="brand-img" loading="eager">
+      <div class="tagline">
+        <span>मोबाईल</span>
+        <span>इलेक्ट्रॉनिक्स</span>
+        <span>फर्निचर</span>
+        <span>भांडी</span>
+      </div>
+    </header>
+
+    <section class="cards-grid">
+
+      <article class="smart-card">
+        <header class="card-header">
+          <div class="branch-badge">📍 TEMBHURNI BRANCH</div>
+        </header>
+
+        <div class="divider" role="separator"></div>
+
+        <nav class="links-container" aria-label="Tembhurni Links">
+          <a class="btn-link btn-save" href="javascript:void(0)" onclick="downloadVCard('Gajanan Sales (Tembhurni)', '+919764075225', 'Tembhurni')">
+            <span class="left-content">
+              <i class="fa-solid fa-address-card main-icon" aria-hidden="true"></i>
+              <span>Save Contact</span>
+            </span>
+            <i class="fa-solid fa-download arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-review" href="https://share.google/jjofVC33hkLVSh0WB" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-google main-icon" aria-hidden="true"></i>
+              <span>Google Review</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-wa" href="https://wa.me/919764075225?text=Hi" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-whatsapp main-icon" aria-hidden="true"></i>
+              <span>WhatsApp Chat</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-group" href="https://chat.whatsapp.com/CfHQYPCCbsELhz1wrSnpfL" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-solid fa-users main-icon" aria-hidden="true"></i>
+              <span>WhatsApp Group</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-ig" href="https://www.instagram.com/gajanan_sales_3" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-instagram main-icon" aria-hidden="true"></i>
+              <span>Instagram Page</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-fb" href="https://www.facebook.com/shrigajanansales/" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-facebook-f main-icon" aria-hidden="true"></i>
+              <span>Facebook Page</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </article>
+
+      <article class="smart-card">
+        <header class="card-header">
+          <div class="branch-badge">📍 KURDUWADI BRANCH</div>
+        </header>
+
+        <div class="divider" role="separator"></div>
+
+        <nav class="links-container" aria-label="Kurduwadi Links">
+          <a class="btn-link btn-save" href="javascript:void(0)" onclick="downloadVCard('Gajanan Sales (Kurduwadi)', '+919860075225', 'Kurduwadi')">
+            <span class="left-content">
+              <i class="fa-solid fa-address-card main-icon" aria-hidden="true"></i>
+              <span>Save Contact</span>
+            </span>
+            <i class="fa-solid fa-download arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-review" href="https://share.google/1WSNcQGzne2XmfgDN" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-google main-icon" aria-hidden="true"></i>
+              <span>Google Review</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-wa" href="https://wa.me/919860075225?text=Hi" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-whatsapp main-icon" aria-hidden="true"></i>
+              <span>WhatsApp Chat</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-group" href="https://chat.whatsapp.com/LY2oMR1Ai4sEzotUfVzCZe" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-solid fa-users main-icon" aria-hidden="true"></i>
+              <span>WhatsApp Group</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-ig" href="https://www.instagram.com/gajanan_sales" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-instagram main-icon" aria-hidden="true"></i>
+              <span>Instagram Page</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-fb" href="https://www.facebook.com/shrigajanansales/" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-facebook-f main-icon" aria-hidden="true"></i>
+              <span>Facebook Page</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </article>
+
+      <article class="smart-card">
+        <header class="card-header">
+          <div class="branch-badge">📍 POST ROAD BRANCH</div>
+        </header>
+
+        <div class="divider" role="separator"></div>
+
+        <nav class="links-container" aria-label="Post Road Links">
+          <a class="btn-link btn-save" href="javascript:void(0)" onclick="downloadVCard('Gajanan Sales (Post Road)', '+919860075225', 'Post Road')">
+            <span class="left-content">
+              <i class="fa-solid fa-address-card main-icon" aria-hidden="true"></i>
+              <span>Save Contact</span>
+            </span>
+            <i class="fa-solid fa-download arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-review" href="https://share.google/dqoNViuBij2gUWJ0I" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-google main-icon" aria-hidden="true"></i>
+              <span>Google Review</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-wa" href="https://wa.me/919860075225?text=Hi" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-whatsapp main-icon" aria-hidden="true"></i>
+              <span>WhatsApp Chat</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-group" href="https://chat.whatsapp.com/LY2oMR1Ai4sEzotUfVzCZe" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-solid fa-users main-icon" aria-hidden="true"></i>
+              <span>WhatsApp Group</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-ig" href="https://www.instagram.com/gajanan_sales" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-instagram main-icon" aria-hidden="true"></i>
+              <span>Instagram Page</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+
+          <a class="btn-link btn-fb" href="https://www.facebook.com/shrigajanansales/" target="_blank" rel="noopener noreferrer">
+            <span class="left-content">
+              <i class="fa-brands fa-facebook-f main-icon" aria-hidden="true"></i>
+              <span>Facebook Page</span>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </article>
+
+    </section>
+
+    <footer class="main-footer">
+      © गजानन सेल्स 9860075225
+    </footer>
+
+  </main>
+
+  <script>
+    function downloadVCard(name, phone, branch) {
+      const vcard = 
+`BEGIN:VCARD
+VERSION:3.0
+FN:${name}
+ORG:Gajanan Sales
+TITLE:Branch Office (${branch})
+TEL;TYPE=CELL,VOICE:${phone}
+NOTE:Mobile, Electronics, Furniture, Utensils
+END:VCARD`;
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${name}.vcf`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+
+</body>
+</html>
