@@ -67,6 +67,9 @@
     .cell-input { width: 34px; text-align: center; padding: 2px; border: none; background: transparent; font-weight: 700; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .hidden { display: none !important; }
+    .local-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+    .local-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px; text-align: center; background: #f8fafc; font-size: 11px; }
+    .local-card img { width: 100%; height: 100px; object-fit: cover; border-radius: 6px; margin-bottom: 4px; }
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15,23,42,0.55);
       display: flex; align-items: center; justify-content: center; z-index: 100; padding: 14px;
@@ -178,10 +181,10 @@
   </div>
 
   <div id="tabLeaves" class="card hidden">
-    <h3>सुट्टीची मंजुरी (Main HR)</h3>
+    <h3>सुट्टीची मंजुरी (Main HR) — Manager Reject Reason सह</h3>
     <div style="overflow-x:auto;">
       <table class="sheet" id="hrLeaveTable">
-        <thead><tr><th>नाव</th><th>कालावधी</th><th>Week Off तपशील</th><th>Swap</th><th>कव्हरेज (Cover)</th><th>कारण</th><th>Mgr</th><th>HR</th><th>स्थिती</th><th>कृती</th></tr></thead>
+        <thead><tr><th>नाव</th><th>कालावधी</th><th>Week Off तपशील</th><th>Swap</th><th>कव्हरेज</th><th>कारण</th><th>Manager निर्णय व कारण</th><th>HR</th><th>अंतिम स्थिती</th><th>कृती</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -203,7 +206,7 @@
       <select id="deleteDays"><option value="30">30 दिवसांपेक्षा जुने</option><option value="60" selected>60 दिवसांपेक्षा जुने</option><option value="90">90 दिवसांपेक्षा जुने</option></select>
       <button class="danger" onclick="triggerDeleteOld()">Delete Old Photos</button>
     </div>
-    <table class="sheet" id="selfieTable"><thead><tr><th>तारीख</th><th>वेळ</th><th>नाव</th><th>Branch</th><th>Size</th><th>फोटो</th></tr></thead><tbody></tbody></table>
+    <table class="sheet" id="selfieTable"><thead><tr><th>तारीख</th><th>वेळ</th><th>नाव</th><th>Branch</th><th>स्थिती</th><th>Size</th><th>फोटो</th></tr></thead><tbody></tbody></table>
   </div>
 
   <div id="tabSalary" class="card hidden">
@@ -236,7 +239,7 @@
     <h3>ब्रांच मॅनेजर - सुट्टी मंजुरी</h3>
     <div style="overflow-x:auto;">
       <table class="sheet" id="mgrLeaveTable">
-        <thead><tr><th>नाव</th><th>कालावधी</th><th>Week Off तपशील</th><th>Swap</th><th>कव्हरेज (Cover)</th><th>कारण</th><th>स्थिती</th><th>कृती</th></tr></thead>
+        <thead><tr><th>नाव</th><th>कालावधी</th><th>Week Off तपशील</th><th>Swap</th><th>कव्हरेज</th><th>कारण</th><th>स्थिती</th><th>कृती</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -253,12 +256,13 @@
 <!-- STAFF VIEW -->
 <div id="staffView" class="container hidden">
   <div class="card">
-    <h3>1. सेल्फी हजेरी (Auto-Compress ~30–50 KB)</h3>
+    <h3>1. सेल्फी हजेरी (Auto-Compress + तुमच्या डिव्हाइसवर १० दिवस सेव्ह)</h3>
     <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
       <input type="file" id="selfieInput" accept="image/*" capture="user">
       <button class="ok" onclick="compressAndUploadSelfie()">सेल्फी अपलोड करून हजेरी लावा</button>
     </div>
     <p id="selfieMsg" style="font-size:13px; font-weight:600;"></p>
+    <div id="localSelfieGallery" class="local-gallery"></div>
   </div>
 
   <div class="card">
@@ -282,7 +286,7 @@
     </div>
     <div style="overflow-x:auto; margin-top:10px;">
       <table class="sheet" id="staffLeaveTable">
-        <thead><tr><th>कालावधी</th><th>Swap</th><th>कारण</th><th>Manager</th><th>HR</th><th>अंतिम स्थिती</th></tr></thead>
+        <thead><tr><th>कालावधी</th><th>Swap</th><th>कारण</th><th>Manager (कारणसह)</th><th>HR</th><th>अंतिम स्थिती</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -305,6 +309,7 @@
       <input type="month" id="staffMonth"><button onclick="loadStaffData()">रिपोर्ट पहा</button>
     </div>
     <div id="staffSummary"></div>
+    <div id="staffDailyGrid" style="overflow-x:auto; margin-top:12px;"></div>
   </div>
 </div>
 
@@ -319,7 +324,7 @@
 
 <script>
   // ▼▼▼ TUMCHI APPS SCRIPT WEB APP URL ITHE PASTE KARA ▼▼▼
-  const API_URL = "TUMCHI_APPS_SCRIPT_WEB_APP_URL";
+  const API_URL = "https://script.google.com/macros/s/AKfycbywZORtfUmTMgeomMmRM0f5ml5BchTwIwvx4dNvC2B5mU9iZ28CD7jdNk45CkIU0X6S/exec";
 
   let currentUser = null, currentData = null, allEmployeesList = [];
   const isoDate = new Date().toISOString().split('T')[0];
@@ -373,6 +378,7 @@
       document.getElementById('staffView').classList.remove('hidden');
       document.getElementById('permWitness').innerHTML = allEmployeesList
         .filter(e => e.empId !== res.empId).map(e => `<option value="${e.name}">${e.name}</option>`).join('');
+      renderLocalSelfies();
       loadStaffData(); loadLeaves('Staff'); loadPhotoPerms('Staff');
     }
   }
@@ -388,7 +394,61 @@
     if (id === 'tabSalary') renderSalaryTable();
   }
 
-  // --- LEAVE CONFLICT POP-UP ---
+  // --- LOCAL DEVICE SELFIE CACHE (10 DAYS) ---
+  function saveSelfieLocally(empId, entry) {
+    try {
+      const key = 'gs_selfies_' + empId;
+      let arr = JSON.parse(localStorage.getItem(key) || '[]');
+      arr.unshift(entry);
+      const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 10);
+      const cutoffStr = cutoff.toISOString().split('T')[0];
+      arr = arr.filter(x => x.date >= cutoffStr).slice(0, 10);
+      localStorage.setItem(key, JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  function renderLocalSelfies() {
+    if (!currentUser) return;
+    const key = 'gs_selfies_' + currentUser.empId;
+    const arr = JSON.parse(localStorage.getItem(key) || '[]');
+    const el = document.getElementById('localSelfieGallery');
+    if (!arr.length) { el.innerHTML = '<small style="color:#64748b;">अद्याप या डिव्हाइसवर सेल्फी सेव्ह नाही.</small>'; return; }
+    el.innerHTML = arr.map(s => `
+      <div class="local-card">
+        <img src="${s.dataUrl}" alt="selfie">
+        <div><b>${s.date}</b></div>
+        <div>${s.time}</div>
+        <div style="color:${s.status.includes('On Time')?'#166534':'#991b1b'}; font-weight:700;">${s.status}</div>
+      </div>`).join('');
+  }
+
+  function compressAndUploadSelfie() {
+    const fileInput = document.getElementById('selfieInput');
+    if (!fileInput.files.length) return alert('कृपया आधी सेल्फी निवडा किंवा काढा!');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = async () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 500 / img.width);
+        canvas.width = img.width * scale; canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.45);
+        const res = await apiCall({ action: 'uploadSelfie', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, base64Data: dataUrl });
+        document.getElementById('selfieMsg').innerText = res.message;
+        document.getElementById('selfieMsg').style.color = res.success ? '#16a34a' : '#dc2626';
+        if (res.success) {
+          saveSelfieLocally(currentUser.empId, { date: res.date, time: res.time, status: res.statusLabel, dataUrl });
+          renderLocalSelfies();
+          loadStaffData();
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(fileInput.files[0]);
+  }
+
+  // --- LEAVE CONFLICT POP-UP & SUBMIT ---
   async function openConflictPopup() {
     const f = document.getElementById('reqFromDate').value;
     const t = document.getElementById('reqToDate').value || f;
@@ -409,12 +469,10 @@
       </div>`;
     });
     document.getElementById('conflictDetails').innerHTML = html;
-
     const coverOpts = Array.from(coverSet);
     document.getElementById('coverStaffSelect').innerHTML = coverOpts.length
       ? coverOpts.map(n => `<option value="${n}">${n}</option>`).join('')
       : `<option value="None">कोणताही Week Off नाही</option>`;
-
     document.getElementById('conflictModal').classList.remove('hidden');
   }
 
@@ -451,7 +509,14 @@
 
     if (role === 'Staff') {
       document.querySelector('#staffLeaveTable tbody').innerHTML = list.length
-        ? list.map(l => `<tr><td>${l.fromDate}${l.fromDate!==l.toDate?' ते '+l.toDate:''}</td><td>${l.adjustWeekOff==='YES'?'Swap: '+l.swapWorkDate:'-'}</td><td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td><td>${statusBadge(l.hrStatus)}</td><td>${statusBadge(l.finalStatus)}</td></tr>`).join('')
+        ? list.map(l => `<tr>
+            <td>${l.fromDate}${l.fromDate!==l.toDate?' ते '+l.toDate:''}</td>
+            <td>${l.adjustWeekOff==='YES'?'Swap: '+l.swapWorkDate:'-'}</td>
+            <td>${l.reason}</td>
+            <td>${statusBadge(l.managerStatus)}${l.managerReason?`<br><small style="color:#991b1b;">${l.managerReason}</small>`:''}</td>
+            <td>${statusBadge(l.hrStatus)}</td>
+            <td>${statusBadge(l.finalStatus)}</td>
+          </tr>`).join('')
         : '<tr><td colspan="6">अद्याप कोणतीही विनंती नाही.</td></tr>';
     } else if (role === 'Manager') {
       document.querySelector('#mgrLeaveTable tbody').innerHTML = list.length
@@ -460,7 +525,8 @@
             <td style="font-size:11px; text-align:left;">${l.dayDetails.join('<br>')}</td>
             <td>${l.adjustWeekOff==='YES'?'Swap: '+l.swapWorkDate:'-'}</td>
             <td style="font-size:11px;">${l.coverStaff || '-'}<br><b>${l.coverStatus}</b></td>
-            <td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td>
+            <td>${l.reason}</td>
+            <td>${statusBadge(l.managerStatus)}${l.managerReason?`<br><small>${l.managerReason}</small>`:''}</td>
             <td>${l.managerStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Manager','Approved')">Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Manager','Rejected')">Reject</button>`:'Done'}</td>
           </tr>`).join('')
         : '<tr><td colspan="8">कोणतीही विनंती नाही.</td></tr>';
@@ -471,31 +537,36 @@
             <td style="font-size:11px; text-align:left;">${l.dayDetails.join('<br>')}</td>
             <td>${l.adjustWeekOff==='YES'?'Swap: '+l.swapWorkDate:'-'}</td>
             <td style="font-size:11px;">${l.coverStaff || '-'}<br><b>${l.coverStatus}</b></td>
-            <td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td><td>${statusBadge(l.hrStatus)}</td><td>${statusBadge(l.finalStatus)}</td>
-            <td>${l.managerStatus==='Approved'&&l.hrStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Admin','Approved')">HR Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>`:'-'}</td>
+            <td>${l.reason}</td>
+            <td>${statusBadge(l.managerStatus)}${l.managerReason?`<br><small style="color:#991b1b;">कारण: ${l.managerReason}</small>`:''}</td>
+            <td>${statusBadge(l.hrStatus)}</td>
+            <td>${statusBadge(l.finalStatus)}</td>
+            <td>${l.hrStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Admin','Approved')">HR Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>`:'-'}</td>
           </tr>`).join('')
         : '<tr><td colspan="10">कोणतीही विनंती नाही.</td></tr>';
     }
   }
 
   async function actLeave(reqId, role, decision) {
-    const res = await apiCall({ action: 'processLeave', reqId, role, decision });
+    let reason = '';
+    if (decision === 'Rejected') {
+      reason = prompt('नामंजूर (Reject) करण्याचे कारण लिहा:');
+      if (!reason || !reason.trim()) return alert('Reject करण्यासाठी कारण लिहिणे आवश्यक आहे!');
+    }
+    const res = await apiCall({ action: 'processLeave', reqId, role, decision, reason });
     alert(res.message);
     if (res.openWA && res.waText) window.open('https://wa.me/?text=' + encodeURIComponent(res.waText), '_blank');
     loadLeaves(role);
     if (role === 'Admin') loadGridData();
   }
 
-  // --- PHOTO PERMISSION ---
   async function submitPhotoPerm() {
     const res = await apiCall({
       action: 'submitPhotoPerm', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch,
       date: document.getElementById('permDate').value, witnessName: document.getElementById('permWitness').value,
       reason: document.getElementById('permReason').value
     });
-    alert(res.message);
-    document.getElementById('permReason').value = '';
-    loadPhotoPerms('Staff');
+    alert(res.message); document.getElementById('permReason').value = ''; loadPhotoPerms('Staff');
   }
 
   async function loadPhotoPerms(role) {
@@ -517,12 +588,9 @@
 
   async function actPhotoPerm(permId, decision, role) {
     const res = await apiCall({ action: 'processPhotoPerm', permId, decision });
-    alert(res.message);
-    loadPhotoPerms(role);
-    if (role === 'Admin') loadGridData();
+    alert(res.message); loadPhotoPerms(role); if (role === 'Admin') loadGridData();
   }
 
-  // --- LATE MESSAGE, SELFIE, GRID, SALARY ---
   async function sendLateInfo() {
     const res = await apiCall({ action: 'submitLate', empId: currentUser.empId, name: currentUser.name });
     document.getElementById('lateMsg').innerText = res.message;
@@ -530,33 +598,12 @@
     if (res.success && res.waText) window.open('https://wa.me/?text=' + encodeURIComponent(res.waText), '_blank');
   }
 
-  function compressAndUploadSelfie() {
-    const fileInput = document.getElementById('selfieInput');
-    if (!fileInput.files.length) return alert('कृपया आधी सेल्फी निवडा किंवा काढा!');
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = async () => {
-        const canvas = document.createElement('canvas');
-        const scale = Math.min(1, 500 / img.width);
-        canvas.width = img.width * scale; canvas.height = img.height * scale;
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        const res = await apiCall({ action: 'uploadSelfie', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, base64Data: canvas.toDataURL('image/jpeg', 0.45) });
-        document.getElementById('selfieMsg').innerText = res.message;
-        document.getElementById('selfieMsg').style.color = res.success ? '#16a34a' : '#dc2626';
-        loadStaffData();
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(fileInput.files[0]);
-  }
-
   async function loadSelfieLogs() {
-    const res = await apiCall({ action: 'getSelfies', dateFilter: document.getElementById('selfieFilterDate').value });
+    const res = await apiCall({ action: 'getSelfies', dateFilter: document.getElementById('selfieFilterDate').value, empIdFilter: '' });
     if (!res.success) return;
     document.querySelector('#selfieTable tbody').innerHTML = res.data.length
-      ? res.data.map(s => `<tr><td>${s.date}</td><td>${s.time}</td><td>${s.name}</td><td>${s.branch}</td><td>${s.sizeKB} KB</td><td><a href="${s.url}" target="_blank">पहा</a></td></tr>`).join('')
-      : '<tr><td colspan="6">या तारखेचे फोटो नाहीत.</td></tr>';
+      ? res.data.map(s => `<tr><td>${s.date}</td><td>${s.time}</td><td>${s.name}</td><td>${s.branch}</td><td><b>${s.status}</b></td><td>${s.sizeKB} KB</td><td><a href="${s.url}" target="_blank">पहा</a></td></tr>`).join('')
+      : '<tr><td colspan="7">या तारखेचे फोटो नाहीत.</td></tr>';
   }
 
   async function triggerDeleteOld() {
@@ -643,6 +690,15 @@
       <p><b>Base:</b> ₹${r.baseSalary} | <b style="color:#dc2626;">Absent Cut:</b> -₹${r.absentCut} | <b style="color:#dc2626;">दंड:</b> -₹${r.totalFine} | <b style="color:#16a34a;">Incentive:</b> +₹${r.incentive}</p>
       <h3 style="color:#ea580c; border:none;">Net पगार: ₹${r.netSalary}</h3><ul>${fines}</ul>
       <button onclick="openSlip(0)">Salary Slip डाउनलोड करा</button>`;
+
+    // रोजची 1 ते 31 हजेरी पट्टी
+    let h = `<table class="sheet"><thead><tr>`;
+    let b = `<tbody><tr>`;
+    for (let d = 1; d <= currentData.daysInMonth; d++) {
+      h += `<th>${d}</th>`;
+      b += `<td><b>${r.days[d] || '-'}</b></td>`;
+    }
+    document.getElementById('staffDailyGrid').innerHTML = h + `</tr></thead>` + b + `</tr></tbody></table>`;
   }
 
   function openSlip(idx) {
