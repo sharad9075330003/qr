@@ -3,409 +3,645 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>गजानन सेल्स - Gajanan Sales</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <title>Gajanan Sales - Attendance & HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #e84518;
-      --primary-dark: #c1310a;
-      --text-muted: #666666;
-      --badge-bg: #fff0eb;
-      --badge-border: #ffd8cc;
-      --badge-text: #d33c16;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
     }
+    * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      color: #fff;
+      padding: 14px 20px;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      background: radial-gradient(circle at top right, #ffefe6, #fde2d4, #f4f6f9);
-      padding: 32px 16px;
-      color: #333;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .main-wrapper {
-      width: 100%;
-      max-width: 1200px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Common Main Brand Header */
-    .main-brand-header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .brand-img {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 12px;
-    }
-
-    .tagline {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tagline span {
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 4px 12px;
-      border-radius: 20px;
-      border: 1px solid var(--badge-border);
-      box-shadow: 0 2px 5px rgba(232, 69, 24, 0.08);
-    }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-      width: 100%;
-    }
-
-    .smart-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 15px 35px rgba(227, 43, 27, 0.08), 0 5px 15px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-header {
-      margin-bottom: 8px;
-    }
-
-    .branch-badge {
-      display: inline-block;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      padding: 7px 20px;
-      border-radius: 30px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 4px 10px rgba(232, 69, 24, 0.25);
-    }
-
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--badge-border), transparent);
-      margin: 16px auto;
-      width: 85%;
-    }
-
-    .links-container {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .btn-link {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 13px 16px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 600;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-      will-change: transform;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-link:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-    }
-
-    .btn-link .left-content {
-      display: flex;
       align-items: center;
-      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky; top: 0; z-index: 50;
     }
-
-    .btn-link i.main-icon {
-      font-size: 18px;
-      width: 22px;
-      text-align: center;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #fff; color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px;
     }
+    .brand h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand span { font-size: 11px; opacity: 0.9; display: block; }
 
-    .btn-link .arrow-icon {
-      font-size: 12px;
-      opacity: 0.8;
+    .container { max-width: 1200px; margin: 18px auto; padding: 0 14px; }
+    .container.wide { max-width: 98%; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 18px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
+    .card h3 { margin: 0 0 12px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 
-    .btn-save    { background: linear-gradient(135deg, #e65100, #ff8f00); }
-    .btn-review  { background: linear-gradient(135deg, #4285f4, #34a853); }
-    .btn-wa      { background: linear-gradient(135deg, #25d366, #128c7e); }
-    .btn-group   { background: linear-gradient(135deg, #075e54, #128c7e); }
-    .btn-ig      { background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-    .btn-fb      { background: linear-gradient(135deg, #1877f2, #0d5ec4); }
+    /* Buttons & Inputs */
+    button {
+      background: var(--primary); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 13px; transition: 0.15s;
+    }
+    button:hover { background: var(--primary-dark); }
+    button.sec { background: #334155; }
+    button.ok { background: #16a34a; }
+    button.ok:hover { background: #15803d; }
+    button.danger { background: #dc2626; }
+    button.danger:hover { background: #b91c1c; }
+    button.ghost { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); }
+    input, select {
+      padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 13px; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
 
-    .main-footer {
-      margin-top: 36px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 600;
-      letter-spacing: 0.3px;
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #fff; color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Status Badges (Approved = Green, Pending = Amber, Rejected = Red) */
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+    }
+    .badge-approved { background: var(--green-bg); color: var(--green-text); border: 1px solid #86efac; }
+    .badge-pending { background: var(--amber-bg); color: var(--amber-text); border: 1px solid #fcd34d; }
+    .badge-rejected { background: var(--red-bg); color: var(--red-text); border: 1px solid #fca5a5; }
+
+    /* Login Card */
+    .login-wrap { max-width: 390px; margin: 70px auto; }
+    .login-card { padding: 28px; text-align: center; }
+    .login-card h3 { border: none; font-size: 18px; margin-bottom: 4px; }
+    .login-sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .field { text-align: left; margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input { width: 100%; }
+
+    /* Grid Table */
+    .grid-wrap { overflow-x: auto; max-height: 62vh; border: 1px solid #cbd5e1; border-radius: 8px; }
+    table.sheet { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+    table.sheet th, table.sheet td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; white-space: nowrap; }
+    table.sheet thead th { background: #1e293b; color: #fff; position: sticky; top: 0; z-index: 2; font-weight: 600; }
+    .sticky-name { position: sticky; left: 0; z-index: 1; font-weight: 700; text-align: left !important; min-width: 155px; }
+    .row-teal td { background: #e0f2fe; }
+    .row-pink td { background: #fce7f3; }
+    .total-row td { background: #dc2626 !important; color: #fff; font-weight: 700; font-size: 13px; }
+    .cell-input { width: 34px; text-align: center; padding: 2px; border: none; background: transparent; font-weight: 700; font-size: 12px; }
+    .cell-input:focus { background: #fef08a; border-radius: 4px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .hidden { display: none !important; }
+
+    /* Loading Spinner */
+    .loader-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+      display: flex; align-items: center; justify-content: center; z-index: 999;
+    }
+    .spinner-box {
+      background: #fff; padding: 20px 28px; border-radius: 12px;
+      display: flex; align-items: center; gap: 12px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .spinner {
+      width: 24px; height: 24px; border: 3px solid #fed7aa;
+      border-top-color: var(--primary); border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .slip-box { border: 2px solid #0f172a; padding: 20px; background: #fff; max-width: 750px; margin: auto; border-radius: 8px; }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <main class="main-wrapper">
-    
-    <header class="main-brand-header">
-      <img src="lettering.jpg" alt="गजानन सेल्स" class="brand-img" loading="eager">
-      <div class="tagline">
-        <span>मोबाईल</span>
-        <span>इलेक्ट्रॉनिक्स</span>
-        <span>फर्निचर</span>
-        <span>भांडी</span>
-      </div>
-    </header>
+<div id="loader" class="loader-overlay hidden">
+  <div class="spinner-box"><div class="spinner"></div><span>प्रक्रिया सुरू आहे...</span></div>
+</div>
 
-    <section class="cards-grid">
+<div class="header no-print">
+  <div class="brand">
+    <div class="brand-dot">GS</div>
+    <div>
+      <h2>GAJANAN SALES</h2>
+      <span>Attendance, Leave & HR System</span>
+    </div>
+  </div>
+  <div id="userInfo" class="hidden" style="display:flex; align-items:center; gap:10px;">
+    <span id="loggedName" style="font-size:13px; font-weight:600;"></span>
+    <button class="ghost" onclick="location.reload()">Logout</button>
+  </div>
+</div>
 
-      <article class="smart-card">
-        <header class="card-header">
-          <div class="branch-badge">📍 TEMBHURNI BRANCH</div>
-        </header>
+<!-- LOGIN VIEW -->
+<div id="loginView" class="login-wrap">
+  <div class="card login-card">
+    <h3>Welcome Back</h3>
+    <div class="login-sub">Admin, Manager किंवा Staff लॉगिन करा</div>
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="ud. admin / udaycom / rohit">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Password टाका" onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <button onclick="doLogin()" style="width:100%; padding:11px; margin-top:6px;">Login Kara</button>
+    <p id="loginMsg" style="color:#dc2626; font-size:13px; font-weight:600; margin-top:10px;"></p>
+  </div>
+</div>
 
-        <div class="divider" role="separator"></div>
+<!-- ADMIN / HR VIEW -->
+<div id="adminView" class="container wide hidden">
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="showAdminTab('tabGrid', this)">हजेरी व दंड (Grid)</button>
+    <button class="tab-btn" onclick="showAdminTab('tabLeaves', this)">सुट्टी मंजुरी (HR)</button>
+    <button class="tab-btn" onclick="showAdminTab('tabSelfies', this)">सेल्फी आणि Storage</button>
+    <button class="tab-btn" onclick="showAdminTab('tabSalary', this)">पगार व स्लिप</button>
+    <button class="tab-btn" onclick="showAdminTab('tabEmp', this)">स्टाफ व Week Off</button>
+  </div>
 
-        <nav class="links-container" aria-label="Tembhurni Links">
-          <a class="btn-link btn-save" href="javascript:void(0)" onclick="downloadVCard('Gajanan Sales (Tembhurni)', '+919764075225', 'Tembhurni')">
-            <span class="left-content">
-              <i class="fa-solid fa-address-card main-icon" aria-hidden="true"></i>
-              <span>Save Contact</span>
-            </span>
-            <i class="fa-solid fa-download arrow-icon" aria-hidden="true"></i>
-          </a>
+  <!-- 1. GRID -->
+  <div id="tabGrid" class="card">
+    <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+      <input type="month" id="gridMonth">
+      <button onclick="loadGridData()">लोड करा</button>
+    </div>
+    <div class="grid-wrap"><table class="sheet" id="mainGridTable"></table></div>
+    <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:16px;">
+      <table class="sheet" style="width:auto;">
+        <thead><tr><th colspan="2">दंड नियम (कोड)</th></tr></thead>
+        <tbody>
+          <tr><td>हजर</td><td><b>1</b> (₹0)</td></tr>
+          <tr><td>Week Off</td><td><b>W</b> (₹0)</td></tr>
+          <tr><td>Approved Leave</td><td><b>0</b> (₹0)</td></tr>
+          <tr><td>न सांगता सुट्टी</td><td><b>200</b> (₹200)</td></tr>
+          <tr><td>उशीर होईल मेसेज</td><td><b>U</b> (₹0)</td></tr>
+          <tr><td>9:31-10:00 / 10:01-11:00</td><td><b>50</b> / <b>70</b></td></tr>
+          <tr><td>11:01-02:00 / After 02:00</td><td><b>100</b> / <b>150</b></td></tr>
+        </tbody>
+      </table>
+      <table class="sheet" style="width:auto;">
+        <thead><tr><th colspan="2">दंड फंड शिल्लक</th></tr></thead>
+        <tbody>
+          <tr><td>मागील शिल्लक</td><td><input type="number" id="fundPrev" style="width:95px;"></td></tr>
+          <tr><td>चालू महिना दंड</td><td><b id="fundCurr">0</b></td></tr>
+          <tr><td>खर्च</td><td><input type="number" id="fundExp" style="width:95px;"></td></tr>
+          <tr style="background:#fef3c7;"><td><b>शिल्लक</b></td><td><b id="fundClose">0</b></td></tr>
+          <tr><td colspan="2"><button onclick="saveFund()" style="width:100%;">फंड सेव्ह करा</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-          <a class="btn-link btn-review" href="https://share.google/jjofVC33hkLVSh0WB" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-google main-icon" aria-hidden="true"></i>
-              <span>Google Review</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+  <!-- 2. HR LEAVES -->
+  <div id="tabLeaves" class="card hidden">
+    <h3>सुट्टीची मंजुरी (Main HR)</h3>
+    <div style="overflow-x:auto;">
+      <table class="sheet" id="hrLeaveTable">
+        <thead><tr><th>नाव</th><th>Branch</th><th>सुट्टी तारीख</th><th>त्या दिवशी Week Off</th><th>कारण</th><th>Manager</th><th>HR</th><th>अंतिम स्थिती</th><th>कृती</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
 
-          <a class="btn-link btn-wa" href="https://wa.me/919764075225?text=Hi" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-whatsapp main-icon" aria-hidden="true"></i>
-              <span>WhatsApp Chat</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+  <!-- 3. SELFIE LOGS -->
+  <div id="tabSelfies" class="card hidden">
+    <h3>Daily Selfie Logs आणि स्टोरेज व्यवस्थापन</h3>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+      <input type="date" id="selfieFilterDate">
+      <button onclick="loadSelfieLogs()">फोटो पहा</button>
+      <span style="margin-left:auto; font-weight:600;">जुने फोटो डिलीट:</span>
+      <select id="deleteDays">
+        <option value="30">30 दिवसांपेक्षा जुने</option>
+        <option value="60" selected>60 दिवसांपेक्षा जुने</option>
+        <option value="90">90 दिवसांपेक्षा जुने</option>
+      </select>
+      <button class="danger" onclick="triggerDeleteOld()">Delete Old Photos</button>
+    </div>
+    <table class="sheet" id="selfieTable">
+      <thead><tr><th>तारीख</th><th>वेळ</th><th>नाव</th><th>Branch</th><th>Size</th><th>फोटो</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
 
-          <a class="btn-link btn-group" href="https://chat.whatsapp.com/CfHQYPCCbsELhz1wrSnpfL" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-solid fa-users main-icon" aria-hidden="true"></i>
-              <span>WhatsApp Group</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+  <!-- 4. SALARY -->
+  <div id="tabSalary" class="card hidden">
+    <h3>पगार रिपोर्ट व स्लिप</h3>
+    <div style="overflow-x:auto;">
+      <table class="sheet" id="salaryTable">
+        <thead><tr><th>नाव</th><th>WeekOff</th><th>Present</th><th>Absent</th><th>U</th><th>Base ₹</th><th>Absent Cut</th><th>दंड</th><th>Incentive</th><th>Net ₹</th><th>Slip</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
 
-          <a class="btn-link btn-ig" href="https://www.instagram.com/gajanan_sales_3" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-instagram main-icon" aria-hidden="true"></i>
-              <span>Instagram Page</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+  <!-- 5. EMPLOYEES -->
+  <div id="tabEmp" class="card hidden">
+    <h3>नवीन स्टाफ जोडा</h3>
+    <div class="form-grid">
+      <input type="text" id="newName" placeholder="पूर्ण नाव">
+      <input type="text" id="newUser" placeholder="Username">
+      <input type="text" id="newPass" placeholder="Password">
+      <select id="newRole"><option value="Staff">Staff</option><option value="Manager">Manager</option><option value="Admin">Admin/HR</option></select>
+      <input type="text" id="newBranch" placeholder="Branch">
+      <input type="number" id="newSalary" placeholder="Base Salary ₹">
+      <select id="newWeekOff"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+      <div><small>Gajanan Join:</small><input type="date" id="newGajDate" style="width:100%;"></div>
+      <div><small>Co. Payroll:</small><input type="date" id="newCoDate" style="width:100%;"></div>
+      <button onclick="submitEmp()">स्टाफ जोडा</button>
+    </div>
+    <h3 style="margin-top:16px;">स्टाफ लिस्ट आणि Week Off सेटिंग</h3>
+    <div style="overflow-x:auto;">
+      <table class="sheet" id="empListTable">
+        <thead><tr><th>ID</th><th>नाव</th><th>Role</th><th>Branch</th><th>Salary</th><th>Week Off बदला</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
-          <a class="btn-link btn-fb" href="https://www.facebook.com/shrigajanansales/" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-facebook-f main-icon" aria-hidden="true"></i>
-              <span>Facebook Page</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
-        </nav>
-      </article>
+<!-- MANAGER VIEW -->
+<div id="managerView" class="container hidden">
+  <div class="card">
+    <h3>ब्रांच मॅनेजर - सुट्टी मंजुरी</h3>
+    <div style="overflow-x:auto;">
+      <table class="sheet" id="mgrLeaveTable">
+        <thead><tr><th>नाव</th><th>सुट्टी तारीख</th><th>त्या दिवशी Week Off</th><th>कारण</th><th>स्थिती</th><th>कृती</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
-      <article class="smart-card">
-        <header class="card-header">
-          <div class="branch-badge">📍 KURDUWADI BRANCH</div>
-        </header>
+<!-- STAFF VIEW -->
+<div id="staffView" class="container hidden">
+  <div class="card">
+    <h3>1. सेल्फी हजेरी (Auto-Compress ~30–50 KB)</h3>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+      <input type="file" id="selfieInput" accept="image/*" capture="user">
+      <button class="ok" onclick="compressAndUploadSelfie()">सेल्फी अपलोड करून हजेरी लावा</button>
+    </div>
+    <p id="selfieMsg" style="font-size:13px; font-weight:600; margin-bottom:0;"></p>
+  </div>
 
-        <div class="divider" role="separator"></div>
+  <div class="card">
+    <h3>2. सकाळी 7 च्या आत 'उशीर होईल (U)' कळवा</h3>
+    <button class="sec" onclick="sendLateInfo()">आज उशीर होईल (WhatsApp ग्रुप)</button>
+    <p id="lateMsg" style="font-size:13px; font-weight:600; margin-bottom:0;"></p>
+  </div>
 
-        <nav class="links-container" aria-label="Kurduwadi Links">
-          <a class="btn-link btn-save" href="javascript:void(0)" onclick="downloadVCard('Gajanan Sales (Kurduwadi)', '+919860075225', 'Kurduwadi')">
-            <span class="left-content">
-              <i class="fa-solid fa-address-card main-icon" aria-hidden="true"></i>
-              <span>Save Contact</span>
-            </span>
-            <i class="fa-solid fa-download arrow-icon" aria-hidden="true"></i>
-          </a>
+  <div class="card">
+    <h3>3. सुट्टीची विनंती (Leave Request)</h3>
+    <div class="form-grid">
+      <input type="date" id="reqLeaveDate">
+      <input type="text" id="reqLeaveReason" placeholder="कारण लिहा">
+      <button onclick="applyLeave()">सुट्टीसाठी विनंती पाठवा</button>
+    </div>
+    <p id="leaveMsg" style="color:#16a34a; font-weight:600;"></p>
+    <div style="overflow-x:auto;">
+      <table class="sheet" id="staffLeaveTable">
+        <thead><tr><th>तारीख</th><th>कारण</th><th>Manager</th><th>HR</th><th>अंतिम स्थिती</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
 
-          <a class="btn-link btn-review" href="https://share.google/1WSNcQGzne2XmfgDN" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-google main-icon" aria-hidden="true"></i>
-              <span>Google Review</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+  <div class="card">
+    <h3>4. माझा हजेरी, दंड व पगार रिपोर्ट</h3>
+    <div style="display:flex; gap:10px; margin-bottom:12px;">
+      <input type="month" id="staffMonth">
+      <button onclick="loadStaffData()">रिपोर्ट पहा</button>
+    </div>
+    <div id="staffSummary"></div>
+  </div>
+</div>
 
-          <a class="btn-link btn-wa" href="https://wa.me/919860075225?text=Hi" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-whatsapp main-icon" aria-hidden="true"></i>
-              <span>WhatsApp Chat</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+<!-- PRINT SLIP -->
+<div id="printArea" class="container hidden">
+  <div class="slip-box" id="slipContent"></div>
+  <div class="no-print" style="text-align:center; margin-top:12px;">
+    <button onclick="window.print()">Print / Save PDF</button>
+    <button class="sec" onclick="document.getElementById('printArea').classList.add('hidden')">बंद करा</button>
+  </div>
+</div>
 
-          <a class="btn-link btn-group" href="https://chat.whatsapp.com/LY2oMR1Ai4sEzotUfVzCZe" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-solid fa-users main-icon" aria-hidden="true"></i>
-              <span>WhatsApp Group</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+<script>
+  // ▼▼▼ TUMCHI APPS SCRIPT WEB APP URL ITHE PASTE KARA ▼▼▼
+  const API_URL = "https://script.google.com/macros/s/AKfycbywZORtfUmTMgeomMmRM0f5ml5BchTwIwvx4dNvC2B5mU9iZ28CD7jdNk45CkIU0X6S/exec";
 
-          <a class="btn-link btn-ig" href="https://www.instagram.com/gajanan_sales" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-instagram main-icon" aria-hidden="true"></i>
-              <span>Instagram Page</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
+  let currentUser = null;
+  let currentData = null;
 
-          <a class="btn-link btn-fb" href="https://www.facebook.com/shrigajanansales/" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-facebook-f main-icon" aria-hidden="true"></i>
-              <span>Facebook Page</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
-        </nav>
-      </article>
+  const isoDate = new Date().toISOString().split('T')[0];
+  const isoMonth = isoDate.slice(0, 7);
+  document.getElementById('gridMonth').value = isoMonth;
+  document.getElementById('staffMonth').value = isoMonth;
+  document.getElementById('selfieFilterDate').value = isoDate;
+  document.getElementById('reqLeaveDate').value = isoDate;
 
-      <article class="smart-card">
-        <header class="card-header">
-          <div class="branch-badge">📍 POST ROAD BRANCH</div>
-        </header>
-
-        <div class="divider" role="separator"></div>
-
-        <nav class="links-container" aria-label="Post Road Links">
-          <a class="btn-link btn-save" href="javascript:void(0)" onclick="downloadVCard('Gajanan Sales (Post Road)', '+919860075225', 'Post Road')">
-            <span class="left-content">
-              <i class="fa-solid fa-address-card main-icon" aria-hidden="true"></i>
-              <span>Save Contact</span>
-            </span>
-            <i class="fa-solid fa-download arrow-icon" aria-hidden="true"></i>
-          </a>
-
-          <a class="btn-link btn-review" href="https://share.google/dqoNViuBij2gUWJ0I" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-google main-icon" aria-hidden="true"></i>
-              <span>Google Review</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
-
-          <a class="btn-link btn-wa" href="https://wa.me/919860075225?text=Hi" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-whatsapp main-icon" aria-hidden="true"></i>
-              <span>WhatsApp Chat</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
-
-          <a class="btn-link btn-group" href="https://chat.whatsapp.com/LY2oMR1Ai4sEzotUfVzCZe" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-solid fa-users main-icon" aria-hidden="true"></i>
-              <span>WhatsApp Group</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
-
-          <a class="btn-link btn-ig" href="https://www.instagram.com/gajanan_sales" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-instagram main-icon" aria-hidden="true"></i>
-              <span>Instagram Page</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
-
-          <a class="btn-link btn-fb" href="https://www.facebook.com/shrigajanansales/" target="_blank" rel="noopener noreferrer">
-            <span class="left-content">
-              <i class="fa-brands fa-facebook-f main-icon" aria-hidden="true"></i>
-              <span>Facebook Page</span>
-            </span>
-            <i class="fa-solid fa-chevron-right arrow-icon" aria-hidden="true"></i>
-          </a>
-        </nav>
-      </article>
-
-    </section>
-
-    <footer class="main-footer">
-      © गजानन सेल्स 9860075225
-    </footer>
-
-  </main>
-
-  <script>
-    function downloadVCard(name, phone, branch) {
-      const vcard = 
-`BEGIN:VCARD
-VERSION:3.0
-FN:${name}
-ORG:Gajanan Sales
-TITLE:Branch Office (${branch})
-TEL;TYPE=CELL,VOICE:${phone}
-NOTE:Mobile, Electronics, Furniture, Utensils
-END:VCARD`;
-
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `${name}.vcf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+  async function apiCall(payload) {
+    document.getElementById('loader').classList.remove('hidden');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    } catch (err) {
+      alert('Network Error: कृपया API_URL आणि इंटरनेट कनेक्शन तपासा.');
+      return { success: false, message: err.message };
+    } finally {
+      document.getElementById('loader').classList.add('hidden');
     }
-  </script>
+  }
 
+  function statusBadge(status) {
+    const s = String(status || '').toLowerCase();
+    if (s.includes('approved')) return `<span class="badge badge-approved">✔ ${status}</span>`;
+    if (s.includes('rejected')) return `<span class="badge badge-rejected">✖ ${status}</span>`;
+    return `<span class="badge badge-pending">⏳ ${status}</span>`;
+  }
+
+  async function doLogin() {
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value.trim();
+    if (!u || !p) return document.getElementById('loginMsg').innerText = 'Username आणि Password टाका.';
+    const res = await apiCall({ action: 'login', username: u, password: p });
+    if (!res.success) return document.getElementById('loginMsg').innerText = res.message;
+
+    currentUser = res;
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('userInfo').classList.remove('hidden');
+    document.getElementById('loggedName').innerText = `${res.name} (${res.role})`;
+
+    if (res.role === 'Admin') {
+      document.getElementById('adminView').classList.remove('hidden');
+      await loadGridData();
+      await loadEmpTable();
+      await loadLeaves('Admin');
+    } else if (res.role === 'Manager') {
+      document.getElementById('managerView').classList.remove('hidden');
+      await loadLeaves('Manager');
+    } else {
+      document.getElementById('staffView').classList.remove('hidden');
+      await loadStaffData();
+      await loadLeaves('Staff');
+    }
+  }
+
+  function showAdminTab(id, btn) {
+    ['tabGrid','tabLeaves','tabSelfies','tabSalary','tabEmp'].forEach(t => document.getElementById(t).classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (id === 'tabLeaves') loadLeaves('Admin');
+    if (id === 'tabSelfies') loadSelfieLogs();
+    if (id === 'tabSalary') renderSalaryTable();
+  }
+
+  async function loadGridData() {
+    const m = document.getElementById('gridMonth').value;
+    const res = await apiCall({ action: 'getMonthData', monthStr: m, empIdFilter: null });
+    if (!res.success) return;
+    currentData = res.data;
+    const data = currentData;
+
+    let head = `<thead><tr><th>Sr</th><th class="sticky-name">नाव</th><th>दंड</th><th>U</th><th>P</th><th>A</th>`;
+    for (let d = 1; d <= data.daysInMonth; d++) head += `<th>${d}</th>`;
+    head += `</tr></thead>`;
+
+    let body = `<tbody>`;
+    data.rows.forEach((r, idx) => {
+      body += `<tr class="${idx < 5 ? 'row-teal' : 'row-pink'}"><td>${idx+7}</td><td class="sticky-name">${r.name}</td><td><b>${r.totalFine}</b></td><td>${r.uCount}</td><td>${r.present}</td><td>${r.absent}</td>`;
+      for (let d = 1; d <= data.daysInMonth; d++) {
+        body += `<td><input class="cell-input" value="${r.days[d] || ''}" onchange="updateCell('${r.empId}','${r.name}',${d},this.value)"></td>`;
+      }
+      body += `</tr>`;
+    });
+    body += `<tr class="total-row"><td colspan="2">TOTAL</td><td>${data.fund.currentFine}</td><td colspan="${data.daysInMonth+3}"></td></tr></tbody>`;
+    document.getElementById('mainGridTable').innerHTML = head + body;
+    document.getElementById('fundPrev').value = data.fund.prevBalance;
+    document.getElementById('fundCurr').innerText = data.fund.currentFine;
+    document.getElementById('fundExp').value = data.fund.expense;
+    document.getElementById('fundClose').innerText = data.fund.closingBalance;
+  }
+
+  async function updateCell(empId, name, day, val) {
+    await apiCall({ action: 'saveGridCell', monthStr: document.getElementById('gridMonth').value, empId, name, day, code: val });
+    loadGridData();
+  }
+
+  async function saveFund() {
+    const res = await apiCall({
+      action: 'saveFund', monthStr: document.getElementById('gridMonth').value,
+      prevBal: document.getElementById('fundPrev').value, expense: document.getElementById('fundExp').value
+    });
+    alert(res.message);
+    loadGridData();
+  }
+
+  async function loadLeaves(role) {
+    const res = await apiCall({ action: 'getLeaves', role, branch: currentUser.branch, empId: currentUser.empId });
+    if (!res.success) return;
+    const list = res.data;
+
+    if (role === 'Staff') {
+      document.querySelector('#staffLeaveTable tbody').innerHTML = list.length
+        ? list.map(l => `<tr><td>${l.leaveDate}</td><td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td><td>${statusBadge(l.hrStatus)}</td><td>${statusBadge(l.finalStatus)}</td></tr>`).join('')
+        : '<tr><td colspan="5">अद्याप कोणतीही विनंती नाही.</td></tr>';
+    } else if (role === 'Manager') {
+      document.querySelector('#mgrLeaveTable tbody').innerHTML = list.length
+        ? list.map(l => `<tr>
+            <td style="text-align:left;"><b>${l.name}</b></td>
+            <td>${l.leaveDate} (${l.dayName})</td>
+            <td style="font-size:11px;">${l.dayWeekOffs.join(', ') || '-'}</td>
+            <td>${l.reason}</td>
+            <td>${statusBadge(l.managerStatus)}</td>
+            <td>${l.managerStatus === 'Pending' ? `<button class="ok" onclick="actLeave('${l.reqId}','Manager','Approved')">Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Manager','Rejected')">Reject</button>` : 'Done'}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="6">कोणतीही सुट्टी विनंती नाही.</td></tr>';
+    } else {
+      document.querySelector('#hrLeaveTable tbody').innerHTML = list.length
+        ? list.map(l => `<tr>
+            <td style="text-align:left;"><b>${l.name}</b></td>
+            <td>${l.branch}</td>
+            <td>${l.leaveDate} (${l.dayName})</td>
+            <td style="font-size:11px;">${l.dayWeekOffs.join(', ') || '-'}</td>
+            <td>${l.reason}</td>
+            <td>${statusBadge(l.managerStatus)}</td>
+            <td>${statusBadge(l.hrStatus)}</td>
+            <td>${statusBadge(l.finalStatus)}</td>
+            <td>${l.managerStatus === 'Approved' && l.hrStatus === 'Pending' ? `<button class="ok" onclick="actLeave('${l.reqId}','Admin','Approved')">HR Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>` : '-'}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="9">कोणतीही सुट्टी विनंती नाही.</td></tr>';
+    }
+  }
+
+  async function actLeave(reqId, role, decision) {
+    const res = await apiCall({ action: 'processLeave', reqId, role, decision });
+    alert(res.message);
+    if (res.openWA && res.waText) window.open('https://wa.me/?text=' + encodeURIComponent(res.waText), '_blank');
+    loadLeaves(role);
+    if (role === 'Admin') loadGridData();
+  }
+
+  async function applyLeave() {
+    const d = document.getElementById('reqLeaveDate').value;
+    const r = document.getElementById('reqLeaveReason').value.trim();
+    if (!d || !r) return alert('तारीख आणि कारण दोन्ही भरा!');
+    const res = await apiCall({ action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, leaveDate: d, reason: r });
+    document.getElementById('leaveMsg').innerText = res.message;
+    document.getElementById('reqLeaveReason').value = '';
+    loadLeaves('Staff');
+  }
+
+  async function sendLateInfo() {
+    const res = await apiCall({ action: 'submitLate', empId: currentUser.empId, name: currentUser.name });
+    document.getElementById('lateMsg').innerText = res.message;
+    document.getElementById('lateMsg').style.color = res.success ? '#16a34a' : '#dc2626';
+    if (res.success && res.waText) window.open('https://wa.me/?text=' + encodeURIComponent(res.waText), '_blank');
+  }
+
+  function compressAndUploadSelfie() {
+    const fileInput = document.getElementById('selfieInput');
+    if (!fileInput.files.length) return alert('कृपया आधी सेल्फी निवडा किंवा काढा!');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = async () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 500 / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.45);
+        const res = await apiCall({ action: 'uploadSelfie', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, base64Data: compressedBase64 });
+        document.getElementById('selfieMsg').innerText = res.message;
+        document.getElementById('selfieMsg').style.color = res.success ? '#16a34a' : '#dc2626';
+        loadStaffData();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(fileInput.files[0]);
+  }
+
+  async function loadSelfieLogs() {
+    const res = await apiCall({ action: 'getSelfies', dateFilter: document.getElementById('selfieFilterDate').value });
+    if (!res.success) return;
+    document.querySelector('#selfieTable tbody').innerHTML = res.data.length
+      ? res.data.map(s => `<tr><td>${s.date}</td><td>${s.time}</td><td>${s.name}</td><td>${s.branch}</td><td>${s.sizeKB} KB</td><td><a href="${s.url}" target="_blank">पहा</a></td></tr>`).join('')
+      : '<tr><td colspan="6">या तारखेचे फोटो नाहीत.</td></tr>';
+  }
+
+  async function triggerDeleteOld() {
+    const days = document.getElementById('deleteDays').value;
+    if (!confirm(`${days} दिवसांपेक्षा जुने सर्व सेल्फी फोटो डिलीट करायचे का?`)) return;
+    const res = await apiCall({ action: 'deleteOldSelfies', daysOld: days });
+    alert(res.message);
+    loadSelfieLogs();
+  }
+
+  async function loadEmpTable() {
+    const res = await apiCall({ action: 'getEmployees' });
+    if (!res.success) return;
+    const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    document.querySelector('#empListTable tbody').innerHTML = res.data.map(e => `
+      <tr><td>${e.empId}</td><td style="text-align:left;"><b>${e.name}</b></td><td>${e.role}</td><td>${e.branch}</td><td>₹${e.baseSalary}</td>
+      <td><select onchange="changeWeekOff('${e.empId}', this.value)">${days.map(d => `<option ${d === e.weekOff ? 'selected' : ''}>${d}</option>`).join('')}</select></td></tr>`).join('');
+  }
+
+  async function changeWeekOff(empId, weekOff) {
+    const res = await apiCall({ action: 'updateWeekOff', empId, weekOff });
+    alert(res.message);
+  }
+
+  async function submitEmp() {
+    const res = await apiCall({
+      action: 'addEmployee',
+      emp: {
+        name: document.getElementById('newName').value, username: document.getElementById('newUser').value,
+        password: document.getElementById('newPass').value, role: document.getElementById('newRole').value,
+        branch: document.getElementById('newBranch').value, baseSalary: document.getElementById('newSalary').value,
+        weekOff: document.getElementById('newWeekOff').value, gajananJoinDate: document.getElementById('newGajDate').value,
+        companyJoinDate: document.getElementById('newCoDate').value
+      }
+    });
+    alert(res.message);
+    loadEmpTable();
+    loadGridData();
+  }
+
+  function renderSalaryTable() {
+    if (!currentData) return;
+    document.querySelector('#salaryTable tbody').innerHTML = currentData.rows.map((r, i) => `
+      <tr><td style="text-align:left;"><b>${r.name}</b></td><td>${r.weekOff}</td><td>${r.present}</td><td>${r.absent}</td><td>${r.uCount}</td>
+      <td>₹${r.baseSalary}</td><td style="color:#dc2626;">-₹${r.absentCut}</td><td style="color:#dc2626;">-₹${r.totalFine}</td>
+      <td style="color:#16a34a;">+₹${r.incentive}</td><td><b>₹${r.netSalary}</b></td><td><button onclick="openSlip(${i})">Slip</button></td></tr>`).join('');
+  }
+
+  async function loadStaffData() {
+    const res = await apiCall({ action: 'getMonthData', monthStr: document.getElementById('staffMonth').value, empIdFilter: currentUser.empId });
+    if (!res.success || !res.data.rows.length) return;
+    currentData = res.data;
+    const r = currentData.rows[0];
+    const fines = r.fineDetails.length ? r.fineDetails.map(f => `<li><b>${f.date}:</b> ₹${f.amount} (${f.reason})</li>`).join('') : '<li>दंड नाही.</li>';
+    document.getElementById('staffSummary').innerHTML = `
+      <p><b>Week Off:</b> ${r.weekOff} | <b>Present:</b> ${r.present} | <b>Absent:</b> ${r.absent} | <b>U:</b> ${r.uCount}</p>
+      <p><b>Base:</b> ₹${r.baseSalary} | <b style="color:#dc2626;">Absent Cut:</b> -₹${r.absentCut} | <b style="color:#dc2626;">दंड:</b> -₹${r.totalFine} | <b style="color:#16a34a;">Incentive:</b> +₹${r.incentive}</p>
+      <h3 style="color:#ea580c; border:none;">Net पगार: ₹${r.netSalary}</h3><ul>${fines}</ul>
+      <button onclick="openSlip(0)">Salary Slip डाउनलोड करा</button>`;
+  }
+
+  function openSlip(idx) {
+    const r = currentData.rows[idx];
+    const fineRows = r.fineDetails.length ? r.fineDetails.map(f => `<tr><td>${f.date}</td><td>${f.reason}</td><td>₹${f.amount}</td></tr>`).join('') : '<tr><td colspan="3">दंड नाही</td></tr>';
+    document.getElementById('slipContent').innerHTML = `
+      <div style="text-align:center; border-bottom:2px solid #ea580c; padding-bottom:8px; margin-bottom:12px;">
+        <h2 style="margin:0; color:#ea580c;">GAJANAN SALES</h2>
+        <p style="margin:4px 0; font-size:12px;">SALARY SLIP - ${currentData.month}</p>
+      </div>
+      <table class="sheet" style="margin-bottom:12px;">
+        <tr><td style="text-align:left;"><b>नाव:</b> ${r.name}</td><td style="text-align:left;"><b>Week Off:</b> ${r.weekOff}</td></tr>
+        <tr><td style="text-align:left;"><b>P / A / U:</b> ${r.present} / ${r.absent} / ${r.uCount}</td><td style="text-align:left;"><b>Base Salary:</b> ₹${r.baseSalary}</td></tr>
+      </table>
+      <table class="sheet" style="margin-bottom:12px;">
+        <thead><tr><th>Incentive</th><th>Absent Cut</th><th>एकूण दंड</th><th>Net Payable</th></tr></thead>
+        <tbody><tr><td>₹${r.incentive}</td><td>₹${r.absentCut}</td><td>₹${r.totalFine}</td><td><b>₹${r.netSalary}</b></td></tr></tbody>
+      </table>
+      <h4>दंड तपशील:</h4>
+      <table class="sheet"><thead><tr><th>तारीख</th><th>कारण</th><th>रक्कम</th></tr></thead><tbody>${fineRows}</tbody></table>`;
+    document.getElementById('printArea').classList.remove('hidden');
+  }
+</script>
 </body>
 </html>
