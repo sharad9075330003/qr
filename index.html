@@ -28,6 +28,25 @@
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .brand h2 { margin: 0; font-size: 15px; font-weight: 700; }
     .brand span { font-size: 11px; opacity: 0.9; display: block; }
+
+    /* Flashing Scrolling Swap Ticker at Top */
+    .swap-ticker {
+      background: #111827; color: #fde047; overflow: hidden; white-space: nowrap;
+      padding: 8px 0; font-weight: 700; font-size: 13px; border-bottom: 2px solid #eab308;
+      position: sticky; top: 60px; z-index: 45;
+    }
+    .swap-ticker-track {
+      display: inline-block; padding-left: 100%;
+      animation: tickerScroll 18s linear infinite, flashBlink 1.2s ease-in-out infinite;
+    }
+    @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    @keyframes flashBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* Login Loading Progress Bar */
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 8px; overflow: hidden; margin: 12px 0 6px; }
+    .progress-bar { height: 100%; width: 40%; background: var(--primary); border-radius: 999px; animation: progSlide 1.1s ease-in-out infinite; }
+    @keyframes progSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
     .container { max-width: 1100px; margin: 12px auto; padding: 0 10px; }
     .card {
       background: var(--card); border-radius: 14px; padding: 14px;
@@ -87,7 +106,7 @@
 </head>
 <body>
 
-<!-- LEAVE CONFLICT MODAL (IN-APP COVER APPROVAL) -->
+<!-- LEAVE CONFLICT MODAL -->
 <div id="conflictModal" class="modal-overlay hidden">
   <div class="modal-box">
     <h3 style="margin-top:0; color:#ea580c;">Week Off तपासा व कव्हर Approval</h3>
@@ -113,13 +132,26 @@
   </div>
 </div>
 
+<!-- TOP FLASHING SCROLLING TICKER: WEEK OFF SWAP SCHEDULE -->
+<div id="topSwapTicker" class="swap-ticker hidden no-print">
+  <div class="swap-ticker-track" id="topSwapTickerText"></div>
+</div>
+
+<!-- DATA LOADING PROGRESS BAR -->
+<div id="dataLoaderCard" class="container hidden">
+  <div class="card" style="text-align:center;">
+    <b id="dataLoaderText">डेटा लोड होत आहे, कृपया थांबा...</b>
+    <div class="progress-wrap"><div class="progress-bar"></div></div>
+  </div>
+</div>
+
 <!-- PROFILE MODAL -->
 <div id="profileModal" class="modal-overlay hidden">
   <div class="modal-box">
     <h3 style="margin-top:0;">प्रोफाइल फोटो आणि PIN बदला</h3>
     <label style="font-size:12px; font-weight:600;">नवीन प्रोफाइल फोटो:</label>
     <input type="file" id="profPhotoInput" accept="image/*" style="margin:6px 0 10px;">
-    <label style="font-size:12px; font-weight:600;">नवीन PIN / Password (बदलायचा असल्यास):</label>
+    <label style="font-size:12px; font-weight:600;">नवीन PIN / Password:</label>
     <input type="password" id="profNewPin" placeholder="नवीन PIN टाका" style="margin:6px 0 12px;">
     <div style="display:flex; gap:8px; justify-content:flex-end;">
       <button class="sec" onclick="document.getElementById('profileModal').classList.add('hidden')">बंद</button>
@@ -135,13 +167,16 @@
     <input type="text" id="loginUser" placeholder="Username" style="margin-bottom:10px;">
     <input type="password" id="loginPass" placeholder="Password / PIN" style="margin-bottom:12px;" onkeydown="if(event.key==='Enter') doLogin()">
     <button id="loginBtn" onclick="doLogin()" style="width:100%; padding:12px;">Login करा</button>
+    <div id="loginProgress" class="hidden">
+      <div class="progress-wrap"><div class="progress-bar"></div></div>
+      <small id="loginProgressText" style="color:#475569; font-weight:600;">तपासत आहे...</small>
+    </div>
     <p id="loginMsg" style="color:#dc2626; font-size:13px; font-weight:600; margin-top:10px;"></p>
   </div>
 </div>
 
-<!-- ================= STAFF APP (OPTION-WISE BOTTOM NAV) ================= -->
+<!-- ================= STAFF APP ================= -->
 <div id="staffView" class="container hidden">
-  <!-- TAB 1: HOME (LATE + SELFIE + MISSED PHOTO) -->
   <div id="stTabHome">
     <div class="card">
       <h3>1. आज उशीर होईल (07:00 च्या आत 2 वेळा फ्री)</h3>
@@ -158,7 +193,6 @@
       <div id="selfieDoneBox" class="hidden" style="background:#dcfce7; color:#166534; padding:10px; border-radius:8px; font-weight:600;"></div>
       <p style="font-size:11px; color:#64748b; margin:6px 0 0;">09:30 पर्यंत: ₹0 | 09:31-10: ₹50 | 10:01-11: ₹70 | 11:01-14: ₹100 | 14 नंतर बंद</p>
 
-      <!-- 09:30 नंतरच दिसणारा Missed Selfie Witness ऑप्शन -->
       <div id="missedPhotoBox" class="hidden" style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1;">
         <h3 style="color:#b45309; margin-bottom:6px;">चुकून फोटो राहिला? (Witness Permission)</h3>
         <div class="form-grid">
@@ -167,6 +201,7 @@
           <input type="text" id="permReason" placeholder="कारण लिहा">
         </div>
         <button class="sec" style="width:100%;" onclick="submitPhotoPerm()">Witness कडे विनंती पाठवा</button>
+        <small style="display:block; margin-top:4px; color:#475569;">(ही permission मंजूर असल्यास वेळ गेलेली असली तरी fine लागणार नाही.)</small>
       </div>
     </div>
 
@@ -174,14 +209,8 @@
       <h3>माझ्यासाठी आलेल्या विनंत्या (Cover / Witness)</h3>
       <div id="incomingList"></div>
     </div>
-
-    <div id="approvedSwapsCard" class="card hidden">
-      <h3>Week Off Swap Schedule</h3>
-      <div id="approvedSwapsBox" style="font-size:12px;"></div>
-    </div>
   </div>
 
-  <!-- TAB 2: LEAVE -->
   <div id="stTabLeave" class="hidden">
     <div class="card">
       <h3>सुट्टीची विनंती (तारीख निवडा)</h3>
@@ -191,7 +220,7 @@
         <input type="text" id="reqLeaveReason" placeholder="कारण लिहा">
       </div>
       <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; margin-bottom:8px;">
-        <input type="checkbox" id="chkSwap" style="width:auto;" onchange="toggleSwapDates()"> Week Off ला येणार आहे
+        <input type="checkbox" id="chkSwap" style="width:auto;" onchange="toggleSwapDates()"> Week Off ला येणार आहे (पुढील 4 Week Off)
       </label>
       <div id="swapDatesContainer" class="hidden" style="background:#fff7ed; padding:8px; border-radius:8px; margin-bottom:8px;"></div>
       <button style="width:100%;" onclick="openConflictPopup()">पुढे पाठवा (Week Off तपासा)</button>
@@ -203,7 +232,6 @@
     </div>
   </div>
 
-  <!-- TAB 3: REPORT -->
   <div id="stTabReport" class="hidden">
     <div class="card">
       <h3>माझा हजेरी व पगार रिपोर्ट</h3>
@@ -212,7 +240,6 @@
     </div>
   </div>
 
-  <!-- TAB 4: GRIEVANCE -->
   <div id="stTabGriev" class="hidden">
     <div class="card">
       <h3>Grievance (तक्रार / अडचण)</h3>
@@ -231,7 +258,7 @@
   </div>
 </div>
 
-<!-- ================= MANAGER DASHBOARD (IMPROVED) ================= -->
+<!-- ================= MANAGER / HR DASHBOARD ================= -->
 <div id="managerView" class="container hidden">
   <div class="kpi-grid">
     <div class="kpi"><div class="val" id="mgrKpiLeaves">0</div><div class="lbl">Pending Leaves</div></div>
@@ -240,7 +267,7 @@
     <div class="kpi"><button class="ok" style="width:100%;" onclick="shareDailyWAReport()">WA 4–5 PM रिपोर्ट</button></div>
   </div>
   <div class="card">
-    <h3>सुट्टी मंजुरी (Manager)</h3>
+    <h3>सुट्टी मंजुरी (Mgr / HR)</h3>
     <div id="mgrLeaveList"></div>
   </div>
   <div class="card">
@@ -265,11 +292,11 @@
 
   <div id="adTabLeaves" class="hidden">
     <div class="card">
-      <h3>HR सुट्टी मंजुरी</h3>
+      <h3>फायनल सुट्टी मंजुरी (Admin)</h3>
       <div id="hrLeaveList"></div>
     </div>
     <div class="card">
-      <h3>फोटो परमिशन (HR)</h3>
+      <h3>फोटो परमिशन (Admin)</h3>
       <div id="adminPermList"></div>
     </div>
   </div>
@@ -288,7 +315,7 @@
         <input type="text" id="newName" placeholder="पूर्ण नाव">
         <input type="text" id="newUser" placeholder="Username">
         <input type="text" id="newPass" placeholder="Password / PIN">
-        <select id="newRole"><option value="Staff">Staff</option><option value="Manager">Manager</option><option value="Admin">Admin</option></select>
+        <select id="newRole"><option value="Staff">Staff</option><option value="Manager">Mgr / HR</option><option value="Admin">Admin</option></select>
         <input type="text" id="newBranch" value="Kurduwadi Main" placeholder="Branch">
         <select id="newPayrollType" onchange="document.getElementById('newSalaryWrap').classList.toggle('hidden', this.value==='Company')">
           <option value="Gajanan">Gajanan Payroll</option>
@@ -300,7 +327,7 @@
       <button style="width:100%;" onclick="submitEmp()">स्टाफ जोडा</button>
     </div>
     <div class="card">
-      <h3>स्टाफ लिस्ट आणि Week Off सेटिंग</h3>
+      <h3>स्टाफ लिस्ट — Base Salary व Week Off Edit</h3>
       <div class="grid-wrap"><table class="sheet" id="empListTable"></table></div>
     </div>
   </div>
@@ -321,7 +348,7 @@
   </div>
 </div>
 
-<!-- PRINT AREA (SEPARATE FINE REPORT / SALARY SLIP) -->
+<!-- PRINT AREA -->
 <div id="printArea" class="container hidden">
   <div class="slip-box" id="slipContent"></div>
   <div class="no-print" style="text-align:center; margin-top:10px;">
@@ -372,6 +399,17 @@
     return 'tile-pending';
   }
 
+  function renderTopSwapTicker(swaps) {
+    const bar = document.getElementById('topSwapTicker');
+    if (swaps && swaps.length) {
+      bar.classList.remove('hidden');
+      document.getElementById('topSwapTickerText').innerText =
+        '⚡ WEEK OFF SWAP SCHEDULE:  ' + swaps.map(s => s.text).join('   ★   ') + '   ⚡';
+    } else {
+      bar.classList.add('hidden');
+    }
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('gs_user_session');
     if (saved) { currentUser = JSON.parse(saved); initAfterLogin(); }
@@ -379,11 +417,17 @@
 
   async function doLogin() {
     const btn = document.getElementById('loginBtn');
+    const prog = document.getElementById('loginProgress');
     btn.disabled = true; btn.innerText = 'लॉगिन होत आहे...';
+    prog.classList.remove('hidden');
+    document.getElementById('loginProgressText').innerText = 'लॉगिन तपासत आहे...';
     document.getElementById('loginMsg').innerText = '';
+
     const res = await apiCall({ action: 'login', username: document.getElementById('loginUser').value.trim(), password: document.getElementById('loginPass').value.trim() });
     btn.disabled = false; btn.innerText = 'Login करा';
+    prog.classList.add('hidden');
     if (!res.success) return document.getElementById('loginMsg').innerText = res.message;
+
     currentUser = res;
     localStorage.setItem('gs_user_session', JSON.stringify(res));
     initAfterLogin();
@@ -394,14 +438,21 @@
   async function initAfterLogin() {
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('userInfo').classList.remove('hidden');
-    document.getElementById('headerSub').innerText = `${currentUser.name} (${currentUser.role})`;
+    const roleLabel = currentUser.role === 'Manager' ? 'Mgr / HR' : currentUser.role;
+    document.getElementById('headerSub').innerText = `${currentUser.name} (${roleLabel})`;
     if (currentUser.profileUrl) document.getElementById('headerAvatar').innerHTML = `<img src="${currentUser.profileUrl}">`;
 
-    // Fast Bootstrap Preload
+    // Show data loading progress banner
+    document.getElementById('dataLoaderCard').classList.remove('hidden');
+    document.getElementById('dataLoaderText').innerText = 'तुमचा हजेरी व सुट्टी डेटा लोड होत आहे...';
+
     const res = await apiCall({ action: 'bootstrap', role: currentUser.role, branch: currentUser.branch, empId: currentUser.empId, monthStr: isoMonth });
+    document.getElementById('dataLoaderCard').classList.add('hidden');
     if (!res.success) return;
+
     cache = res;
     allEmployeesList = res.employees || [];
+    renderTopSwapTicker(res.swaps);
 
     if (currentUser.role === 'Admin') {
       document.getElementById('adminView').classList.remove('hidden');
@@ -412,12 +463,10 @@
       renderManagerDashboard(res);
     } else {
       document.getElementById('staffView').classList.remove('hidden');
-      // 09:30 नंतरच Missed Selfie Witness ऑप्शन दाखवा
       const now = new Date();
       if (now.getHours() * 60 + now.getMinutes() > 570) {
         document.getElementById('missedPhotoBox').classList.remove('hidden');
       }
-      // Witness मध्ये फक्त Staff (Admin/Manager काढले)
       const peers = allEmployeesList.filter(e => e.role === 'Staff' && e.empId !== currentUser.empId && (e.branch === currentUser.branch || e.branch === 'All'));
       document.getElementById('permWitness').innerHTML = peers.map(e => `<option value="${e.empId}|${e.name}">${e.name}</option>`).join('');
       if (res.todaySelfie && res.todaySelfie.uploaded) showSelfieDone(res.todaySelfie.log);
@@ -487,7 +536,6 @@
   }
 
   function renderStaffAll(res) {
-    // Incoming Cover / Witness Requests
     const incLeaves = (res.leaves || []).filter(l => l.coverEmpId === currentUser.empId && l.coverStatus === 'Pending');
     const incPerms = (res.perms || []).filter(p => p.witnessEmpId === currentUser.empId && p.witnessReply === 'Pending');
     if (incLeaves.length || incPerms.length) {
@@ -499,11 +547,6 @@
         <button class="ok" style="margin-top:6px;" onclick="replyWitness('${p.permId}','Yes')">हो, होता</button>
         <button class="danger" onclick="replyWitness('${p.permId}','No')">नाही</button></div>`).join('');
       document.getElementById('incomingList').innerHTML = h;
-    }
-
-    if (res.swaps && res.swaps.length) {
-      document.getElementById('approvedSwapsCard').classList.remove('hidden');
-      document.getElementById('approvedSwapsBox').innerHTML = res.swaps.map(s => `<div class="status-tile tile-approved">${s.text}</div>`).join('');
     }
 
     const myLeaves = (res.leaves || []).filter(l => l.empId === currentUser.empId);
@@ -529,19 +572,28 @@
     if (f && t && t < f) { alert('To Date आधीची असू शकत नाही!'); document.getElementById('reqToDate').value = f; return false; }
     return true;
   }
+
+  // Fakt pudhil 4 Week Off dates (houn gelele nahi, pudhil mahinyatle asle tari)
   function toggleSwapDates() {
     const chk = document.getElementById('chkSwap').checked;
     const box = document.getElementById('swapDatesContainer'); box.classList.toggle('hidden', !chk);
     if (!chk) return;
-    const [yr, mo] = isoMonth.split('-').map(Number);
-    const days = new Date(yr, mo, 0).getDate();
-    let h = `<div style="font-size:12px; font-weight:700; margin-bottom:4px;">तुमचे Week Off (${currentUser.weekOff}):</div>`;
-    for (let d = 1; d <= days; d++) {
-      const dt = new Date(yr, mo - 1, d);
-      if (dt.toLocaleDateString('en-US', { weekday: 'long' }) === currentUser.weekOff) {
-        const iso = `${yr}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        h += `<label style="display:inline-flex; align-items:center; gap:4px; margin:3px 6px 3px 0; font-size:12px;"><input type="checkbox" name="swapChk" value="${iso}" style="width:auto;"> ${fmtDate(iso)}</label>`;
+
+    const myWeekOff = currentUser.weekOff || 'Sunday';
+    const dt = new Date();
+    dt.setHours(0, 0, 0, 0);
+    dt.setDate(dt.getDate() + 1); // Udya pasun pudhe check kara
+
+    let found = 0;
+    let h = `<div style="font-size:12px; font-weight:700; margin-bottom:4px;">तुमचे पुढील 4 Week Off (${myWeekOff}):</div>`;
+    while (found < 4) {
+      if (dt.toLocaleDateString('en-US', { weekday: 'long' }) === myWeekOff) {
+        const y = dt.getFullYear(), m = String(dt.getMonth() + 1).padStart(2, '0'), d = String(dt.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${d}`;
+        h += `<label style="display:inline-flex; align-items:center; gap:4px; margin:3px 8px 3px 0; font-size:12px;"><input type="checkbox" name="swapChk" value="${iso}" style="width:auto;"> ${fmtDate(iso)}</label>`;
+        found++;
       }
+      dt.setDate(dt.getDate() + 1);
     }
     box.innerHTML = h;
   }
@@ -592,15 +644,13 @@
     alert(r.message); initAfterLogin();
   }
 
-  // --- MANAGER ---
   function renderManagerDashboard(res) {
     const pendL = (res.leaves || []).filter(l => l.managerStatus === 'Pending');
     const pendP = (res.perms || []).filter(p => p.status === 'Pending');
     document.getElementById('mgrKpiLeaves').innerText = pendL.length;
     document.getElementById('mgrKpiPerms').innerText = pendP.length;
     const todayNum = new Date().getDate();
-    const pres = (res.monthData?.rows || []).filter(r => ['1','W'].includes(r.days[todayNum])).length;
-    document.getElementById('mgrKpiPresent').innerText = pres;
+    document.getElementById('mgrKpiPresent').innerText = (res.monthData?.rows || []).filter(r => ['1','W'].includes(r.days[todayNum])).length;
 
     document.getElementById('mgrLeaveList').innerHTML = (res.leaves || []).map(l => `
       <div class="status-tile ${tileCls(l.managerStatus)}">
@@ -616,7 +666,6 @@
       </div>`).join('') || '<small>कोणतीही विनंती नाही.</small>';
   }
 
-  // --- ADMIN ---
   async function loadGridData() { const r = await apiCall({ action: 'getMonthData', monthStr: document.getElementById('gridMonth').value }); if (r.success) { cache.monthData = r.data; renderGrid(r.data); renderSalaryTable(r.data); } }
   function renderGrid(data) {
     let h = `<thead><tr><th class="sticky-name">नाव</th><th>दंड</th><th>P</th><th>A</th>`;
@@ -635,8 +684,8 @@
     document.getElementById('hrLeaveList').innerHTML = (list || []).map(l => `
       <div class="status-tile ${tileCls(l.finalStatus)}">
         <b>${l.name}</b> — ${fmtDate(l.fromDate)}${l.fromDate!==l.toDate?' ते '+fmtDate(l.toDate):''}<br>
-        Mgr: ${badge(l.managerStatus)} ${l.managerReason||''} | HR: ${badge(l.hrStatus)}<br>
-        ${l.hrStatus==='Pending'?`<button class="ok" style="margin-top:6px;" onclick="actLeave('${l.reqId}','Admin','Approved')">HR Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>`:''}
+        Mgr/HR: ${badge(l.managerStatus)} ${l.managerReason||''} | Admin: ${badge(l.hrStatus)}<br>
+        ${l.hrStatus==='Pending'?`<button class="ok" style="margin-top:6px;" onclick="actLeave('${l.reqId}','Admin','Approved')">Admin Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>`:''}
       </div>`).join('') || '<small>कोणतीही विनंती नाही.</small>';
   }
   function renderAdminPerms(list) {
@@ -656,14 +705,24 @@
       gajananOnly.map(r => `<tr><td style="text-align:left;"><b>${r.name}</b></td><td>${r.present}</td><td>${r.absent}</td><td>₹${r.baseSalary}</td><td>-₹${r.absentCut}</td><td>-₹${r.totalFine}</td><td><b>₹${r.netSalary}</b></td></tr>`).join('') + `</tbody>`;
   }
 
+  // Admin: Base Salary ani Week Off donhi edit karun Save
   function renderEmpTable() {
     const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-    document.getElementById('empListTable').innerHTML = `<thead><tr><th>नाव</th><th>Payroll</th><th>Week Off</th><th>Save</th></tr></thead><tbody>` +
+    document.getElementById('empListTable').innerHTML = `<thead><tr><th>नाव</th><th>Payroll</th><th>Base Salary ₹</th><th>Week Off</th><th>Save</th></tr></thead><tbody>` +
       allEmployeesList.map(e => `<tr><td style="text-align:left;"><b>${e.name}</b></td><td>${e.payrollType}</td>
+        <td><input type="number" id="sal_${e.empId}" value="${e.baseSalary}" style="width:90px;"></td>
         <td><select id="wo_${e.empId}">${days.map(d => `<option ${d===e.weekOff?'selected':''}>${d}</option>`).join('')}</select></td>
-        <td><button class="ok" onclick="saveWO('${e.empId}')">Save</button></td></tr>`).join('') + `</tbody>`;
+        <td><button class="ok" onclick="saveEmpRow('${e.empId}')">Save</button></td></tr>`).join('') + `</tbody>`;
   }
-  async function saveWO(empId) { const r = await apiCall({ action: 'updateWeekOff', empId, weekOff: document.getElementById('wo_'+empId).value }); alert(r.message); }
+  async function saveEmpRow(empId) {
+    const r = await apiCall({
+      action: 'updateEmpDetails', empId,
+      weekOff: document.getElementById('wo_'+empId).value,
+      baseSalary: document.getElementById('sal_'+empId).value
+    });
+    alert(r.message);
+    initAfterLogin();
+  }
   async function submitEmp() {
     const r = await apiCall({
       action: 'addEmployee',
@@ -686,7 +745,6 @@
   async function actPerm(permId, decision) { const r = await apiCall({ action: 'processPhotoPerm', permId, decision }); alert(r.message); initAfterLogin(); }
   async function shareDailyWAReport() { const r = await apiCall({ action: 'getDailyWAReport', dateStr: isoDate }); if (r.success) window.open('https://wa.me/?text=' + encodeURIComponent(r.reportText), '_blank'); }
 
-  // दंड रिपोर्ट वेगळा (Gajanan Sales नाव नाही)
   function openFineReportModal() {
     const rows = (cache?.monthData?.rows || []).map(r => `<tr><td>${r.name}</td><td><b>₹${r.totalFine}</b></td></tr>`).join('');
     document.getElementById('slipContent').innerHTML = `
