@@ -4,141 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gajanan Sales - Attendance & HR</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #ea580c;
-      --primary-dark: #c2410c;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --green-bg: #dcfce7;
-      --green-text: #166534;
-      --amber-bg: #fef3c7;
-      --amber-text: #92400e;
-      --red-bg: #fee2e2;
-      --red-text: #991b1b;
+      --primary: #ea580c; --primary-dark: #c2410c;
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --green-bg: #dcfce7; --green-text: #166534;
+      --amber-bg: #fef3c7; --amber-text: #92400e;
+      --red-bg: #fee2e2; --red-text: #991b1b;
     }
     * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; }
-
-    /* Header */
     .header {
-      background: linear-gradient(135deg, #ea580c, #c2410c);
-      color: #fff;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, #ea580c, #c2410c); color: #fff;
+      padding: 13px 20px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12); position: sticky; top: 0; z-index: 50;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-dot {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: #fff; color: var(--primary);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 15px;
+      width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
     }
-    .brand h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand h2 { margin: 0; font-size: 16px; font-weight: 700; }
     .brand span { font-size: 11px; opacity: 0.9; display: block; }
-
     .container { max-width: 1200px; margin: 18px auto; padding: 0 14px; }
     .container.wide { max-width: 98%; }
     .card {
       background: var(--card); border-radius: 12px; padding: 18px;
-      box-shadow: 0 1px 4px rgba(15,23,42,0.06);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.06); border: 1px solid var(--border); margin-bottom: 16px;
     }
-    .card h3 { margin: 0 0 12px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-
-    /* Buttons & Inputs */
+    .card h3 { margin: 0 0 12px; font-size: 15px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     button {
-      background: var(--primary); color: #fff; border: none;
-      padding: 9px 14px; border-radius: 8px; cursor: pointer;
-      font-weight: 600; font-size: 13px; transition: 0.15s;
+      background: var(--primary); color: #fff; border: none; padding: 9px 14px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.15s;
     }
     button:hover { background: var(--primary-dark); }
     button.sec { background: #334155; }
     button.ok { background: #16a34a; }
-    button.ok:hover { background: #15803d; }
     button.danger { background: #dc2626; }
-    button.danger:hover { background: #b91c1c; }
     button.ghost { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); }
-    input, select {
-      padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 13px; background: #fff; color: var(--text);
-    }
-    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
-
-    /* Tabs */
+    input, select { padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; background: #fff; }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn {
-      background: #fff; color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; font-weight: 600;
-    }
+    .tab-btn { background: #fff; color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Status Badges (Approved = Green, Pending = Amber, Rejected = Red) */
-    .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
-    }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-approved { background: var(--green-bg); color: var(--green-text); border: 1px solid #86efac; }
     .badge-pending { background: var(--amber-bg); color: var(--amber-text); border: 1px solid #fcd34d; }
     .badge-rejected { background: var(--red-bg); color: var(--red-text); border: 1px solid #fca5a5; }
-
-    /* Login Card */
     .login-wrap { max-width: 390px; margin: 70px auto; }
     .login-card { padding: 28px; text-align: center; }
-    .login-card h3 { border: none; font-size: 18px; margin-bottom: 4px; }
-    .login-sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
     .field { text-align: left; margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     .field input { width: 100%; }
-
-    /* Grid Table */
     .grid-wrap { overflow-x: auto; max-height: 62vh; border: 1px solid #cbd5e1; border-radius: 8px; }
     table.sheet { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
     table.sheet th, table.sheet td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; white-space: nowrap; }
-    table.sheet thead th { background: #1e293b; color: #fff; position: sticky; top: 0; z-index: 2; font-weight: 600; }
+    table.sheet thead th { background: #1e293b; color: #fff; position: sticky; top: 0; z-index: 2; }
     .sticky-name { position: sticky; left: 0; z-index: 1; font-weight: 700; text-align: left !important; min-width: 155px; }
     .row-teal td { background: #e0f2fe; }
     .row-pink td { background: #fce7f3; }
-    .total-row td { background: #dc2626 !important; color: #fff; font-weight: 700; font-size: 13px; }
-    .cell-input { width: 34px; text-align: center; padding: 2px; border: none; background: transparent; font-weight: 700; font-size: 12px; }
-    .cell-input:focus { background: #fef08a; border-radius: 4px; }
-
+    .total-row td { background: #dc2626 !important; color: #fff; font-weight: 700; }
+    .cell-input { width: 34px; text-align: center; padding: 2px; border: none; background: transparent; font-weight: 700; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .hidden { display: none !important; }
-
-    /* Loading Spinner */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: flex; align-items: center; justify-content: center; z-index: 100; padding: 14px;
+    }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 520px; width: 100%; padding: 20px; box-shadow: 0 20px 30px rgba(0,0,0,0.2); }
     .loader-overlay {
       position: fixed; inset: 0; background: rgba(15,23,42,0.45);
       display: flex; align-items: center; justify-content: center; z-index: 999;
     }
-    .spinner-box {
-      background: #fff; padding: 20px 28px; border-radius: 12px;
-      display: flex; align-items: center; gap: 12px; font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-    .spinner {
-      width: 24px; height: 24px; border: 3px solid #fed7aa;
-      border-top-color: var(--primary); border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
+    .spinner-box { background: #fff; padding: 20px 28px; border-radius: 12px; display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .spinner { width: 22px; height: 22px; border: 3px solid #fed7aa; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     .slip-box { border: 2px solid #0f172a; padding: 20px; background: #fff; max-width: 750px; margin: auto; border-radius: 8px; }
-    @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea { position: absolute; left: 0; top: 0; width: 100%; }
-      .no-print { display: none !important; }
-    }
+    @media print { body * { visibility: hidden; } #printArea, #printArea * { visibility: visible; } #printArea { position: absolute; left: 0; top: 0; width: 100%; } .no-print { display: none !important; } }
   </style>
 </head>
 <body>
@@ -147,13 +89,35 @@
   <div class="spinner-box"><div class="spinner"></div><span>प्रक्रिया सुरू आहे...</span></div>
 </div>
 
+<!-- LEAVE CONFLICT POP-UP MODAL -->
+<div id="conflictModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#ea580c;">सुट्टी तपासा (Week Off व कव्हरेज)</h3>
+    <div id="conflictDetails" style="font-size:13px; margin-bottom:12px;"></div>
+    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-bottom:12px;">
+      <label style="font-size:12px; font-weight:700; display:block; margin-bottom:6px;">Week Off असलेल्या स्टाफला WhatsApp वर विचारा:</label>
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
+        <select id="coverStaffSelect" style="flex:1;"></select>
+        <button class="ok" onclick="askCoverOnWA()">WhatsApp विचारा</button>
+      </div>
+      <label style="font-size:12px; font-weight:700; display:block; margin-bottom:4px;">त्यांचे उत्तर (Manager ला दिसेल):</label>
+      <select id="coverStatusSelect" style="width:100%;">
+        <option value="Yet Ahe (Ho)">हो, तो माझ्या जागी यायला तयार आहे</option>
+        <option value="Yet Nahi (Nahi)">नाही, त्याला यायला जमणार नाही</option>
+        <option value="Not Asked">अजून विचारले नाही</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="sec" onclick="document.getElementById('conflictModal').classList.add('hidden')">रद्द करा</button>
+      <button onclick="confirmLeaveSubmit()">Manager कडे Approval पाठवा</button>
+    </div>
+  </div>
+</div>
+
 <div class="header no-print">
   <div class="brand">
     <div class="brand-dot">GS</div>
-    <div>
-      <h2>GAJANAN SALES</h2>
-      <span>Attendance, Leave & HR System</span>
-    </div>
+    <div><h2>GAJANAN SALES</h2><span>Attendance, Leave & HR System</span></div>
   </div>
   <div id="userInfo" class="hidden" style="display:flex; align-items:center; gap:10px;">
     <span id="loggedName" style="font-size:13px; font-weight:600;"></span>
@@ -161,21 +125,15 @@
   </div>
 </div>
 
-<!-- LOGIN VIEW -->
+<!-- LOGIN -->
 <div id="loginView" class="login-wrap">
   <div class="card login-card">
     <h3>Welcome Back</h3>
-    <div class="login-sub">Admin, Manager किंवा Staff लॉगिन करा</div>
-    <div class="field">
-      <label>Username</label>
-      <input type="text" id="loginUser" placeholder="ud. admin / udaycom / rohit">
-    </div>
-    <div class="field">
-      <label>Password</label>
-      <input type="password" id="loginPass" placeholder="Password टाका" onkeydown="if(event.key==='Enter') doLogin()">
-    </div>
-    <button onclick="doLogin()" style="width:100%; padding:11px; margin-top:6px;">Login Kara</button>
-    <p id="loginMsg" style="color:#dc2626; font-size:13px; font-weight:600; margin-top:10px;"></p>
+    <p style="color:var(--muted); font-size:13px;">Admin, Manager किंवा Staff लॉगिन करा</p>
+    <div class="field"><label>Username</label><input type="text" id="loginUser" placeholder="admin / udaycom / rohit"></div>
+    <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="Password" onkeydown="if(event.key==='Enter') doLogin()"></div>
+    <button onclick="doLogin()" style="width:100%; padding:11px;">Login</button>
+    <p id="loginMsg" style="color:#dc2626; font-size:13px; font-weight:600;"></p>
   </div>
 </div>
 
@@ -184,29 +142,26 @@
   <div class="tabs no-print">
     <button class="tab-btn active" onclick="showAdminTab('tabGrid', this)">हजेरी व दंड (Grid)</button>
     <button class="tab-btn" onclick="showAdminTab('tabLeaves', this)">सुट्टी मंजुरी (HR)</button>
+    <button class="tab-btn" onclick="showAdminTab('tabPhotoPerms', this)">फोटो परमिशन</button>
     <button class="tab-btn" onclick="showAdminTab('tabSelfies', this)">सेल्फी आणि Storage</button>
     <button class="tab-btn" onclick="showAdminTab('tabSalary', this)">पगार व स्लिप</button>
     <button class="tab-btn" onclick="showAdminTab('tabEmp', this)">स्टाफ व Week Off</button>
   </div>
 
-  <!-- 1. GRID -->
   <div id="tabGrid" class="card">
-    <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
-      <input type="month" id="gridMonth">
-      <button onclick="loadGridData()">लोड करा</button>
+    <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px;">
+      <input type="month" id="gridMonth"><button onclick="loadGridData()">लोड करा</button>
     </div>
     <div class="grid-wrap"><table class="sheet" id="mainGridTable"></table></div>
     <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:16px;">
       <table class="sheet" style="width:auto;">
-        <thead><tr><th colspan="2">दंड नियम (कोड)</th></tr></thead>
+        <thead><tr><th colspan="2">दंड नियम</th></tr></thead>
         <tbody>
-          <tr><td>हजर</td><td><b>1</b> (₹0)</td></tr>
-          <tr><td>Week Off</td><td><b>W</b> (₹0)</td></tr>
-          <tr><td>Approved Leave</td><td><b>0</b> (₹0)</td></tr>
-          <tr><td>न सांगता सुट्टी</td><td><b>200</b> (₹200)</td></tr>
-          <tr><td>उशीर होईल मेसेज</td><td><b>U</b> (₹0)</td></tr>
-          <tr><td>9:31-10:00 / 10:01-11:00</td><td><b>50</b> / <b>70</b></td></tr>
-          <tr><td>11:01-02:00 / After 02:00</td><td><b>100</b> / <b>150</b></td></tr>
+          <tr><td>हजर / Week Off / Approved</td><td><b>1</b> / <b>W</b> / <b>0</b> (₹0)</td></tr>
+          <tr><td>उशीर होईल (महिना 2 वेळा फ्री)</td><td><b>U</b></td></tr>
+          <tr><td>9:31 - 10:00</td><td><b>50</b> (₹50)</td></tr>
+          <tr><td>10:00 नंतर</td><td><b>70</b> (₹70)</td></tr>
+          <tr><td>उशीर म्हणून गैरहजर</td><td><b>200</b> (₹200)</td></tr>
         </tbody>
       </table>
       <table class="sheet" style="width:auto;">
@@ -222,70 +177,56 @@
     </div>
   </div>
 
-  <!-- 2. HR LEAVES -->
   <div id="tabLeaves" class="card hidden">
     <h3>सुट्टीची मंजुरी (Main HR)</h3>
     <div style="overflow-x:auto;">
       <table class="sheet" id="hrLeaveTable">
-        <thead><tr><th>नाव</th><th>Branch</th><th>सुट्टी तारीख</th><th>त्या दिवशी Week Off</th><th>कारण</th><th>Manager</th><th>HR</th><th>अंतिम स्थिती</th><th>कृती</th></tr></thead>
+        <thead><tr><th>नाव</th><th>कालावधी</th><th>Week Off तपशील</th><th>Swap</th><th>कव्हरेज (Cover)</th><th>कारण</th><th>Mgr</th><th>HR</th><th>स्थिती</th><th>कृती</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
   </div>
 
-  <!-- 3. SELFIE LOGS -->
-  <div id="tabSelfies" class="card hidden">
-    <h3>Daily Selfie Logs आणि स्टोरेज व्यवस्थापन</h3>
-    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-      <input type="date" id="selfieFilterDate">
-      <button onclick="loadSelfieLogs()">फोटो पहा</button>
-      <span style="margin-left:auto; font-weight:600;">जुने फोटो डिलीट:</span>
-      <select id="deleteDays">
-        <option value="30">30 दिवसांपेक्षा जुने</option>
-        <option value="60" selected>60 दिवसांपेक्षा जुने</option>
-        <option value="90">90 दिवसांपेक्षा जुने</option>
-      </select>
-      <button class="danger" onclick="triggerDeleteOld()">Delete Old Photos</button>
-    </div>
-    <table class="sheet" id="selfieTable">
-      <thead><tr><th>तारीख</th><th>वेळ</th><th>नाव</th><th>Branch</th><th>Size</th><th>फोटो</th></tr></thead>
+  <div id="tabPhotoPerms" class="card hidden">
+    <h3>राहिलेल्या फोटोची परमिशन (Admin/HR)</h3>
+    <table class="sheet" id="adminPermTable">
+      <thead><tr><th>नाव</th><th>Branch</th><th>तारीख</th><th>Recommendation</th><th>कारण</th><th>स्थिती</th><th>कृती</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
 
-  <!-- 4. SALARY -->
+  <div id="tabSelfies" class="card hidden">
+    <h3>Daily Selfie Logs आणि स्टोरेज व्यवस्थापन</h3>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+      <input type="date" id="selfieFilterDate"><button onclick="loadSelfieLogs()">फोटो पहा</button>
+      <span style="margin-left:auto; font-weight:600;">जुने फोटो डिलीट:</span>
+      <select id="deleteDays"><option value="30">30 दिवसांपेक्षा जुने</option><option value="60" selected>60 दिवसांपेक्षा जुने</option><option value="90">90 दिवसांपेक्षा जुने</option></select>
+      <button class="danger" onclick="triggerDeleteOld()">Delete Old Photos</button>
+    </div>
+    <table class="sheet" id="selfieTable"><thead><tr><th>तारीख</th><th>वेळ</th><th>नाव</th><th>Branch</th><th>Size</th><th>फोटो</th></tr></thead><tbody></tbody></table>
+  </div>
+
   <div id="tabSalary" class="card hidden">
     <h3>पगार रिपोर्ट व स्लिप</h3>
     <div style="overflow-x:auto;">
       <table class="sheet" id="salaryTable">
-        <thead><tr><th>नाव</th><th>WeekOff</th><th>Present</th><th>Absent</th><th>U</th><th>Base ₹</th><th>Absent Cut</th><th>दंड</th><th>Incentive</th><th>Net ₹</th><th>Slip</th></tr></thead>
+        <thead><tr><th>नाव</th><th>WeekOff</th><th>P</th><th>A</th><th>U</th><th>Base ₹</th><th>Absent Cut</th><th>दंड</th><th>Incentive</th><th>Net ₹</th><th>Slip</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
   </div>
 
-  <!-- 5. EMPLOYEES -->
   <div id="tabEmp" class="card hidden">
     <h3>नवीन स्टाफ जोडा</h3>
     <div class="form-grid">
-      <input type="text" id="newName" placeholder="पूर्ण नाव">
-      <input type="text" id="newUser" placeholder="Username">
+      <input type="text" id="newName" placeholder="पूर्ण नाव"><input type="text" id="newUser" placeholder="Username">
       <input type="text" id="newPass" placeholder="Password">
       <select id="newRole"><option value="Staff">Staff</option><option value="Manager">Manager</option><option value="Admin">Admin/HR</option></select>
-      <input type="text" id="newBranch" placeholder="Branch">
-      <input type="number" id="newSalary" placeholder="Base Salary ₹">
+      <input type="text" id="newBranch" placeholder="Branch"><input type="number" id="newSalary" placeholder="Base Salary ₹">
       <select id="newWeekOff"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
-      <div><small>Gajanan Join:</small><input type="date" id="newGajDate" style="width:100%;"></div>
-      <div><small>Co. Payroll:</small><input type="date" id="newCoDate" style="width:100%;"></div>
       <button onclick="submitEmp()">स्टाफ जोडा</button>
     </div>
-    <h3 style="margin-top:16px;">स्टाफ लिस्ट आणि Week Off सेटिंग</h3>
-    <div style="overflow-x:auto;">
-      <table class="sheet" id="empListTable">
-        <thead><tr><th>ID</th><th>नाव</th><th>Role</th><th>Branch</th><th>Salary</th><th>Week Off बदला</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
+    <table class="sheet" id="empListTable"><thead><tr><th>ID</th><th>नाव</th><th>Role</th><th>Branch</th><th>Salary</th><th>Week Off बदला</th></tr></thead><tbody></tbody></table>
   </div>
 </div>
 
@@ -295,10 +236,17 @@
     <h3>ब्रांच मॅनेजर - सुट्टी मंजुरी</h3>
     <div style="overflow-x:auto;">
       <table class="sheet" id="mgrLeaveTable">
-        <thead><tr><th>नाव</th><th>सुट्टी तारीख</th><th>त्या दिवशी Week Off</th><th>कारण</th><th>स्थिती</th><th>कृती</th></tr></thead>
+        <thead><tr><th>नाव</th><th>कालावधी</th><th>Week Off तपशील</th><th>Swap</th><th>कव्हरेज (Cover)</th><th>कारण</th><th>स्थिती</th><th>कृती</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
+  </div>
+  <div class="card">
+    <h3>राहिलेल्या फोटोची परमिशन विनंती</h3>
+    <table class="sheet" id="mgrPermTable">
+      <thead><tr><th>नाव</th><th>तारीख</th><th>Recommendation</th><th>कारण</th><th>स्थिती</th><th>कृती</th></tr></thead>
+      <tbody></tbody>
+    </table>
   </div>
 </div>
 
@@ -310,36 +258,51 @@
       <input type="file" id="selfieInput" accept="image/*" capture="user">
       <button class="ok" onclick="compressAndUploadSelfie()">सेल्फी अपलोड करून हजेरी लावा</button>
     </div>
-    <p id="selfieMsg" style="font-size:13px; font-weight:600; margin-bottom:0;"></p>
+    <p id="selfieMsg" style="font-size:13px; font-weight:600;"></p>
   </div>
 
   <div class="card">
-    <h3>2. सकाळी 7 च्या आत 'उशीर होईल (U)' कळवा</h3>
+    <h3>2. उशीर होईल (महिना 2 वेळा फ्री, 7 नंतर फाइन पण कळवणे आवश्यक)</h3>
     <button class="sec" onclick="sendLateInfo()">आज उशीर होईल (WhatsApp ग्रुप)</button>
-    <p id="lateMsg" style="font-size:13px; font-weight:600; margin-bottom:0;"></p>
+    <p id="lateMsg" style="font-size:13px; font-weight:600;"></p>
   </div>
 
   <div class="card">
-    <h3>3. सुट्टीची विनंती (Leave Request)</h3>
+    <h3>3. सुट्टीची विनंती (Multi-Day + Week Off Swap)</h3>
     <div class="form-grid">
-      <input type="date" id="reqLeaveDate">
-      <input type="text" id="reqLeaveReason" placeholder="कारण लिहा">
-      <button onclick="applyLeave()">सुट्टीसाठी विनंती पाठवा</button>
+      <div><small>From Date:</small><input type="date" id="reqFromDate" style="width:100%;"></div>
+      <div><small>To Date:</small><input type="date" id="reqToDate" style="width:100%;"></div>
+      <div><small>कारण:</small><input type="text" id="reqLeaveReason" placeholder="कारण लिहा" style="width:100%;"></div>
+      <div style="display:flex; align-items:center; gap:6px; padding-top:14px;">
+        <input type="checkbox" id="chkSwap" onchange="document.getElementById('swapDateWrap').classList.toggle('hidden', !this.checked)">
+        <label for="chkSwap" style="font-size:12px; font-weight:600;">Week Off ला कामावर येईन (Swap)</label>
+      </div>
+      <div id="swapDateWrap" class="hidden"><small>कोणत्या तारखेला काम कराल?</small><input type="date" id="swapWorkDate" style="width:100%;"></div>
+      <div style="padding-top:16px;"><button onclick="openConflictPopup()" style="width:100%;">सुट्टी तपासा व पाठवा</button></div>
     </div>
-    <p id="leaveMsg" style="color:#16a34a; font-weight:600;"></p>
-    <div style="overflow-x:auto;">
+    <div style="overflow-x:auto; margin-top:10px;">
       <table class="sheet" id="staffLeaveTable">
-        <thead><tr><th>तारीख</th><th>कारण</th><th>Manager</th><th>HR</th><th>अंतिम स्थिती</th></tr></thead>
+        <thead><tr><th>कालावधी</th><th>Swap</th><th>कारण</th><th>Manager</th><th>HR</th><th>अंतिम स्थिती</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
   </div>
 
   <div class="card">
-    <h3>4. माझा हजेरी, दंड व पगार रिपोर्ट</h3>
-    <div style="display:flex; gap:10px; margin-bottom:12px;">
-      <input type="month" id="staffMonth">
-      <button onclick="loadStaffData()">रिपोर्ट पहा</button>
+    <h3>4. चूकून सेल्फी राहिल्यास परमिशन घ्या (Recommendation सह)</h3>
+    <div class="form-grid">
+      <div><small>तारीख:</small><input type="date" id="permDate" style="width:100%;"></div>
+      <div><small>कोणाचे Recommendation?</small><select id="permWitness" style="width:100%;"></select></div>
+      <div><small>कारण:</small><input type="text" id="permReason" placeholder="कारण लिहा" style="width:100%;"></div>
+      <div style="padding-top:16px;"><button class="sec" onclick="submitPhotoPerm()" style="width:100%;">Permission पाठवा</button></div>
+    </div>
+    <table class="sheet" id="staffPermTable"><thead><tr><th>तारीख</th><th>Recommendation</th><th>कारण</th><th>स्थिती</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h3>5. माझा हजेरी, दंड व पगार रिपोर्ट</h3>
+    <div style="display:flex; gap:10px; margin-bottom:10px;">
+      <input type="month" id="staffMonth"><button onclick="loadStaffData()">रिपोर्ट पहा</button>
     </div>
     <div id="staffSummary"></div>
   </div>
@@ -356,118 +319,129 @@
 
 <script>
   // ▼▼▼ TUMCHI APPS SCRIPT WEB APP URL ITHE PASTE KARA ▼▼▼
-  const API_URL = "https://script.google.com/macros/s/AKfycbywZORtfUmTMgeomMmRM0f5ml5BchTwIwvx4dNvC2B5mU9iZ28CD7jdNk45CkIU0X6S/exec";
+  const API_URL = "TUMCHI_APPS_SCRIPT_WEB_APP_URL";
 
-  let currentUser = null;
-  let currentData = null;
-
+  let currentUser = null, currentData = null, allEmployeesList = [];
   const isoDate = new Date().toISOString().split('T')[0];
   const isoMonth = isoDate.slice(0, 7);
-  document.getElementById('gridMonth').value = isoMonth;
-  document.getElementById('staffMonth').value = isoMonth;
-  document.getElementById('selfieFilterDate').value = isoDate;
-  document.getElementById('reqLeaveDate').value = isoDate;
+  ['gridMonth','staffMonth'].forEach(id => document.getElementById(id).value = isoMonth);
+  ['selfieFilterDate','reqFromDate','reqToDate','permDate'].forEach(id => document.getElementById(id).value = isoDate);
 
   async function apiCall(payload) {
     document.getElementById('loader').classList.remove('hidden');
     try {
       const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
       return await res.json();
     } catch (err) {
-      alert('Network Error: कृपया API_URL आणि इंटरनेट कनेक्शन तपासा.');
+      alert('Network Error: कृपया API_URL आणि इंटरनेट तपासा.');
       return { success: false, message: err.message };
     } finally {
       document.getElementById('loader').classList.add('hidden');
     }
   }
 
-  function statusBadge(status) {
-    const s = String(status || '').toLowerCase();
-    if (s.includes('approved')) return `<span class="badge badge-approved">✔ ${status}</span>`;
-    if (s.includes('rejected')) return `<span class="badge badge-rejected">✖ ${status}</span>`;
-    return `<span class="badge badge-pending">⏳ ${status}</span>`;
+  function statusBadge(s) {
+    const t = String(s || '').toLowerCase();
+    if (t.includes('approved')) return `<span class="badge badge-approved">✔ ${s}</span>`;
+    if (t.includes('rejected')) return `<span class="badge badge-rejected">✖ ${s}</span>`;
+    return `<span class="badge badge-pending">⏳ ${s}</span>`;
   }
 
   async function doLogin() {
     const u = document.getElementById('loginUser').value.trim();
     const p = document.getElementById('loginPass').value.trim();
-    if (!u || !p) return document.getElementById('loginMsg').innerText = 'Username आणि Password टाका.';
     const res = await apiCall({ action: 'login', username: u, password: p });
     if (!res.success) return document.getElementById('loginMsg').innerText = res.message;
-
     currentUser = res;
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('userInfo').classList.remove('hidden');
     document.getElementById('loggedName').innerText = `${res.name} (${res.role})`;
 
+    const empRes = await apiCall({ action: 'getEmployees' });
+    if (empRes.success) allEmployeesList = empRes.data;
+
     if (res.role === 'Admin') {
       document.getElementById('adminView').classList.remove('hidden');
-      await loadGridData();
-      await loadEmpTable();
-      await loadLeaves('Admin');
+      loadGridData(); loadEmpTable(); loadLeaves('Admin'); loadPhotoPerms('Admin');
     } else if (res.role === 'Manager') {
       document.getElementById('managerView').classList.remove('hidden');
-      await loadLeaves('Manager');
+      loadLeaves('Manager'); loadPhotoPerms('Manager');
     } else {
       document.getElementById('staffView').classList.remove('hidden');
-      await loadStaffData();
-      await loadLeaves('Staff');
+      document.getElementById('permWitness').innerHTML = allEmployeesList
+        .filter(e => e.empId !== res.empId).map(e => `<option value="${e.name}">${e.name}</option>`).join('');
+      loadStaffData(); loadLeaves('Staff'); loadPhotoPerms('Staff');
     }
   }
 
   function showAdminTab(id, btn) {
-    ['tabGrid','tabLeaves','tabSelfies','tabSalary','tabEmp'].forEach(t => document.getElementById(t).classList.add('hidden'));
+    ['tabGrid','tabLeaves','tabPhotoPerms','tabSelfies','tabSalary','tabEmp'].forEach(t => document.getElementById(t).classList.add('hidden'));
     document.getElementById(id).classList.remove('hidden');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     if (id === 'tabLeaves') loadLeaves('Admin');
+    if (id === 'tabPhotoPerms') loadPhotoPerms('Admin');
     if (id === 'tabSelfies') loadSelfieLogs();
     if (id === 'tabSalary') renderSalaryTable();
   }
 
-  async function loadGridData() {
-    const m = document.getElementById('gridMonth').value;
-    const res = await apiCall({ action: 'getMonthData', monthStr: m, empIdFilter: null });
+  // --- LEAVE CONFLICT POP-UP ---
+  async function openConflictPopup() {
+    const f = document.getElementById('reqFromDate').value;
+    const t = document.getElementById('reqToDate').value || f;
+    const r = document.getElementById('reqLeaveReason').value.trim();
+    if (!f || !r) return alert('तारीख आणि कारण दोन्ही भरा!');
+
+    const res = await apiCall({ action: 'checkLeaveConflicts', branch: currentUser.branch, fromDate: f, toDate: t, empId: currentUser.empId });
     if (!res.success) return;
-    currentData = res.data;
-    const data = currentData;
 
-    let head = `<thead><tr><th>Sr</th><th class="sticky-name">नाव</th><th>दंड</th><th>U</th><th>P</th><th>A</th>`;
-    for (let d = 1; d <= data.daysInMonth; d++) head += `<th>${d}</th>`;
-    head += `</tr></thead>`;
-
-    let body = `<tbody>`;
-    data.rows.forEach((r, idx) => {
-      body += `<tr class="${idx < 5 ? 'row-teal' : 'row-pink'}"><td>${idx+7}</td><td class="sticky-name">${r.name}</td><td><b>${r.totalFine}</b></td><td>${r.uCount}</td><td>${r.present}</td><td>${r.absent}</td>`;
-      for (let d = 1; d <= data.daysInMonth; d++) {
-        body += `<td><input class="cell-input" value="${r.days[d] || ''}" onchange="updateCell('${r.empId}','${r.name}',${d},this.value)"></td>`;
-      }
-      body += `</tr>`;
+    let html = '';
+    const coverSet = new Set();
+    res.data.forEach(c => {
+      c.weekOffStaff.forEach(n => coverSet.add(n));
+      html += `<div style="margin-bottom:8px; padding:8px; background:#fff7ed; border-radius:6px;">
+        <b>${c.date} (${c.dayName}):</b><br>
+        • Week Off: <b>${c.weekOffStaff.join(', ') || 'कोणाचा नाही'}</b><br>
+        • आधीच सुट्टीवर: <b>${c.onLeaveStaff.join(', ') || 'कोणी नाही'}</b>
+      </div>`;
     });
-    body += `<tr class="total-row"><td colspan="2">TOTAL</td><td>${data.fund.currentFine}</td><td colspan="${data.daysInMonth+3}"></td></tr></tbody>`;
-    document.getElementById('mainGridTable').innerHTML = head + body;
-    document.getElementById('fundPrev').value = data.fund.prevBalance;
-    document.getElementById('fundCurr').innerText = data.fund.currentFine;
-    document.getElementById('fundExp').value = data.fund.expense;
-    document.getElementById('fundClose').innerText = data.fund.closingBalance;
+    document.getElementById('conflictDetails').innerHTML = html;
+
+    const coverOpts = Array.from(coverSet);
+    document.getElementById('coverStaffSelect').innerHTML = coverOpts.length
+      ? coverOpts.map(n => `<option value="${n}">${n}</option>`).join('')
+      : `<option value="None">कोणताही Week Off नाही</option>`;
+
+    document.getElementById('conflictModal').classList.remove('hidden');
   }
 
-  async function updateCell(empId, name, day, val) {
-    await apiCall({ action: 'saveGridCell', monthStr: document.getElementById('gridMonth').value, empId, name, day, code: val });
-    loadGridData();
+  function askCoverOnWA() {
+    const cover = document.getElementById('coverStaffSelect').value;
+    const f = document.getElementById('reqFromDate').value;
+    const t = document.getElementById('reqToDate').value || f;
+    const msg = `नमस्कार ${cover}, ${currentUser.name} तुमच्या Week Off ला (${f}${f !== t ? ' ते ' + t : ''}) सुट्टी मागत आहे. तुम्हाला यायला जमेल का?`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   }
 
-  async function saveFund() {
+  async function confirmLeaveSubmit() {
+    const f = document.getElementById('reqFromDate').value;
+    const t = document.getElementById('reqToDate').value || f;
     const res = await apiCall({
-      action: 'saveFund', monthStr: document.getElementById('gridMonth').value,
-      prevBal: document.getElementById('fundPrev').value, expense: document.getElementById('fundExp').value
+      action: 'submitLeave',
+      empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch,
+      fromDate: f, toDate: t, reason: document.getElementById('reqLeaveReason').value.trim(),
+      adjustWeekOff: document.getElementById('chkSwap').checked,
+      swapWorkDate: document.getElementById('swapWorkDate').value,
+      coverStaff: document.getElementById('coverStaffSelect').value,
+      coverStatus: document.getElementById('coverStatusSelect').value
     });
+    document.getElementById('conflictModal').classList.add('hidden');
     alert(res.message);
-    loadGridData();
+    document.getElementById('reqLeaveReason').value = '';
+    loadLeaves('Staff');
   }
 
   async function loadLeaves(role) {
@@ -477,33 +451,30 @@
 
     if (role === 'Staff') {
       document.querySelector('#staffLeaveTable tbody').innerHTML = list.length
-        ? list.map(l => `<tr><td>${l.leaveDate}</td><td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td><td>${statusBadge(l.hrStatus)}</td><td>${statusBadge(l.finalStatus)}</td></tr>`).join('')
-        : '<tr><td colspan="5">अद्याप कोणतीही विनंती नाही.</td></tr>';
+        ? list.map(l => `<tr><td>${l.fromDate}${l.fromDate!==l.toDate?' ते '+l.toDate:''}</td><td>${l.adjustWeekOff==='YES'?'Swap: '+l.swapWorkDate:'-'}</td><td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td><td>${statusBadge(l.hrStatus)}</td><td>${statusBadge(l.finalStatus)}</td></tr>`).join('')
+        : '<tr><td colspan="6">अद्याप कोणतीही विनंती नाही.</td></tr>';
     } else if (role === 'Manager') {
       document.querySelector('#mgrLeaveTable tbody').innerHTML = list.length
         ? list.map(l => `<tr>
-            <td style="text-align:left;"><b>${l.name}</b></td>
-            <td>${l.leaveDate} (${l.dayName})</td>
-            <td style="font-size:11px;">${l.dayWeekOffs.join(', ') || '-'}</td>
-            <td>${l.reason}</td>
-            <td>${statusBadge(l.managerStatus)}</td>
-            <td>${l.managerStatus === 'Pending' ? `<button class="ok" onclick="actLeave('${l.reqId}','Manager','Approved')">Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Manager','Rejected')">Reject</button>` : 'Done'}</td>
+            <td><b>${l.name}</b></td><td>${l.fromDate}${l.fromDate!==l.toDate?' ते '+l.toDate:''}</td>
+            <td style="font-size:11px; text-align:left;">${l.dayDetails.join('<br>')}</td>
+            <td>${l.adjustWeekOff==='YES'?'Swap: '+l.swapWorkDate:'-'}</td>
+            <td style="font-size:11px;">${l.coverStaff || '-'}<br><b>${l.coverStatus}</b></td>
+            <td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td>
+            <td>${l.managerStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Manager','Approved')">Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Manager','Rejected')">Reject</button>`:'Done'}</td>
           </tr>`).join('')
-        : '<tr><td colspan="6">कोणतीही सुट्टी विनंती नाही.</td></tr>';
+        : '<tr><td colspan="8">कोणतीही विनंती नाही.</td></tr>';
     } else {
       document.querySelector('#hrLeaveTable tbody').innerHTML = list.length
         ? list.map(l => `<tr>
-            <td style="text-align:left;"><b>${l.name}</b></td>
-            <td>${l.branch}</td>
-            <td>${l.leaveDate} (${l.dayName})</td>
-            <td style="font-size:11px;">${l.dayWeekOffs.join(', ') || '-'}</td>
-            <td>${l.reason}</td>
-            <td>${statusBadge(l.managerStatus)}</td>
-            <td>${statusBadge(l.hrStatus)}</td>
-            <td>${statusBadge(l.finalStatus)}</td>
-            <td>${l.managerStatus === 'Approved' && l.hrStatus === 'Pending' ? `<button class="ok" onclick="actLeave('${l.reqId}','Admin','Approved')">HR Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>` : '-'}</td>
+            <td><b>${l.name}</b></td><td>${l.fromDate}${l.fromDate!==l.toDate?' ते '+l.toDate:''}</td>
+            <td style="font-size:11px; text-align:left;">${l.dayDetails.join('<br>')}</td>
+            <td>${l.adjustWeekOff==='YES'?'Swap: '+l.swapWorkDate:'-'}</td>
+            <td style="font-size:11px;">${l.coverStaff || '-'}<br><b>${l.coverStatus}</b></td>
+            <td>${l.reason}</td><td>${statusBadge(l.managerStatus)}</td><td>${statusBadge(l.hrStatus)}</td><td>${statusBadge(l.finalStatus)}</td>
+            <td>${l.managerStatus==='Approved'&&l.hrStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Admin','Approved')">HR Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>`:'-'}</td>
           </tr>`).join('')
-        : '<tr><td colspan="9">कोणतीही सुट्टी विनंती नाही.</td></tr>';
+        : '<tr><td colspan="10">कोणतीही विनंती नाही.</td></tr>';
     }
   }
 
@@ -515,20 +486,47 @@
     if (role === 'Admin') loadGridData();
   }
 
-  async function applyLeave() {
-    const d = document.getElementById('reqLeaveDate').value;
-    const r = document.getElementById('reqLeaveReason').value.trim();
-    if (!d || !r) return alert('तारीख आणि कारण दोन्ही भरा!');
-    const res = await apiCall({ action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, leaveDate: d, reason: r });
-    document.getElementById('leaveMsg').innerText = res.message;
-    document.getElementById('reqLeaveReason').value = '';
-    loadLeaves('Staff');
+  // --- PHOTO PERMISSION ---
+  async function submitPhotoPerm() {
+    const res = await apiCall({
+      action: 'submitPhotoPerm', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch,
+      date: document.getElementById('permDate').value, witnessName: document.getElementById('permWitness').value,
+      reason: document.getElementById('permReason').value
+    });
+    alert(res.message);
+    document.getElementById('permReason').value = '';
+    loadPhotoPerms('Staff');
   }
 
+  async function loadPhotoPerms(role) {
+    const res = await apiCall({ action: 'getPhotoPerms', role, branch: currentUser.branch, empId: currentUser.empId });
+    if (!res.success) return;
+    const list = res.data;
+    if (role === 'Staff') {
+      document.querySelector('#staffPermTable tbody').innerHTML = list.length
+        ? list.map(p => `<tr><td>${p.date}</td><td>${p.witnessName}</td><td>${p.reason}</td><td>${statusBadge(p.status)}</td></tr>`).join('')
+        : '<tr><td colspan="4">कोणतीही विनंती नाही.</td></tr>';
+    } else {
+      const target = role === 'Admin' ? '#adminPermTable tbody' : '#mgrPermTable tbody';
+      document.querySelector(target).innerHTML = list.length
+        ? list.map(p => `<tr><td><b>${p.name}</b></td>${role==='Admin'?`<td>${p.branch}</td>`:''}<td>${p.date}</td><td>${p.witnessName}</td><td>${p.reason}</td><td>${statusBadge(p.status)}</td>
+          <td>${p.status==='Pending'?`<button class="ok" onclick="actPhotoPerm('${p.permId}','Approved','${role}')">Approve</button> <button class="danger" onclick="actPhotoPerm('${p.permId}','Rejected','${role}')">Reject</button>`:'Done'}</td></tr>`).join('')
+        : `<tr><td colspan="${role==='Admin'?7:6}">कोणतीही विनंती नाही.</td></tr>`;
+    }
+  }
+
+  async function actPhotoPerm(permId, decision, role) {
+    const res = await apiCall({ action: 'processPhotoPerm', permId, decision });
+    alert(res.message);
+    loadPhotoPerms(role);
+    if (role === 'Admin') loadGridData();
+  }
+
+  // --- LATE MESSAGE, SELFIE, GRID, SALARY ---
   async function sendLateInfo() {
     const res = await apiCall({ action: 'submitLate', empId: currentUser.empId, name: currentUser.name });
     document.getElementById('lateMsg').innerText = res.message;
-    document.getElementById('lateMsg').style.color = res.success ? '#16a34a' : '#dc2626';
+    document.getElementById('lateMsg').style.color = '#92400e';
     if (res.success && res.waText) window.open('https://wa.me/?text=' + encodeURIComponent(res.waText), '_blank');
   }
 
@@ -541,11 +539,9 @@
       img.onload = async () => {
         const canvas = document.createElement('canvas');
         const scale = Math.min(1, 500 / img.width);
-        canvas.width = img.width * scale;
-        canvas.height = img.height * scale;
+        canvas.width = img.width * scale; canvas.height = img.height * scale;
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.45);
-        const res = await apiCall({ action: 'uploadSelfie', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, base64Data: compressedBase64 });
+        const res = await apiCall({ action: 'uploadSelfie', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, base64Data: canvas.toDataURL('image/jpeg', 0.45) });
         document.getElementById('selfieMsg').innerText = res.message;
         document.getElementById('selfieMsg').style.color = res.success ? '#16a34a' : '#dc2626';
         loadStaffData();
@@ -565,24 +561,51 @@
 
   async function triggerDeleteOld() {
     const days = document.getElementById('deleteDays').value;
-    if (!confirm(`${days} दिवसांपेक्षा जुने सर्व सेल्फी फोटो डिलीट करायचे का?`)) return;
+    if (!confirm(`${days} दिवसांपेक्षा जुने सर्व फोटो डिलीट करायचे का?`)) return;
     const res = await apiCall({ action: 'deleteOldSelfies', daysOld: days });
-    alert(res.message);
-    loadSelfieLogs();
+    alert(res.message); loadSelfieLogs();
   }
 
-  async function loadEmpTable() {
-    const res = await apiCall({ action: 'getEmployees' });
+  async function loadGridData() {
+    const res = await apiCall({ action: 'getMonthData', monthStr: document.getElementById('gridMonth').value, empIdFilter: null });
     if (!res.success) return;
+    currentData = res.data;
+    const data = currentData;
+    let head = `<thead><tr><th>Sr</th><th class="sticky-name">नाव</th><th>दंड</th><th>U</th><th>P</th><th>A</th>`;
+    for (let d = 1; d <= data.daysInMonth; d++) head += `<th>${d}</th>`;
+    let body = `<tbody>`;
+    data.rows.forEach((r, idx) => {
+      body += `<tr class="${idx<5?'row-teal':'row-pink'}"><td>${idx+7}</td><td class="sticky-name">${r.name}</td><td><b>${r.totalFine}</b></td><td>${r.uCount}</td><td>${r.present}</td><td>${r.absent}</td>`;
+      for (let d = 1; d <= data.daysInMonth; d++) body += `<td><input class="cell-input" value="${r.days[d]||''}" onchange="updateCell('${r.empId}','${r.name}',${d},this.value)"></td>`;
+      body += `</tr>`;
+    });
+    body += `<tr class="total-row"><td colspan="2">TOTAL</td><td>${data.fund.currentFine}</td><td colspan="${data.daysInMonth+3}"></td></tr></tbody>`;
+    document.getElementById('mainGridTable').innerHTML = head + '</tr></thead>' + body;
+    document.getElementById('fundPrev').value = data.fund.prevBalance;
+    document.getElementById('fundCurr').innerText = data.fund.currentFine;
+    document.getElementById('fundExp').value = data.fund.expense;
+    document.getElementById('fundClose').innerText = data.fund.closingBalance;
+  }
+
+  async function updateCell(empId, name, day, val) {
+    await apiCall({ action: 'saveGridCell', monthStr: document.getElementById('gridMonth').value, empId, name, day, code: val });
+    loadGridData();
+  }
+
+  async function saveFund() {
+    const res = await apiCall({ action: 'saveFund', monthStr: document.getElementById('gridMonth').value, prevBal: document.getElementById('fundPrev').value, expense: document.getElementById('fundExp').value });
+    alert(res.message); loadGridData();
+  }
+
+  function loadEmpTable() {
     const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-    document.querySelector('#empListTable tbody').innerHTML = res.data.map(e => `
+    document.querySelector('#empListTable tbody').innerHTML = allEmployeesList.map(e => `
       <tr><td>${e.empId}</td><td style="text-align:left;"><b>${e.name}</b></td><td>${e.role}</td><td>${e.branch}</td><td>₹${e.baseSalary}</td>
-      <td><select onchange="changeWeekOff('${e.empId}', this.value)">${days.map(d => `<option ${d === e.weekOff ? 'selected' : ''}>${d}</option>`).join('')}</select></td></tr>`).join('');
+      <td><select onchange="changeWeekOff('${e.empId}', this.value)">${days.map(d => `<option ${d===e.weekOff?'selected':''}>${d}</option>`).join('')}</select></td></tr>`).join('');
   }
 
   async function changeWeekOff(empId, weekOff) {
-    const res = await apiCall({ action: 'updateWeekOff', empId, weekOff });
-    alert(res.message);
+    const res = await apiCall({ action: 'updateWeekOff', empId, weekOff }); alert(res.message);
   }
 
   async function submitEmp() {
@@ -592,13 +615,13 @@
         name: document.getElementById('newName').value, username: document.getElementById('newUser').value,
         password: document.getElementById('newPass').value, role: document.getElementById('newRole').value,
         branch: document.getElementById('newBranch').value, baseSalary: document.getElementById('newSalary').value,
-        weekOff: document.getElementById('newWeekOff').value, gajananJoinDate: document.getElementById('newGajDate').value,
-        companyJoinDate: document.getElementById('newCoDate').value
+        weekOff: document.getElementById('newWeekOff').value, gajananJoinDate: '', companyJoinDate: ''
       }
     });
     alert(res.message);
-    loadEmpTable();
-    loadGridData();
+    const eRes = await apiCall({ action: 'getEmployees' });
+    if (eRes.success) allEmployeesList = eRes.data;
+    loadEmpTable(); loadGridData();
   }
 
   function renderSalaryTable() {
@@ -627,8 +650,7 @@
     const fineRows = r.fineDetails.length ? r.fineDetails.map(f => `<tr><td>${f.date}</td><td>${f.reason}</td><td>₹${f.amount}</td></tr>`).join('') : '<tr><td colspan="3">दंड नाही</td></tr>';
     document.getElementById('slipContent').innerHTML = `
       <div style="text-align:center; border-bottom:2px solid #ea580c; padding-bottom:8px; margin-bottom:12px;">
-        <h2 style="margin:0; color:#ea580c;">GAJANAN SALES</h2>
-        <p style="margin:4px 0; font-size:12px;">SALARY SLIP - ${currentData.month}</p>
+        <h2 style="margin:0; color:#ea580c;">GAJANAN SALES</h2><p style="margin:4px 0; font-size:12px;">SALARY SLIP - ${currentData.month}</p>
       </div>
       <table class="sheet" style="margin-bottom:12px;">
         <tr><td style="text-align:left;"><b>नाव:</b> ${r.name}</td><td style="text-align:left;"><b>Week Off:</b> ${r.weekOff}</td></tr>
@@ -638,8 +660,7 @@
         <thead><tr><th>Incentive</th><th>Absent Cut</th><th>एकूण दंड</th><th>Net Payable</th></tr></thead>
         <tbody><tr><td>₹${r.incentive}</td><td>₹${r.absentCut}</td><td>₹${r.totalFine}</td><td><b>₹${r.netSalary}</b></td></tr></tbody>
       </table>
-      <h4>दंड तपशील:</h4>
-      <table class="sheet"><thead><tr><th>तारीख</th><th>कारण</th><th>रक्कम</th></tr></thead><tbody>${fineRows}</tbody></table>`;
+      <h4>दंड तपशील:</h4><table class="sheet"><thead><tr><th>तारीख</th><th>कारण</th><th>रक्कम</th></tr></thead><tbody>${fineRows}</tbody></table>`;
     document.getElementById('printArea').classList.remove('hidden');
   }
 </script>
