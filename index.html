@@ -89,7 +89,6 @@
 </head>
 <body>
 
-<!-- BIRTHDAY MODAL (दिवसातून फक्त 2 वेळा) -->
 <div id="birthdayModal" class="modal-overlay hidden">
   <div class="modal-box" style="text-align:center;">
     <h2 id="bdayModalTitle" style="margin-top:0; color:#ea580c;">🎂 Happy Birthday!</h2>
@@ -98,7 +97,6 @@
   </div>
 </div>
 
-<!-- URGENT CAMERA POP-UP (09:25 - 09:35) -->
 <div id="urgentSelfieModal" class="modal-overlay hidden">
   <div class="modal-box" style="text-align:center;">
     <h3 style="color:#dc2626; margin-top:0;">⏰ वेळ संपत आली आहे!</h3>
@@ -107,7 +105,6 @@
   </div>
 </div>
 
-<!-- LEAVE CONFLICT MODAL -->
 <div id="conflictModal" class="modal-overlay hidden">
   <div class="modal-box">
     <h3 style="margin-top:0; color:#ea580c;">Week Off तपासा व कव्हर Approval</h3>
@@ -120,7 +117,6 @@
   </div>
 </div>
 
-<!-- HEADER -->
 <div class="header no-print">
   <div class="brand">
     <div class="avatar" id="headerAvatar">GS</div>
@@ -129,7 +125,6 @@
   <div id="userInfo" class="hidden"><button class="ghost" onclick="doLogout()">Logout</button></div>
 </div>
 
-<!-- LOADER -->
 <div id="dataLoaderCard" class="container hidden">
   <div class="card" style="text-align:center;">
     <b>डेटा लोड होत आहे, कृपया थांबा...</b>
@@ -137,7 +132,6 @@
   </div>
 </div>
 
-<!-- LOGIN -->
 <div id="loginView" class="login-wrap">
   <div class="card" style="text-align:center; padding:24px;">
     <h3 style="font-size:18px;">Login</h3>
@@ -266,7 +260,7 @@
   </div>
 
   <div id="mgrTickCard" class="card hidden">
-    <h3>Anna / Sharad हजेरी (Tick Mark)</h3>
+    <h3>दैनिक हजेरी (Anna / Sharad / Vaishali / Manisha)</h3>
     <div id="mgrTickBox"></div>
   </div>
 
@@ -454,7 +448,6 @@
 
     cache = res; allEmployeesList = res.employees || [];
 
-    // Birthday Modal: दिवसातून फक्त 2 वेळा दाखवणे
     if (res.birthdays && res.birthdays.length) {
       const bKey = 'gs_bday_cnt_' + isoDate;
       const shownCnt = Number(localStorage.getItem(bKey) || 0);
@@ -535,32 +528,24 @@
 
     const peers = (res.activeEmps || []).filter(e => e.role === 'Staff' && e.empId !== currentUser.empId);
     document.getElementById('permWitness').innerHTML = peers.map(e => `<option value="${e.empId}|${e.name}">${e.name}</option>`).join('');
+
+    // Profile tab: fresh Week Off (मराठी वारासह) व DOB
+    const freshMe = (res.activeEmps || []).find(e => e.empId === currentUser.empId);
+    if (freshMe) {
+      currentUser.weekOff = freshMe.weekOff || currentUser.weekOff;
+      currentUser.dob = freshMe.dob || currentUser.dob;
+      localStorage.setItem('gs_user_session', JSON.stringify(currentUser));
+    }
+    const woMap = { Monday:'सोमवार', Tuesday:'मंगळवार', Wednesday:'बुधवार', Thursday:'गुरुवार', Friday:'शुक्रवार', Saturday:'शनिवार', Sunday:'रविवार' };
+    const woMr = woMap[currentUser.weekOff] || '';
     document.getElementById('profDob').value = currentUser.dob || '';
-// ताजी माहिती (Admin ने Week Off बदलला असेल तरी लगेच दिसेल)
-const freshMe = (res.activeEmps || []).find(e => e.empId === currentUser.empId);
-if (freshMe) {
-  currentUser.weekOff = freshMe.weekOff || currentUser.weekOff;
-  currentUser.dob = freshMe.dob || currentUser.dob;
-  localStorage.setItem('gs_user_session', JSON.stringify(currentUser));
-}
+    document.getElementById('profInfo').innerHTML = `
+      <h3 style="margin:0;">${currentUser.name}</h3>
+      <div style="margin:8px 0; display:inline-block; background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px;">
+        Week Off: ${currentUser.weekOff}${woMr ? ' [' + woMr + ']' : ''}
+      </div>
+      <p style="margin:4px 0; color:#64748b; font-size:13px;">Branch: <b>${currentUser.branch}</b> | DOB: <b>${fmtDateFull(currentUser.dob)}</b></p>`;
 
-const woMap = {
-  Monday: 'सोमवार', Tuesday: 'मंगळवार', Wednesday: 'बुधवार',
-  Thursday: 'गुरुवार', Friday: 'शुक्रवार', Saturday: 'शनिवार', Sunday: 'रविवार'
-};
-const woMr = woMap[currentUser.weekOff] || '';
-
-document.getElementById('profInfo').innerHTML = `
-  <h3 style="margin:0;">${currentUser.name}</h3>
-  <div style="margin:8px 0; display:inline-block; background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px;">
-    Week Off: ${currentUser.weekOff}${woMr ? ' [' + woMr + ']' : ''}
-  </div>
-  <p style="margin:4px 0; color:#64748b; font-size:13px;">
-    Branch: <b>${currentUser.branch}</b> | DOB: <b>${fmtDateFull(currentUser.dob)}</b>
-  </p>`;
-
-
-    // Incoming Cover / Witness / Car Verification
     const incL = (res.leaves || []).filter(l => l.coverEmpId === currentUser.empId && l.coverStatus === 'Pending');
     const incP = (res.perms || []).filter(p => p.witnessEmpId === currentUser.empId && p.witnessReply === 'Pending');
     const incC = (res.carVerifies || []).filter(c => c.targetEmpId === currentUser.empId && c.targetReply === 'Pending');
@@ -629,7 +614,6 @@ document.getElementById('profInfo').innerHTML = `
     }; reader.readAsDataURL(f);
   }
 
-  // Witness / Cover / Car Double-Click Prevention
   async function replyCover(btn, reqId, reply) {
     btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true); btn.innerText = 'सेव्ह...';
     await apiCall({ action: 'coverReplyLeave', reqId, reply });
@@ -662,18 +646,40 @@ document.getElementById('profInfo').innerHTML = `
     alert(r.message); initAfterLogin();
   }
 
-  // Anna & Sharad Tick — हजेरी लागली की गायब
   function renderManagerTick(pendingList) {
     const card = document.getElementById('mgrTickCard');
     if (!pendingList || !pendingList.length) { card.classList.add('hidden'); return; }
     card.classList.remove('hidden');
-    document.getElementById('mgrTickBox').innerHTML = pendingList.map((e, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #e2e8f0;">
-        <b>${i + 1}. ${e.name}</b>
-        <div><button class="ok" onclick="tickAtt('${e.empId}','${e.name}',true)">✓ आले</button> <button class="danger" onclick="tickAtt('${e.empId}','${e.name}',false)">✗ नाही</button></div>
-      </div>`).join('');
+
+    document.getElementById('mgrTickBox').innerHTML = pendingList.map((e, i) => {
+      const buttonsHtml = e.hasFine
+        ? `
+          <button class="ok" style="padding:6px 10px; font-size:12px;" onclick="tickAtt(this,'${e.empId}','${e.name}','1')">In Time</button>
+          <button style="background:#f59e0b; padding:6px 10px; font-size:12px;" onclick="tickAtt(this,'${e.empId}','${e.name}','50')">₹50</button>
+          <button style="background:#ea580c; padding:6px 10px; font-size:12px;" onclick="tickAtt(this,'${e.empId}','${e.name}','70')">₹70</button>
+          <button class="danger" style="padding:6px 10px; font-size:12px;" onclick="tickAtt(this,'${e.empId}','${e.name}','0')">Absent</button>
+        `
+        : `
+          <button class="ok" style="padding:6px 10px; font-size:12px;" onclick="tickAtt(this,'${e.empId}','${e.name}','1')">✓ Present</button>
+          <button class="danger" style="padding:6px 10px; font-size:12px;" onclick="tickAtt(this,'${e.empId}','${e.name}','0')">✗ Absent</button>
+        `;
+      return `
+        <div id="tickRow_${e.empId}" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:10px 0; border-bottom:1px solid #e2e8f0;">
+          <b>${i + 1}. ${e.name}</b>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">${buttonsHtml}</div>
+        </div>`;
+    }).join('');
   }
-  async function tickAtt(id, name, p) { const r = await apiCall({ action: 'markTickAttendance', empId: id, name, dateStr: isoDate, present: p }); alert(r.message); initAfterLogin(); }
+
+  async function tickAtt(btn, id, name, code) {
+    const row = document.getElementById('tickRow_' + id);
+    if (row) row.querySelectorAll('button').forEach(b => b.disabled = true);
+    btn.innerText = '...';
+    const r = await apiCall({ action: 'markTickAttendance', empId: id, name, dateStr: isoDate, code });
+    alert(r.message);
+    if (r.success && row) row.remove();
+    initAfterLogin();
+  }
 
   function renderManagerCompanyTable(emps) {
     const co = (emps || []).filter(e => e.payrollType === 'Company');
