@@ -536,7 +536,29 @@
     const peers = (res.activeEmps || []).filter(e => e.role === 'Staff' && e.empId !== currentUser.empId);
     document.getElementById('permWitness').innerHTML = peers.map(e => `<option value="${e.empId}|${e.name}">${e.name}</option>`).join('');
     document.getElementById('profDob').value = currentUser.dob || '';
-    document.getElementById('profInfo').innerHTML = `<h3 style="margin:0;">${currentUser.name}</h3><p style="margin:4px 0; color:#64748b; font-size:13px;">Week Off: <b>${currentUser.weekOff}</b> | DOB: <b>${fmtDateFull(currentUser.dob)}</b></p>`;
+// ताजी माहिती (Admin ने Week Off बदलला असेल तरी लगेच दिसेल)
+const freshMe = (res.activeEmps || []).find(e => e.empId === currentUser.empId);
+if (freshMe) {
+  currentUser.weekOff = freshMe.weekOff || currentUser.weekOff;
+  currentUser.dob = freshMe.dob || currentUser.dob;
+  localStorage.setItem('gs_user_session', JSON.stringify(currentUser));
+}
+
+const woMap = {
+  Monday: 'सोमवार', Tuesday: 'मंगळवार', Wednesday: 'बुधवार',
+  Thursday: 'गुरुवार', Friday: 'शुक्रवार', Saturday: 'शनिवार', Sunday: 'रविवार'
+};
+const woMr = woMap[currentUser.weekOff] || '';
+
+document.getElementById('profInfo').innerHTML = `
+  <h3 style="margin:0;">${currentUser.name}</h3>
+  <div style="margin:8px 0; display:inline-block; background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px;">
+    Week Off: ${currentUser.weekOff}${woMr ? ' [' + woMr + ']' : ''}
+  </div>
+  <p style="margin:4px 0; color:#64748b; font-size:13px;">
+    Branch: <b>${currentUser.branch}</b> | DOB: <b>${fmtDateFull(currentUser.dob)}</b>
+  </p>`;
+
 
     // Incoming Cover / Witness / Car Verification
     const incL = (res.leaves || []).filter(l => l.coverEmpId === currentUser.empId && l.coverStatus === 'Pending');
