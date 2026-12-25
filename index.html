@@ -25,14 +25,19 @@
       width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--primary);
       display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden;
     }
-    .avatar-lg {
-      width: 90px; height: 90px; border-radius: 50%; background: #fed7aa; color: var(--primary);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px;
-      overflow: hidden; margin: 0 auto 10px; border: 3px solid var(--primary);
-    }
-    .avatar img, .avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
     .brand h2 { margin: 0; font-size: 15px; font-weight: 700; }
     .brand span { font-size: 11px; opacity: 0.9; display: block; }
+    /* Global Loading Overlay */
+    .global-loader {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; color: #fff; font-weight: 700; gap: 10px;
+    }
+    .spinner {
+      width: 44px; height: 44px; border: 5px solid rgba(255,255,255,0.3);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 8px; overflow: hidden; margin: 10px 0 4px; }
     .progress-bar { height: 100%; width: 40%; background: var(--primary); border-radius: 999px; animation: progSlide 1.1s ease-in-out infinite; }
     @keyframes progSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
@@ -100,6 +105,12 @@
 </head>
 <body>
 
+<!-- Global Loading Spinner -->
+<div id="globalLoader" class="global-loader hidden">
+  <div class="spinner"></div>
+  <span id="globalLoaderText">कृपया थांबा...</span>
+</div>
+
 <div id="birthdayModal" class="modal-overlay hidden">
   <div class="modal-box" style="text-align:center;">
     <h2 id="bdayModalTitle" style="margin-top:0; color:#ea580c;">🎂 Happy Birthday!</h2>
@@ -136,13 +147,6 @@
   <div id="userInfo" class="hidden"><button class="ghost" onclick="doLogout()">Logout</button></div>
 </div>
 
-<div id="dataLoaderCard" class="container hidden">
-  <div class="card" style="text-align:center;">
-    <b>डेटा लोड होत आहे, कृपया थांबा...</b>
-    <div class="progress-wrap"><div class="progress-bar"></div></div>
-  </div>
-</div>
-
 <div id="loginView" class="login-wrap">
   <div class="card" style="text-align:center; padding:24px;">
     <h3 style="font-size:18px;">Login</h3>
@@ -152,7 +156,6 @@
       <button type="button" class="pwd-eye" onclick="togglePwd()">👁️</button>
     </div>
     <button id="loginBtn" onclick="doLogin()" style="width:100%; padding:12px;">Login करा</button>
-    <div id="loginProgress" class="hidden"><div class="progress-wrap"><div class="progress-bar"></div></div></div>
     <p id="loginMsg" style="color:#dc2626; font-size:13px; font-weight:600;"></p>
   </div>
 </div>
@@ -201,8 +204,9 @@
   <div id="stTabLeave" class="hidden">
     <div class="card">
       <h3>सुट्टीची विनंती</h3>
+      <div id="leaveWarningBox" class="status-tile tile-pending hidden"></div>
       <div class="form-grid">
-        <div><small>From Date:</small><input type="date" id="reqFromDate" onchange="document.getElementById('reqToDate').value=this.value"></div>
+        <div><small>From Date:</small><input type="date" id="reqFromDate" onchange="onLeaveDateChange()"></div>
         <div><small>To Date:</small><input type="date" id="reqToDate"></div>
         <input type="text" id="reqLeaveReason" placeholder="कारण लिहा">
       </div>
@@ -210,7 +214,7 @@
         <input type="checkbox" id="chkSwap" style="width:auto;" onchange="toggleSwapDates()"> Week Off ला येणार आहे
       </label>
       <div id="swapDatesContainer" class="hidden" style="background:#fff7ed; padding:8px; border-radius:8px; margin-bottom:8px;"></div>
-      <button style="width:100%;" onclick="openConflictPopup()">पुढे पाठवा</button>
+      <button id="leaveSubmitBtn" style="width:100%;" onclick="openConflictPopup()">पुढे पाठवा</button>
     </div>
     <div class="card"><h3>माझे Leave Status</h3><div id="staffLeaveQuick"></div></div>
   </div>
@@ -236,12 +240,9 @@
 
   <div id="stTabProfile" class="hidden">
     <div class="card" style="text-align:center;">
-      <div class="avatar-lg" id="profAvatarBig">GS</div>
       <div id="profInfo"></div>
       <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
       <div style="text-align:left;">
-        <label style="font-size:12px; font-weight:600;">प्रोफाइल फोटो बदला:</label>
-        <input type="file" id="profPhotoInput" accept="image/*" style="margin:6px 0 10px;">
         <label style="font-size:12px; font-weight:600;">जन्मतारीख (DOB):</label>
         <input type="date" id="profDob" style="margin:6px 0 10px;">
         <label style="font-size:12px; font-weight:600;">नवीन PIN / Password:</label>
@@ -260,7 +261,7 @@
   </div>
 </div>
 
-<!-- ================= MANAGER / HR VIEW (TABBED) ================= -->
+<!-- ================= MANAGER / HR VIEW ================= -->
 <div id="managerView" class="container hidden">
   <div id="mgrTabBoard">
     <div class="card">
@@ -385,13 +386,20 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbywZORtfUmTMgeomMmRM0f5ml5BchTwIwvx4dNvC2B5mU9iZ28CD7jdNk45CkIU0X6S/exec";
-
   const CAR_GROUPS = [['SHARAD', 'ANNA', 'SANTOSH', 'YOGESH', 'JK DADA'], ['SARANG', 'RUTURAJ']];
   let currentUser = null, cache = null, allEmployeesList = [], cameraClick = null;
   const isoDate = new Date().toISOString().split('T')[0];
   const isoMonth = isoDate.slice(0, 7);
   document.getElementById('gridMonth').value = isoMonth;
   ['reqFromDate','reqToDate','permDate'].forEach(id => document.getElementById(id).value = isoDate);
+
+  function showLoader(txt = 'कृपया थांबा...') {
+    document.getElementById('globalLoaderText').innerText = txt;
+    document.getElementById('globalLoader').classList.remove('hidden');
+  }
+  function hideLoader() {
+    document.getElementById('globalLoader').classList.add('hidden');
+  }
 
   function getDeviceId() {
     let id = localStorage.getItem('gs_device_id');
@@ -410,11 +418,16 @@
 
   function togglePwd() { const i = document.getElementById('loginPass'); i.type = i.type === 'password' ? 'text' : 'password'; }
 
-  async function apiCall(payload) {
+  async function apiCall(payload, loaderText = '') {
+    if (loaderText) showLoader(loaderText);
     try {
       const res = await fetch(API_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       return await res.json();
-    } catch (e) { return { success: false, message: 'Network Error' }; }
+    } catch (e) {
+      return { success: false, message: 'Network Error' };
+    } finally {
+      if (loaderText) hideLoader();
+    }
   }
 
   function badge(s) {
@@ -440,46 +453,51 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('gs_user_session');
-    if (saved) { currentUser = JSON.parse(saved); initAfterLogin(); }
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      // Instant UI from cached bootstrap (lag कमी करण्यासाठी)
+      const cachedBoot = localStorage.getItem('gs_boot_' + currentUser.empId);
+      if (cachedBoot) {
+        try { applyBootstrap(JSON.parse(cachedBoot)); } catch (e) {}
+      }
+      initAfterLogin(true); // silent background refresh
+    }
   });
 
   async function doLogin() {
-    const btn = document.getElementById('loginBtn');
-    btn.disabled = true; btn.innerText = 'लॉगिन होत आहे...';
-    document.getElementById('loginProgress').classList.remove('hidden');
     const res = await apiCall({
       action: 'login', username: document.getElementById('loginUser').value.trim(),
       password: document.getElementById('loginPass').value.trim(),
       deviceId: getDeviceId(), deviceInfo: navigator.userAgent.slice(0, 60)
-    });
-    btn.disabled = false; btn.innerText = 'Login करा';
-    document.getElementById('loginProgress').classList.add('hidden');
+    }, 'लॉगिन होत आहे...');
     if (!res.success) return document.getElementById('loginMsg').innerText = res.message;
     currentUser = res;
     localStorage.setItem('gs_user_session', JSON.stringify(res));
-    initAfterLogin();
+    initAfterLogin(false);
   }
 
-  function doLogout() { localStorage.removeItem('gs_user_session'); location.reload(); }
+  function doLogout() {
+    localStorage.removeItem('gs_user_session');
+    location.reload();
+  }
 
-  async function initAfterLogin() {
+  async function initAfterLogin(silent = false) {
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('userInfo').classList.remove('hidden');
     document.getElementById('headerSub').innerText = `${currentUser.name} (${currentUser.role==='Manager'?'Mgr/HR':currentUser.role})`;
-    const pic = currentUser.profileUrl || localStorage.getItem('gs_pic_' + currentUser.empId);
-    if (pic) {
-      document.getElementById('headerAvatar').innerHTML = `<img src="${pic}">`;
-      document.getElementById('profAvatarBig').innerHTML = `<img src="${pic}">`;
-    } else {
-      document.getElementById('profAvatarBig').innerText = String(currentUser.name || 'GS').slice(0, 2).toUpperCase();
-    }
 
-    document.getElementById('dataLoaderCard').classList.remove('hidden');
-    const res = await apiCall({ action: 'bootstrap', role: currentUser.role, branch: currentUser.branch, empId: currentUser.empId, monthStr: isoMonth });
-    document.getElementById('dataLoaderCard').classList.add('hidden');
+    const res = await apiCall({
+      action: 'bootstrap', role: currentUser.role, branch: currentUser.branch, empId: currentUser.empId, monthStr: isoMonth
+    }, silent ? '' : 'डेटा लोड होत आहे...');
     if (!res.success) return;
 
-    cache = res; allEmployeesList = res.employees || [];
+    localStorage.setItem('gs_boot_' + currentUser.empId, JSON.stringify(res));
+    applyBootstrap(res);
+  }
+
+  function applyBootstrap(res) {
+    cache = res;
+    allEmployeesList = res.employees || [];
 
     if (res.birthdays && res.birthdays.length) {
       const bKey = 'gs_bday_cnt_' + isoDate;
@@ -512,6 +530,38 @@
     } else {
       document.getElementById('staffView').classList.remove('hidden');
       setupStaffUI(res);
+      onLeaveDateChange();
+    }
+  }
+
+  // २ दिवस आधीची Leave Notice व 09:30 नियम तपासणे
+  function onLeaveDateChange() {
+    const fEl = document.getElementById('reqFromDate');
+    const tEl = document.getElementById('reqToDate');
+    const f = fEl.value;
+    if (!f) return;
+    tEl.value = f;
+
+    const warn = document.getElementById('leaveWarningBox');
+    const btn = document.getElementById('leaveSubmitBtn');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const sel = new Date(f + 'T00:00:00');
+    const diffDays = Math.round((sel - today) / 86400000);
+    const nowMins = new Date().getHours() * 60 + new Date().getMinutes();
+
+    if (diffDays === 0 && nowMins >= 570) {
+      warn.className = 'status-tile tile-rejected';
+      warn.classList.remove('hidden');
+      warn.innerText = 'आज सकाळी 09:30 नंतर आजच्या तारखेची सुट्टीची रिक्वेस्ट पाठवता येत नाही.';
+      btn.disabled = true;
+    } else if (diffDays < 2) {
+      warn.className = 'status-tile tile-pending';
+      warn.classList.remove('hidden');
+      warn.innerText = 'Leave application 2 दिवस आधी करत जा. तरीही महत्त्वाचे काम असेल तर req पाठवा आणि HR ला कॉल करा.';
+      btn.disabled = false;
+    } else {
+      warn.classList.add('hidden');
+      btn.disabled = false;
     }
   }
 
@@ -576,6 +626,7 @@
 
     const selfieDone = res.todaySelfie && res.todaySelfie.uploaded;
     const permApproved = res.todayPermApproved === true;
+    const witnessYes = res.todayWitnessYes === true;
 
     if (selfieDone || permApproved || res.todayLateMarked) document.getElementById('lateCard').classList.add('hidden');
     else {
@@ -597,8 +648,13 @@
       d.innerText = `✔ आजची हजेरी लागली! वेळ: ${res.todaySelfie.log.time} | ${stTxt}`;
     } else {
       const nowMins = new Date().getHours() * 60 + new Date().getMinutes();
+      if (witnessYes) {
+        // 14:00 नंतरही Witness Yes आले असेल तर Selfie Upload उघडे ठेवा
+        document.getElementById('selfieUploadBox').classList.remove('hidden');
+        document.getElementById('selfieProgressMsg').innerText = '✔ Witness Approval आले आहे! आता तुम्ही सेल्फी अपलोड करू शकता.';
+      }
       if (nowMins >= 565 && nowMins <= 575) document.getElementById('urgentSelfieModal').classList.remove('hidden');
-      if (nowMins >= 585) document.getElementById('missedPhotoBox').classList.remove('hidden');
+      if (nowMins >= 585 && !witnessYes) document.getElementById('missedPhotoBox').classList.remove('hidden');
     }
 
     const peers = (res.activeEmps || []).filter(e => e.role === 'Staff' && e.empId !== currentUser.empId);
@@ -673,10 +729,9 @@
   function compressAndUploadSelfie() {
     const f = document.getElementById('selfieInput').files[0]; if (!f) return;
     const clickNow = cameraClick || { timeStr: `${String(new Date().getHours()).padStart(2,'0')}:${String(new Date().getMinutes()).padStart(2,'0')}`, mins: new Date().getHours() * 60 + new Date().getMinutes() };
-    const btn = document.getElementById('uploadSelfieBtn'); btn.disabled = true;
-    const msg = document.getElementById('selfieProgressMsg'); msg.innerText = `⏳ वेळ नोंदवली: ${clickNow.timeStr} | अपलोड होत आहे...`;
     const blame = document.getElementById('carGroupBox').classList.contains('hidden') ? ['',''] : document.getElementById('carBlameSelect').value.split('|');
 
+    showLoader('सेल्फी अपलोड होत आहे...');
     const reader = new FileReader();
     reader.onload = e => {
       const img = new Image();
@@ -688,27 +743,30 @@
           action: 'uploadSelfie', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch,
           clickTimeStr: clickNow.timeStr, clickMins: clickNow.mins, carBlameEmpId: blame[0], carBlameName: blame[1], base64Data: c.toDataURL('image/jpeg', 0.45)
         });
-        if (r.success) initAfterLogin();
-        else { btn.disabled = false; msg.innerText = '❌ ' + r.message; }
+        hideLoader();
+        if (r.success) initAfterLogin(true);
+        else alert(r.message);
       }; img.src = e.target.result;
     }; reader.readAsDataURL(f);
   }
 
   async function replyCover(btn, reqId, reply) {
-    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true); btn.innerText = 'सेव्ह...';
-    const r = await apiCall({ action: 'coverReplyLeave', reqId, reply });
+    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+    const r = await apiCall({ action: 'coverReplyLeave', reqId, reply }, 'उत्तर सेव्ह होत आहे...');
     if (r.message) alert(r.message);
-    document.getElementById('tile_' + reqId)?.remove(); initAfterLogin();
+    document.getElementById('tile_' + reqId)?.remove(); initAfterLogin(true);
   }
   async function replyWitness(btn, permId, reply) {
-    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true); btn.innerText = 'सेव्ह...';
-    await apiCall({ action: 'witnessPhotoPerm', permId, reply });
-    document.getElementById('tile_' + permId)?.remove(); initAfterLogin();
+    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+    const r = await apiCall({ action: 'witnessPhotoPerm', permId, reply }, 'Witness उत्तर सेव्ह होत आहे...');
+    if (r.message) alert(r.message);
+    document.getElementById('tile_' + permId)?.remove(); initAfterLogin(true);
   }
   async function replyCar(btn, cId, reply) {
-    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true); btn.innerText = 'सेव्ह...';
-    const r = await apiCall({ action: 'replyCarVerify', cId, reply }); alert(r.message);
-    document.getElementById('tile_' + cId)?.remove(); initAfterLogin();
+    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+    const r = await apiCall({ action: 'replyCarVerify', cId, reply }, 'उत्तर सेव्ह होत आहे...');
+    alert(r.message);
+    document.getElementById('tile_' + cId)?.remove(); initAfterLogin(true);
   }
 
   function renderBoard(containerId, board) {
@@ -740,8 +798,8 @@
   async function removeFineByHR(empId, name) {
     const remark = prompt(`${name} चा दंड काढण्याचे Remark (कारण) लिहा:`);
     if (!remark || !remark.trim()) return alert('Remark लिहिणे आवश्यक आहे!');
-    const r = await apiCall({ action: 'hrRemoveFine', empId, name, dateStr: isoDate, remark: remark.trim() });
-    alert(r.message); initAfterLogin();
+    const r = await apiCall({ action: 'hrRemoveFine', empId, name, dateStr: isoDate, remark: remark.trim() }, 'दंड काढत आहे...');
+    alert(r.message); initAfterLogin(true);
   }
 
   function renderManagerTick(pendingList) {
@@ -772,11 +830,10 @@
   async function tickAtt(btn, id, name, code) {
     const row = document.getElementById('tickRow_' + id);
     if (row) row.querySelectorAll('button').forEach(b => b.disabled = true);
-    btn.innerText = '...';
-    const r = await apiCall({ action: 'markTickAttendance', empId: id, name, dateStr: isoDate, code });
+    const r = await apiCall({ action: 'markTickAttendance', empId: id, name, dateStr: isoDate, code }, 'हजेरी सेव्ह होत आहे...');
     alert(r.message);
     if (r.success && row) row.remove();
-    initAfterLogin();
+    initAfterLogin(true);
   }
 
   function renderManagerCompanyTable(emps) {
@@ -785,8 +842,8 @@
       (co.map(e => `<tr><td><b>${e.name}</b></td><td><input id="mco_${e.empId}" value="${e.companyName||''}" style="width:120px;"></td><td><input type="date" id="mcd_${e.empId}" value="${e.companyJoinDate||''}" style="width:130px;"></td><td><button class="ok" onclick="saveCo('${e.empId}','mco_','mcd_')">Save</button></td></tr>`).join('') || '<tr><td colspan="4">Company payroll स्टाफ नाही.</td></tr>') + `</tbody>`;
   }
   async function saveCo(id, nPre, dPre) {
-    const r = await apiCall({ action: 'updateCompanyInfo', empId: id, companyName: document.getElementById(nPre+id).value, companyJoinDate: document.getElementById(dPre+id).value });
-    alert(r.message); initAfterLogin();
+    const r = await apiCall({ action: 'updateCompanyInfo', empId: id, companyName: document.getElementById(nPre+id).value, companyJoinDate: document.getElementById(dPre+id).value }, 'सेव्ह होत आहे...');
+    alert(r.message); initAfterLogin(true);
   }
 
   function renderManagerLists(res) {
@@ -804,14 +861,14 @@
       </div>`;
     }).join('') || '<small>नाही.</small>';
 
-    document.getElementById('mgrPermList').innerHTML = (res.perms || []).map(p => `<div class="status-tile ${tileCls(p.status)}"><b>${p.name}</b> (${fmtDateFull(p.date)}) — Witness: ${p.witnessName}<br>${p.status==='Pending'?`<button class="ok" onclick="actPerm('${p.permId}','Approved')">Approve</button> <button class="danger" onclick="actPerm('${p.permId}','Rejected')">Reject</button>`:badge(p.status)}</div>`).join('') || '<small>नाही.</small>';
+    document.getElementById('mgrPermList').innerHTML = (res.perms || []).map(p => `<div class="status-tile ${tileCls(p.status)}"><b>${p.name}</b> (${fmtDateFull(p.date)}) — <span style="color:#166534;font-weight:700;">✔ Witness Approval आहे (${p.witnessName})</span><br>${p.status==='Pending'?`<button class="ok" onclick="actPerm('${p.permId}','Approved')">Approve</button> <button class="danger" onclick="actPerm('${p.permId}','Rejected')">Reject</button>`:badge(p.status)}</div>`).join('') || '<small>नाही.</small>';
     const pendC = (res.carVerifies || []).filter(c => c.mgrDecision === 'Pending');
     if (pendC.length) {
       document.getElementById('mgrCarCard').classList.remove('hidden');
       document.getElementById('mgrCarList').innerHTML = pendC.map(c => `<div class="status-tile tile-pending"><b>${c.repName}</b> vs <b>${c.targetName}</b> (₹${c.code})<br><button class="danger" onclick="resolveCar('${c.cId}','TARGET')">${c.targetName}</button> <button class="danger" onclick="resolveCar('${c.cId}','REPORTER')">${c.repName}</button> <button class="ok" onclick="resolveCar('${c.cId}','NONE')">माफ करा</button></div>`).join('');
     }
   }
-  async function resolveCar(cId, who) { await apiCall({ action: 'mgrResolveCar', cId, chargeWho: who }); initAfterLogin(); }
+  async function resolveCar(cId, who) { await apiCall({ action: 'mgrResolveCar', cId, chargeWho: who }, 'निर्णय सेव्ह होत आहे...'); initAfterLogin(true); }
 
   function showStaffTab(id, btn) { ['stTabHome','stTabLeave','stTabReport','stTabGriev','stTabProfile'].forEach(t => document.getElementById(t).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('#staffView .nav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
   function showMgrTab(id, btn) { ['mgrTabBoard','mgrTabApprovals','mgrTabFine','mgrTabMonth','mgrTabCompany'].forEach(t => document.getElementById(t).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('#managerView .nav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
@@ -827,48 +884,37 @@
   async function openConflictPopup() {
     const f = document.getElementById('reqFromDate').value, t = document.getElementById('reqToDate').value || f;
     if (!f || t < f || !document.getElementById('reqLeaveReason').value.trim()) return alert('तारीख आणि कारण तपासा!');
-    const res = await apiCall({ action: 'checkLeaveConflicts', branch: currentUser.branch, fromDate: f, toDate: t, empId: currentUser.empId });
+    const res = await apiCall({ action: 'checkLeaveConflicts', branch: currentUser.branch, fromDate: f, toDate: t, empId: currentUser.empId }, 'Week Off तपासत आहे...');
     const opts = []; document.getElementById('conflictDetails').innerHTML = `<p><b>एकूण दिवस: ${res.totalDays}</b></p>` + res.data.map(c => { c.weekOffStaff.forEach(s => { if (!opts.find(o=>o.empId===s.empId)) opts.push(s); }); return `<div><b>${c.displayDate}:</b> ${c.weekOffStaff.map(s=>s.name).join(', ')||'नाही'}</div>`; }).join('');
     document.getElementById('coverStaffSelect').innerHTML = opts.length ? opts.map(o => `<option value="${o.empId}|${o.name}">${o.name}</option>`).join('') : `<option value="None|None">कोणी नाही</option>`;
     document.getElementById('conflictModal').classList.remove('hidden');
   }
 
-  function confirmLeaveSubmit() {
+  async function confirmLeaveSubmit() {
     const cov = document.getElementById('coverStaffSelect').value.split('|');
     const swapDates = Array.from(document.querySelectorAll('input[name="swapChk"]:checked')).map(c => c.value);
     document.getElementById('conflictModal').classList.add('hidden');
-    apiCall({ action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, fromDate: document.getElementById('reqFromDate').value, toDate: document.getElementById('reqToDate').value, reason: document.getElementById('reqLeaveReason').value.trim(), adjustWeekOff: document.getElementById('chkSwap').checked, swapWorkDates: swapDates, coverEmpId: cov[0], coverStaff: cov[1] }).then(r => {
-      alert(r.message || 'तुमची रिक्वेस्ट सबमिट झाली आहे, कृपया HR ला कॉल करा!');
-      initAfterLogin();
-    });
+    const r = await apiCall({ action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, fromDate: document.getElementById('reqFromDate').value, toDate: document.getElementById('reqToDate').value, reason: document.getElementById('reqLeaveReason').value.trim(), adjustWeekOff: document.getElementById('chkSwap').checked, swapWorkDates: swapDates, coverEmpId: cov[0], coverStaff: cov[1] }, 'रिक्वेस्ट पाठवत आहे...');
+    alert(r.message || 'तुमची रिक्वेस्ट सबमिट झाली आहे, कृपया HR ला कॉल करा!');
+    initAfterLogin(true);
   }
 
-  async function sendLateInfo() { const r = await apiCall({ action: 'submitLate', empId: currentUser.empId, name: currentUser.name }); if (r.waText) window.open('https://wa.me/?text=' + encodeURIComponent(r.waText), '_blank'); initAfterLogin(); }
-  async function submitPhotoPerm() { const w = document.getElementById('permWitness').value.split('|'); await apiCall({ action: 'submitPhotoPerm', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, date: document.getElementById('permDate').value, witnessEmpId: w[0], witnessName: w[1], reason: document.getElementById('permReason').value }); initAfterLogin(); }
-  async function submitGrievance() { await apiCall({ action: 'submitGrievance', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, subject: document.getElementById('grievSub').value, message: document.getElementById('grievMsg').value }); initAfterLogin(); }
+  async function sendLateInfo() { const r = await apiCall({ action: 'submitLate', empId: currentUser.empId, name: currentUser.name }, 'पाठवत आहे...'); if (r.waText) window.open('https://wa.me/?text=' + encodeURIComponent(r.waText), '_blank'); initAfterLogin(true); }
+  async function submitPhotoPerm() { const w = document.getElementById('permWitness').value.split('|'); const r = await apiCall({ action: 'submitPhotoPerm', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, date: document.getElementById('permDate').value, witnessEmpId: w[0], witnessName: w[1], reason: document.getElementById('permReason').value }, 'Witness कडे पाठवत आहे...'); alert(r.message); initAfterLogin(true); }
+  async function submitGrievance() { const r = await apiCall({ action: 'submitGrievance', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, subject: document.getElementById('grievSub').value, message: document.getElementById('grievMsg').value }, 'तक्रार पाठवत आहे...'); alert(r.message); initAfterLogin(true); }
 
-  function saveProfile() {
-    const btn = document.getElementById('profSaveBtn'); btn.disabled = true; btn.innerText = 'सेव्ह होत आहे...';
-    const pin = document.getElementById('profNewPin').value, dob = document.getElementById('profDob').value;
-    const f = document.getElementById('profPhotoInput').files[0];
-    if (!f) { apiCall({ action: 'updateProfile', empId: currentUser.empId, newPin: pin, dob, photoBase64: '' }).then(r => { btn.disabled = false; btn.innerText = 'प्रोफाइल सेव्ह करा'; alert(r.message); initAfterLogin(); }); return; }
-    const reader = new FileReader(); reader.onload = e => { const img = new Image(); img.onload = async () => {
-      const c = document.createElement('canvas'); c.width = 200; c.height = 200; c.getContext('2d').drawImage(img,0,0,200,200);
-      const dataUrl = c.toDataURL('image/jpeg',0.6);
-      localStorage.setItem('gs_pic_' + currentUser.empId, dataUrl);
-      const r = await apiCall({ action: 'updateProfile', empId: currentUser.empId, newPin: pin, dob, photoBase64: dataUrl });
-      if (r.profileUrl) { currentUser.profileUrl = r.profileUrl; localStorage.setItem('gs_user_session', JSON.stringify(currentUser)); }
-      btn.disabled = false; btn.innerText = 'प्रोफाइल सेव्ह करा'; alert(r.message); initAfterLogin();
-    }; img.src = e.target.result; }; reader.readAsDataURL(f);
+  async function saveProfile() {
+    const r = await apiCall({ action: 'updateProfile', empId: currentUser.empId, newPin: document.getElementById('profNewPin').value, dob: document.getElementById('profDob').value }, 'प्रोफाइल सेव्ह होत आहे...');
+    alert(r.message); initAfterLogin(true);
   }
 
-  async function loadGridData() { const r = await apiCall({ action: 'getMonthData', monthStr: document.getElementById('gridMonth').value }); if (r.success) { cache.monthData = r.data; renderGrid(r.data); renderSalaryTable(r.data); renderFineReports('adFineSum','adFineDet',r.data); } }
+  async function loadGridData() { const r = await apiCall({ action: 'getMonthData', monthStr: document.getElementById('gridMonth').value }, 'रिपोर्ट लोड होत आहे...'); if (r.success) { cache.monthData = r.data; renderGrid(r.data); renderSalaryTable(r.data); renderFineReports('adFineSum','adFineDet',r.data); } }
   function renderGrid(data) {
     let h = `<thead><tr><th class="sticky-name">नाव</th><th>दंड</th><th>P</th><th>A</th>`;
     for (let d = 1; d <= data.daysInMonth; d++) h += `<th>${d}</th>`;
     document.getElementById('mainGridTable').innerHTML = h + `</tr></thead><tbody>` + data.rows.map(r => `<tr><td class="sticky-name">${r.name}</td><td><b>${r.totalFine}</b></td><td>${r.present}</td><td>${r.absent}</td>` + Array.from({length:data.daysInMonth},(_,i)=>`<td><input class="cell-input" value="${r.days[i+1]||''}" onchange="updateCell('${r.empId}','${r.name}',${i+1},this.value)"></td>`).join('') + `</tr>`).join('') + `</tbody>`;
   }
-  async function updateCell(empId, name, day, val) { await apiCall({ action: 'saveGridCell', monthStr: document.getElementById('gridMonth').value, empId, name, day, code: val }); loadGridData(); }
+  async function updateCell(empId, name, day, val) { await apiCall({ action: 'saveGridCell', monthStr: document.getElementById('gridMonth').value, empId, name, day, code: val }, 'सेव्ह होत आहे...'); loadGridData(); }
 
   function renderAdminLeaves(list) {
     document.getElementById('hrLeaveList').innerHTML = (list || []).map(l => {
@@ -885,7 +931,7 @@
       </div>`;
     }).join('') || '<small>नाही.</small>';
   }
-  function renderAdminPerms(list) { document.getElementById('adminPermList').innerHTML = (list || []).map(p => `<div class="status-tile ${tileCls(p.status)}"><b>${p.name}</b> (${fmtDateFull(p.date)}) — ${badge(p.status)}</div>`).join('') || '<small>नाही.</small>'; }
+  function renderAdminPerms(list) { document.getElementById('adminPermList').innerHTML = (list || []).map(p => `<div class="status-tile ${tileCls(p.status)}"><b>${p.name}</b> (${fmtDateFull(p.date)}) — ${p.witnessReply==='Yes'?`<span style="color:#166534;font-weight:700;">✔ Witness Approval</span>`:badge(p.witnessReply)} | ${badge(p.status)}</div>`).join('') || '<small>नाही.</small>'; }
 
   function renderSalaryTable(data) {
     const gaj = (data.rows || []).filter(r => r.payrollType !== 'Company');
@@ -905,22 +951,22 @@
         <td><button class="ok" onclick="saveEmpRow('${e.empId}')">Save</button></td></tr>`).join('') + `</tbody>`;
   }
   async function saveEmpRow(id) {
-    const r = await apiCall({ action: 'updateEmpDetails', empId: id, weekOff: document.getElementById('wo_'+id).value, baseSalary: document.getElementById('sal_'+id).value, status: document.getElementById('st_'+id).value, companyName: document.getElementById('cn_'+id).value, companyJoinDate: document.getElementById('cd_'+id).value });
-    alert(r.message); initAfterLogin();
+    const r = await apiCall({ action: 'updateEmpDetails', empId: id, weekOff: document.getElementById('wo_'+id).value, baseSalary: document.getElementById('sal_'+id).value, status: document.getElementById('st_'+id).value, companyName: document.getElementById('cn_'+id).value, companyJoinDate: document.getElementById('cd_'+id).value }, 'सेव्ह होत आहे...');
+    alert(r.message); initAfterLogin(true);
   }
   async function submitEmp() {
-    const r = await apiCall({ action: 'addEmployee', emp: { name: document.getElementById('newName').value, username: document.getElementById('newUser').value, password: document.getElementById('newPass').value, dob: document.getElementById('newDob').value, role: document.getElementById('newRole').value, branch: document.getElementById('newBranch').value, payrollType: document.getElementById('newPayrollType').value, baseSalary: document.getElementById('newSalary').value, weekOff: document.getElementById('newWeekOff').value, companyName: document.getElementById('newCoName').value, companyJoinDate: document.getElementById('newCoDate').value } });
-    alert(r.message); initAfterLogin();
+    const r = await apiCall({ action: 'addEmployee', emp: { name: document.getElementById('newName').value, username: document.getElementById('newUser').value, password: document.getElementById('newPass').value, dob: document.getElementById('newDob').value, role: document.getElementById('newRole').value, branch: document.getElementById('newBranch').value, payrollType: document.getElementById('newPayrollType').value, baseSalary: document.getElementById('newSalary').value, weekOff: document.getElementById('newWeekOff').value, companyName: document.getElementById('newCoName').value, companyJoinDate: document.getElementById('newCoDate').value } }, 'स्टाफ जोडत आहे...');
+    alert(r.message); initAfterLogin(true);
   }
 
   async function actLeave(reqId, role, decision) {
     let reason = ''; if (decision === 'Rejected') { reason = prompt('कारण लिहा:'); if (!reason) return; }
-    const r = await apiCall({ action: 'processLeave', reqId, role, decision, reason });
+    const r = await apiCall({ action: 'processLeave', reqId, role, decision, reason }, 'प्रोसेस होत आहे...');
     alert(r.message); if (r.openWA && r.waText) window.open('https://wa.me/?text=' + encodeURIComponent(r.waText), '_blank');
-    initAfterLogin();
+    initAfterLogin(true);
   }
-  async function actPerm(id, decision) { const r = await apiCall({ action: 'processPhotoPerm', permId: id, decision }); alert(r.message); initAfterLogin(); }
-  async function shareDailyWAReport() { const r = await apiCall({ action: 'getDailyWAReport', dateStr: isoDate }); if (r.success) window.open('https://wa.me/?text=' + encodeURIComponent(r.reportText), '_blank'); }
+  async function actPerm(id, decision) { const r = await apiCall({ action: 'processPhotoPerm', permId: id, decision }, 'प्रोसेस होत आहे...'); alert(r.message); initAfterLogin(true); }
+  async function shareDailyWAReport() { const r = await apiCall({ action: 'getDailyWAReport', dateStr: isoDate }, 'रिपोर्ट तयार होत आहे...'); if (r.success) window.open('https://wa.me/?text=' + encodeURIComponent(r.reportText), '_blank'); }
 </script>
 </body>
 </html>
