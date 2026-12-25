@@ -476,7 +476,7 @@
   </div>
 
   <div id="adTabSalary" class="hidden">
-    <div class="card"><h3>सॅलरी रिपोर्ट (दंड कट न करता)</h3><div class="grid-wrap"><table class="sheet" id="salaryTable"></table></div></div>
+    <div class="card"><h3>सॅलरी रिपोर्ट </h3><div class="grid-wrap"><table class="sheet" id="salaryTable"></table></div></div>
   </div>
 
   <div id="adTabEmp" class="hidden">
@@ -1124,7 +1124,7 @@
 
   function renderSalaryTable(data) {
     const gaj = (data.rows || []).filter(r => r.payrollType !== 'Company');
-    document.getElementById('salaryTable').innerHTML = `<thead><tr><th>नाव</th><th>Base</th><th>WeekOff</th><th>Absent</th><th>Extra Abs</th><th>Cut</th><th>Net ₹ (दंड कट नाही)</th></tr></thead><tbody>` +
+    document.getElementById('salaryTable').innerHTML = `<thead><tr><th>नाव</th><th>Base</th><th>WeekOff</th><th>Absent</th><th>Extra Abs</th><th>Cut</th><th>Net ₹ </th></tr></thead><tbody>` +
       gaj.map(r => `<tr><td style="text-align:left;"><b>${r.name}</b></td><td>₹${r.baseSalary}</td><td>${r.totalWeekOffs}</td><td>${r.absent}</td><td>${r.chargeableAbsent}</td><td>-₹${r.absentCut}</td><td><b>₹${r.netSalary}</b></td></tr>`).join('') + `</tbody>`;
   }
 
