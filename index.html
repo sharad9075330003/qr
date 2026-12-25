@@ -384,7 +384,6 @@
 </div>
 
 <script>
-  // ▼▼▼ TUMCHI APPS SCRIPT WEB APP URL (/exec) ITHE PASTE KARA ▼▼▼
   const API_URL = "https://script.google.com/macros/s/AKfycbywZORtfUmTMgeomMmRM0f5ml5BchTwIwvx4dNvC2B5mU9iZ28CD7jdNk45CkIU0X6S/exec";
 
   const CAR_GROUPS = [['SHARAD', 'ANNA', 'SANTOSH', 'YOGESH', 'JK DADA'], ['SARANG', 'RUTURAJ']];
@@ -626,7 +625,13 @@
     const incC = (res.carVerifies || []).filter(c => c.targetEmpId === currentUser.empId && c.targetReply === 'Pending');
     if (incL.length || incP.length || incC.length) {
       document.getElementById('staffApprovalsForMe').classList.remove('hidden');
-      let h = incL.map(l => `<div class="status-tile tile-pending" id="tile_${l.reqId}"><b>${l.name}</b> तुमच्या Week Off ला (${fmtDateFull(l.fromDate)}) सुट्टी मागत आहे.<br><button class="ok" onclick="replyCover(this,'${l.reqId}','Yes')">हो</button> <button class="danger" onclick="replyCover(this,'${l.reqId}','No')">नाही</button></div>`).join('');
+      let h = incL.map(l => `<div class="status-tile tile-pending" id="tile_${l.reqId}">
+        <b>${l.name}</b> ला दि. <b>${fmtDateFull(l.fromDate)}</b> रोजी महत्त्वाचे काम आहे. त्या दिवशी तुमचा <b>Week Off</b> आहे.<br>
+        तू त्यांच्याऐवजी येणार का? तुमचा Week Off आम्ही नंतर ॲडजस्ट करू.<br>
+        <small style="color:#64748b;">कारण: ${l.reason}</small><br><br>
+        <button class="ok" onclick="replyCover(this,'${l.reqId}','Yes')">हो, मी येईन</button>
+        <button class="danger" onclick="replyCover(this,'${l.reqId}','No')">नाही, जमणार नाही</button>
+      </div>`).join('');
       h += incP.map(p => `<div class="status-tile tile-pending" id="tile_${p.permId}"><b>${p.name}</b> (${fmtDateFull(p.date)}) वेळेवर आलेला का?<br><button class="ok" onclick="replyWitness(this,'${p.permId}','Yes')">हो</button> <button class="danger" onclick="replyWitness(this,'${p.permId}','No')">नाही</button></div>`).join('');
       h += incC.map(c => `<div class="status-tile tile-pending" id="tile_${c.cId}"><b>${c.repName}</b> ने कार उशिरा आल्याचे कारण तुम्हाला दिले आहे (₹${c.code}). हे मान्य आहे का?<br><button class="ok" onclick="replyCar(this,'${c.cId}','Yes')">हो, मान्य</button> <button class="danger" onclick="replyCar(this,'${c.cId}','No')">नाही</button></div>`).join('');
       document.getElementById('incomingList').innerHTML = h;
@@ -691,7 +696,8 @@
 
   async function replyCover(btn, reqId, reply) {
     btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true); btn.innerText = 'सेव्ह...';
-    await apiCall({ action: 'coverReplyLeave', reqId, reply });
+    const r = await apiCall({ action: 'coverReplyLeave', reqId, reply });
+    if (r.message) alert(r.message);
     document.getElementById('tile_' + reqId)?.remove(); initAfterLogin();
   }
   async function replyWitness(btn, permId, reply) {
@@ -784,7 +790,20 @@
   }
 
   function renderManagerLists(res) {
-    document.getElementById('mgrLeaveList').innerHTML = (res.leaves || []).map(l => `<div class="status-tile ${tileCls(l.managerStatus)}"><b>${l.name}</b> (${fmtDateFull(l.fromDate)}) — ${l.reason}<br>${l.managerStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Manager','Approved')">Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Manager','Rejected')">Reject</button>`:badge(l.managerStatus)}</div>`).join('') || '<small>नाही.</small>';
+    document.getElementById('mgrLeaveList').innerHTML = (res.leaves || []).map(l => {
+      let coverRemark = '';
+      if (l.coverStaff && l.coverStaff !== 'None') {
+        if (l.coverStatus === 'Yes') coverRemark = `<div style="color:#166534; font-weight:700; margin:4px 0;">✔ ${l.coverStaff} (Week Off वाला) यायला तयार आहे. (Week Off नंतर ॲडजस्ट करू)</div>`;
+        else if (l.coverStatus === 'No') coverRemark = `<div style="color:#dc2626; font-weight:700; margin:4px 0;">✖ ${l.coverStaff} (Week Off वाला) यांनी यायला नकार दिला आहे!</div>`;
+        else coverRemark = `<div style="color:#b45309; font-weight:600; margin:4px 0;">⏳ ${l.coverStaff} च्या उत्तराची वाट पाहत आहोत.</div>`;
+      }
+      return `<div class="status-tile ${tileCls(l.managerStatus)}">
+        <b>${l.name}</b> (${fmtDateFull(l.fromDate)}) — ${l.reason}
+        ${coverRemark}
+        ${l.managerStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Manager','Approved')">Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Manager','Rejected')">Reject</button>`:badge(l.managerStatus)}
+      </div>`;
+    }).join('') || '<small>नाही.</small>';
+
     document.getElementById('mgrPermList').innerHTML = (res.perms || []).map(p => `<div class="status-tile ${tileCls(p.status)}"><b>${p.name}</b> (${fmtDateFull(p.date)}) — Witness: ${p.witnessName}<br>${p.status==='Pending'?`<button class="ok" onclick="actPerm('${p.permId}','Approved')">Approve</button> <button class="danger" onclick="actPerm('${p.permId}','Rejected')">Reject</button>`:badge(p.status)}</div>`).join('') || '<small>नाही.</small>';
     const pendC = (res.carVerifies || []).filter(c => c.mgrDecision === 'Pending');
     if (pendC.length) {
@@ -818,7 +837,10 @@
     const cov = document.getElementById('coverStaffSelect').value.split('|');
     const swapDates = Array.from(document.querySelectorAll('input[name="swapChk"]:checked')).map(c => c.value);
     document.getElementById('conflictModal').classList.add('hidden');
-    apiCall({ action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, fromDate: document.getElementById('reqFromDate').value, toDate: document.getElementById('reqToDate').value, reason: document.getElementById('reqLeaveReason').value.trim(), adjustWeekOff: document.getElementById('chkSwap').checked, swapWorkDates: swapDates, coverEmpId: cov[0], coverStaff: cov[1] }).then(() => initAfterLogin());
+    apiCall({ action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, fromDate: document.getElementById('reqFromDate').value, toDate: document.getElementById('reqToDate').value, reason: document.getElementById('reqLeaveReason').value.trim(), adjustWeekOff: document.getElementById('chkSwap').checked, swapWorkDates: swapDates, coverEmpId: cov[0], coverStaff: cov[1] }).then(r => {
+      alert(r.message || 'तुमची रिक्वेस्ट सबमिट झाली आहे, कृपया HR ला कॉल करा!');
+      initAfterLogin();
+    });
   }
 
   async function sendLateInfo() { const r = await apiCall({ action: 'submitLate', empId: currentUser.empId, name: currentUser.name }); if (r.waText) window.open('https://wa.me/?text=' + encodeURIComponent(r.waText), '_blank'); initAfterLogin(); }
@@ -848,7 +870,21 @@
   }
   async function updateCell(empId, name, day, val) { await apiCall({ action: 'saveGridCell', monthStr: document.getElementById('gridMonth').value, empId, name, day, code: val }); loadGridData(); }
 
-  function renderAdminLeaves(list) { document.getElementById('hrLeaveList').innerHTML = (list || []).map(l => `<div class="status-tile ${tileCls(l.finalStatus)}"><b>${l.name}</b> (${fmtDateFull(l.fromDate)}) — ${l.reason}<br>Mgr/HR: ${badge(l.managerStatus)} | Admin: ${badge(l.hrStatus)}<br>${l.hrStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Admin','Approved')">Admin Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>`:''}</div>`).join('') || '<small>नाही.</small>'; }
+  function renderAdminLeaves(list) {
+    document.getElementById('hrLeaveList').innerHTML = (list || []).map(l => {
+      let coverRemark = '';
+      if (l.coverStaff && l.coverStaff !== 'None') {
+        if (l.coverStatus === 'Yes') coverRemark = `<div style="color:#166534; font-weight:700; margin:4px 0;">✔ ${l.coverStaff} (Week Off) यायला तयार आहे.</div>`;
+        else if (l.coverStatus === 'No') coverRemark = `<div style="color:#dc2626; font-weight:700; margin:4px 0;">✖ ${l.coverStaff} (Week Off) यांनी यायला नकार दिला आहे!</div>`;
+      }
+      return `<div class="status-tile ${tileCls(l.finalStatus)}">
+        <b>${l.name}</b> (${fmtDateFull(l.fromDate)}) — ${l.reason}
+        ${coverRemark}
+        Mgr/HR: ${badge(l.managerStatus)} | Admin: ${badge(l.hrStatus)}<br>
+        ${l.hrStatus==='Pending'?`<button class="ok" onclick="actLeave('${l.reqId}','Admin','Approved')">Admin Approve</button> <button class="danger" onclick="actLeave('${l.reqId}','Admin','Rejected')">Reject</button>`:''}
+      </div>`;
+    }).join('') || '<small>नाही.</small>';
+  }
   function renderAdminPerms(list) { document.getElementById('adminPermList').innerHTML = (list || []).map(p => `<div class="status-tile ${tileCls(p.status)}"><b>${p.name}</b> (${fmtDateFull(p.date)}) — ${badge(p.status)}</div>`).join('') || '<small>नाही.</small>'; }
 
   function renderSalaryTable(data) {
