@@ -1,13 +1,14 @@
 {
   "name": "Gajanan Sales",
   "short_name": "GS App",
+  "description": "Gajanan Sales Internal App",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0056b3",
   "icons": [
     {
-      "src": "logo.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/1828/1828673.png",
       "sizes": "512x512",
       "type": "image/png"
     }
