@@ -42,7 +42,6 @@
     .hero-greet small { font-size: 12px; opacity: 0.9; display: block; font-weight: 500; }
     .hero-greet h1 { margin: 2px 0; font-size: 20px; font-weight: 800; letter-spacing: -0.2px; }
     .hero-greet .emp-id { font-size: 11px; opacity: 0.9; font-weight: 600; }
-    /* Point 13 & 14: No border on Sun/Moon/Weather icon */
     .hero-sun { font-size: 40px; line-height: 1; background: none; border: none; padding: 0; }
 
     .drawer-backdrop {
@@ -104,7 +103,6 @@
     .nav-btn { background: transparent; color: var(--muted); border: none; padding: 4px 6px; font-size: 10.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; box-shadow: none; min-height: auto; }
     .nav-btn.active { color: var(--primary); }
 
-    /* Point 5: Modern Branch Board Cards */
     .board-branch-card { background: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(15,23,42,0.06); }
     .board-branch-hdr { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: #fff; padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
     .staff-board-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-top: 1px solid #f1f5f9; gap: 8px; }
@@ -116,7 +114,6 @@
     .pill-red { background: #fee2e2; color: #991b1b; }
     .sbr-tom { font-size: 10.5px; color: #475569; font-weight: 600; margin-left: 4px; }
 
-    /* Point 5: Attendance Calendar */
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; margin-top: 8px; }
     .cal-day { padding: 7px 0; border-radius: 50%; font-size: 12px; font-weight: 700; border: 2px solid transparent; cursor: pointer; }
     .cal-green { border-color: #22c55e; color: #166534; background: #dcfce7; }
@@ -124,7 +121,6 @@
     .cal-red { border-color: #ef4444; color: #991b1b; background: #fee2e2; }
     .cal-blue { border-color: #6366f1; color: #3730a3; background: #e0e7ff; }
 
-    /* Point 3 & 4: Selfie Gallery */
     .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
     .photo-card { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; font-size: 11px; }
     .photo-card img { width: 100%; height: 140px; object-fit: cover; display: block; cursor: pointer; }
@@ -251,7 +247,6 @@
 <!-- ================= STAFF VIEW ================= -->
 <div id="staffView" class="container hidden">
   <div id="stTabHome">
-    <!-- Point 11: उशीर होईल Status Badge -->
     <div id="lateStatusBadge" class="status-tile tile-pending hidden" style="font-weight:700;"></div>
 
     <div id="selfieCard" class="card">
@@ -259,7 +254,6 @@
         <h3 style="margin:0;">Let's get to work!</h3>
         <span id="gpsBadge" class="badge badge-yellow">📍 GPS Ready</span>
       </div>
-      <!-- Point 9: Only Camera -->
       <input type="file" id="selfieInput" accept="image/*" capture="user" class="hidden" onchange="onCameraFilePicked()">
       <div id="selfieUploadBox">
         <button type="button" class="ok" style="width:100%; margin-bottom:10px;" onclick="openCameraNow('IN')">📸 Check-in सेल्फी काढा</button>
@@ -272,7 +266,6 @@
       </div>
       <div id="selfieDoneBox" class="hidden status-tile tile-approved" style="font-weight:700;"></div>
 
-      <!-- Point 2: Check-out Selfie -->
       <div id="checkoutBox" class="hidden" style="margin-top:8px;">
         <button type="button" class="sec" style="width:100%;" onclick="openCameraNow('OUT')">🌇 Check-out सेल्फी काढा</button>
         <button type="button" id="uploadOutBtn" class="hidden ok" style="width:100%; margin-top:8px;" onclick="compressAndUploadSelfie('OUT')">Check-out अपलोड करा</button>
@@ -294,7 +287,6 @@
       <button type="button" id="lateBtn" class="sec" style="width:100%;" onclick="sendLateInfo()">आज उशीर होईल</button>
     </div>
 
-    <!-- Point 6: Week Off Work Button -->
     <div id="woWorkCard" class="card hidden">
       <button type="button" class="ok" style="width:100%;" onclick="submitWoWork()">उद्या Week Off आहे, पण मी येणार आहे</button>
     </div>
@@ -341,7 +333,6 @@
       <div id="staffFineList" style="margin-top:8px; font-size:12px;"></div>
       <div id="staffDailyGrid" class="grid-wrap" style="margin-top:10px;"></div>
     </div>
-    <!-- Point 4: Staff's own Selfie Photos -->
     <div class="card"><h3>माझे सेल्फी फोटो</h3><div id="staffSelfieGallery" class="photo-grid"></div></div>
   </div>
 
@@ -533,7 +524,6 @@
     return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()} [${map[d.toLocaleDateString('en-US',{weekday:'long'})]}]`;
   }
 
-  // Point 14: Moon Phase Emoji Calculator
   function getMoonPhaseEmoji() {
     const knownNewMoon = new Date('2025-01-29T12:36:00Z').getTime();
     const cycle = 29.53058867;
@@ -542,7 +532,6 @@
     return phases[Math.floor((age / cycle) * 8) % 8];
   }
 
-  // Point 15: Live Weather Icon via Open-Meteo
   async function updateLiveSkyIcon(lat, lng) {
     const hr = new Date().getHours();
     const el = document.getElementById('greetIcon');
@@ -566,7 +555,6 @@
     return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
   }
 
-  // Point 19: Multi-Branch Nearest GPS Finder
   function findNearestBranch(lat, lng) {
     let best = { name: currentUser.branch, dist: 999999, radius: 150 };
     Object.keys(branchGpsMap || {}).forEach(br => {
@@ -630,7 +618,6 @@
     getLiveGPS().then(g => { if (g) updateLiveSkyIcon(g.lat, g.lng); });
   }
 
-  // Point 1: Active Tab Persistence
   function showStaffTab(id, btn) {
     ['stTabHome','stTabLeave','stTabReport','stTabGriev','stTabProfile'].forEach(t => document.getElementById(t).classList.add('hidden'));
     document.getElementById(id).classList.remove('hidden');
@@ -731,7 +718,7 @@
     }
   }
 
-  // From Date = To Date Sync + Validation
+  // Updated: आजची तारीख ब्लॉक | उद्यासाठीच "२ दिवस आधी req टाकत जा" मेसेज | २+ दिवसांसाठी मेसेज बंद
   function onLeaveDateChange() {
     const fEl = document.getElementById('reqFromDate');
     const tEl = document.getElementById('reqToDate');
@@ -743,15 +730,23 @@
     const btn = document.getElementById('leaveSubmitBtn');
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const diffDays = Math.round((new Date(f + 'T00:00:00') - today) / 86400000);
-    const nowMins = new Date().getHours() * 60 + new Date().getMinutes();
-    if (diffDays === 0 && nowMins >= 570) {
-      warn.className = 'status-tile tile-rejected'; warn.classList.remove('hidden');
-      warn.innerText = 'आज सकाळी 09:30 नंतर आजच्या तारखेची सुट्टीची रिक्वेस्ट पाठवता येत नाही.'; btn.disabled = true;
-    } else if (diffDays < 2) {
-      warn.className = 'status-tile tile-pending'; warn.classList.remove('hidden');
-      warn.innerText = 'Leave application 2 दिवस आधी करत जा. तरीही महत्त्वाचे काम असेल तर req पाठवा आणि HR ला कॉल करा.'; btn.disabled = false;
-    } else { warn.classList.add('hidden'); btn.disabled = false; }
+
+    if (diffDays <= 0) {
+      warn.className = 'status-tile tile-rejected';
+      warn.classList.remove('hidden');
+      warn.innerText = 'आजच्या किंवा मागील तारखेची सुट्टीची रिक्वेस्ट पाठवता येत नाही.';
+      btn.disabled = true;
+    } else if (diffDays === 1) {
+      warn.className = 'status-tile tile-pending';
+      warn.classList.remove('hidden');
+      warn.innerText = '२ दिवस आधी req टाकत जा. तरीही महत्त्वाचे काम असेल तर req पाठवा आणि HR ला कॉल करा.';
+      btn.disabled = false;
+    } else {
+      warn.classList.add('hidden');
+      btn.disabled = false;
+    }
   }
+
   function validateToDate() {
     const fEl = document.getElementById('reqFromDate'), tEl = document.getElementById('reqToDate');
     if (fEl.value && tEl.value && tEl.value < fEl.value) { alert('To Date ही From Date पेक्षा आधीची असू शकत नाही!'); tEl.value = fEl.value; }
@@ -824,7 +819,6 @@
     const permApproved = res.todayPerm && res.todayPerm.status === 'Approved';
     const hr = new Date().getHours();
 
-    // Point 8 & 11: Late card hide after submit OR after Check-in selfie
     const lBadge = document.getElementById('lateStatusBadge');
     const lateCard = document.getElementById('lateCard');
     if (res.myLateToday || res.myLateTom) {
@@ -841,7 +835,6 @@
       document.getElementById('lateBtn').innerText = hr >= 17 ? (uCnt < 2 ? `उद्या उशीर होईल (${uCnt}/2)` : 'उद्या उशीर होईल') : (uCnt < 2 ? `आज उशीर होईल (${uCnt}/2)` : 'आज उशीर होईल');
     }
 
-    // Point 6: Tomorrow Week Off Work
     const tomDay = new Date(Date.now() + 86400000).toLocaleDateString('en-US', { weekday: 'long' });
     document.getElementById('woWorkCard').classList.toggle('hidden', currentUser.weekOff !== tomDay || res.myWoWorkTom);
 
@@ -865,14 +858,12 @@
     const peers = (res.activeEmps || []).filter(e => e.role === 'Staff' && e.empId !== currentUser.empId);
     document.getElementById('permWitness').innerHTML = peers.map(e => `<option value="${e.empId}|${e.name}">${e.name}</option>`).join('');
 
-    // Point 9: Profile DOB + Company Name
     const freshMe = (res.activeEmps || []).find(e => e.empId === currentUser.empId);
     if (freshMe) { currentUser = { ...currentUser, ...freshMe }; localStorage.setItem('gs_user_session', JSON.stringify(currentUser)); }
     const coTxt = currentUser.payrollType === 'Company' && currentUser.companyName ? `<br>🏢 Company: <b>${currentUser.companyName}</b>` : '';
     document.getElementById('profDob').value = currentUser.dob || '';
     document.getElementById('profInfo').innerHTML = `<h3 style="margin:0;">${currentUser.name}</h3><div style="margin:8px 0; display:inline-block; background:#fff1f2; color:#be123c; border:1px solid #fecdd3; padding:6px 14px; border-radius:999px; font-weight:700; font-size:13px;">Week Off: ${currentUser.weekOff}</div><p style="margin:4px 0; color:#64748b; font-size:13px;">Branch: <b>${currentUser.branch}</b> | DOB: <b>${fmtDateFull(currentUser.dob)}</b>${coTxt}</p>`;
 
-    // Incoming Requests (Point 10: Branchwise Swap Message)
     const incL = (res.leaves || []).filter(l => l.coverEmpId === currentUser.empId && l.coverStatus === 'Pending');
     const incP = (res.perms || []).filter(p => p.witnessEmpId === currentUser.empId && p.witnessReply === 'Pending');
     const incC = (res.carVerifies || []).filter(c => c.targetEmpId === currentUser.empId && c.targetReply === 'Pending');
@@ -970,7 +961,6 @@
   async function replyWitness(btn, permId, reply) { btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true); const r = await apiCall({ action: 'witnessPhotoPerm', permId, reply }, 'Witness उत्तर सेव्ह होत आहे...'); if (r.message) alert(r.message); document.getElementById('tile_' + permId)?.remove(); initAfterLogin(true); }
   async function replyCar(btn, cId, reply) { btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true); const r = await apiCall({ action: 'replyCarVerify', cId, reply }, 'उत्तर सेव्ह होत आहे...'); alert(r.message); document.getElementById('tile_' + cId)?.remove(); initAfterLogin(true); }
 
-  // Point 5: Modern Branch Board Card Layout
   function renderBoard(containerId, board) {
     const el = document.getElementById(containerId);
     const grouped = {};
@@ -1069,12 +1059,34 @@
     document.getElementById('conflictModal').classList.remove('hidden');
   }
 
+  // Updated: आजची तारीख ब्लॉक | उद्यासाठीच "२ दिवस आधी req टाकत जा" मेसेज | २+ दिवसांसाठी मेसेज बंद
   async function confirmLeaveSubmit() {
+    const f = document.getElementById('reqFromDate').value;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const diffDays = Math.round((new Date(f + 'T00:00:00') - today) / 86400000);
+
+    if (diffDays <= 0) {
+      document.getElementById('conflictModal').classList.add('hidden');
+      return alert('आजच्या किंवा मागील तारखेची सुट्टीची रिक्वेस्ट पाठवता येत नाही!');
+    }
+
     const cov = (document.getElementById('coverStaffSelect').value || 'None|None').split('|');
     const swapDates = Array.from(document.querySelectorAll('input[name="swapChk"]:checked')).map(c => c.value);
     document.getElementById('conflictModal').classList.add('hidden');
-    alert('तुमचे लीव एप्लीकेशन HR कडे पाठवले आहे. लीव एप्लीकेशन २ दिवस आधी करत जा.');
-    const r = await apiCall({ action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch, fromDate: document.getElementById('reqFromDate').value, toDate: document.getElementById('reqToDate').value, reason: document.getElementById('reqLeaveReason').value.trim(), adjustWeekOff: document.getElementById('chkSwap').checked, swapWorkDates: swapDates, coverEmpId: cov[0], coverStaff: cov[1] }, '');
+
+    if (diffDays === 1) {
+      alert('तुमचे लीव एप्लीकेशन HR कडे पाठवले आहे. लीव एप्लीकेशन २ दिवस आधी करत जा.');
+    } else {
+      alert('तुमचे लीव एप्लीकेशन HR कडे पाठवले आहे!');
+    }
+
+    const r = await apiCall({
+      action: 'submitLeave', empId: currentUser.empId, name: currentUser.name, branch: currentUser.branch,
+      fromDate: f, toDate: document.getElementById('reqToDate').value || f,
+      reason: document.getElementById('reqLeaveReason').value.trim(),
+      adjustWeekOff: document.getElementById('chkSwap').checked, swapWorkDates: swapDates,
+      coverEmpId: cov[0], coverStaff: cov[1]
+    }, '');
     if (r && r.success) { document.getElementById('reqLeaveReason').value = ''; initAfterLogin(true); }
   }
 
