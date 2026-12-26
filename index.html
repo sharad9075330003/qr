@@ -47,7 +47,6 @@
     .nav-btn { background:transparent; color:var(--muted); border:none; padding:4px 6px; font-size:10.5px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:3px; box-shadow:none; min-height:auto; }
     .nav-btn.active { color:var(--primary); }
 
-    /* Point 1: Calendar with Weekday & Today highlight + Legend */
     .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; margin-top:8px; }
     .cal-hdr { font-size:11px; font-weight:800; color:#64748b; padding-bottom:4px; }
     .cal-day { padding:8px 0; border-radius:50%; font-size:12px; font-weight:700; border:2px solid #e2e8f0; cursor:pointer; }
@@ -59,7 +58,6 @@
     .legend { display:flex; flex-wrap:wrap; gap:8px; font-size:11px; margin-top:10px; justify-content:center; }
     .leg-dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:3px; }
 
-    /* Point 2 & 3: Photo Grids + Red border for Late/Location mismatch */
     .photo-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
     .photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; }
     .photo-card { border:2px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#fff; font-size:11px; text-align:center; }
@@ -68,18 +66,16 @@
     .photo-meta { padding:5px 6px; }
     .photo-pending { height:125px; display:flex; align-items:center; justify-content:center; background:#f1f5f9; color:#64748b; font-weight:700; font-size:11px; }
 
-    /* Point 12: Separate Today & Tomorrow Color Boxes */
     .board-branch-card { background:#fff; border-radius:16px; overflow:hidden; margin-bottom:12px; border:1px solid #cbd5e1; }
     .board-branch-hdr { background:#1e293b; color:#fff; padding:9px 14px; display:flex; justify-content:space-between; font-size:13px; font-weight:800; }
     .staff-split-row { padding:10px 12px; border-top:1px solid #e2e8f0; }
     .split-boxes { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
     .day-box { padding:7px 9px; border-radius:10px; font-size:11px; font-weight:700; border:1px solid transparent; }
-    .box-today-g { background:#dcfce7; color:#166534; border-color:#86efac; }
-    .box-today-y { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
-    .box-today-r { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
-    .box-tom { background:#eff6ff; color:#1e40af; border-color:#93c5fd; }
+    .box-tom-red, .box-today-r { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
+    .box-tom-orange, .box-today-o { background:#ffedd5; color:#c2410c; border-color:#fdba74; }
+    .box-tom-blue { background:#eff6ff; color:#1e40af; border-color:#93c5fd; }
+    .box-tom-green, .box-today-g { background:#dcfce7; color:#166534; border-color:#86efac; }
 
-    /* Point 11: Professional Approval Cards */
     .appr-card { border:1px solid #e2e8f0; border-left:5px solid #e11d48; border-radius:12px; padding:12px; margin-bottom:10px; background:#fff; }
     .appr-head { display:flex; justify-content:space-between; align-items:center; font-weight:800; margin-bottom:4px; }
     .appr-meta { font-size:12px; color:#475569; margin-bottom:8px; }
@@ -115,7 +111,6 @@
   <button class="drawer-item" onclick="closeDrawer(); doLogout();" style="color:#dc2626;">🚪 Logout</button>
 </div>
 
-<!-- Point 2: Image Modal with Close Button -->
 <div id="imgModal" class="modal-overlay hidden" onclick="this.classList.add('hidden')">
   <div class="modal-box" style="text-align:center; padding:10px;" onclick="event.stopPropagation()">
     <button type="button" class="danger" style="position:absolute; top:10px; right:10px; min-height:30px; padding:4px 10px;" onclick="document.getElementById('imgModal').classList.add('hidden')">✕ Close</button>
@@ -123,7 +118,6 @@
   </div>
 </div>
 
-<!-- Point 1: Day Log Modal with Close Button -->
 <div id="dayLogModal" class="modal-overlay hidden" onclick="this.classList.add('hidden')">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -136,7 +130,7 @@
 
 <div id="conflictModal" class="modal-overlay hidden">
   <div class="modal-box" onclick="event.stopPropagation()">
-    <h3 style="margin-top:0; color:#e11d48;">Branchwise Week Off तपासा</h3>
+    <h3 style="margin-top:0; color:#e11d48;">Branchwise Week Off व S1/S2 तपासा</h3>
     <div id="conflictDetails" style="font-size:12px; margin-bottom:10px;"></div>
     <select id="coverStaffSelect" style="margin:6px 0 12px;"></select>
     <div style="display:flex; gap:8px; justify-content:flex-end;">
@@ -186,7 +180,6 @@
       </div>
       <div id="selfieDoneBox" class="hidden status-tile tile-approved" style="font-weight:700;"></div>
 
-      <!-- Point 13: Check-out restricted before 8 PM without HR Approval -->
       <div id="checkoutBox" class="hidden" style="margin-top:8px;">
         <button type="button" class="sec" style="width:100%;" onclick="handleCheckoutClick()">🌇 Check-out सेल्फी काढा</button>
         <button type="button" id="uploadOutBtn" class="hidden ok" style="width:100%; margin-top:8px;" onclick="compressAndUploadSelfie('OUT')">Check-out अपलोड करा</button>
@@ -216,6 +209,10 @@
         <div><small>To Date:</small><input type="date" id="reqToDate" onchange="validateToDate()"></div>
         <input type="text" id="reqLeaveReason" placeholder="कारण लिहा">
       </div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; margin-bottom:8px;">
+        <input type="checkbox" id="chkSwap" style="width:auto;" onchange="toggleNext3WeekOffs()"> Week Off ला येणार आहे (सुट्टी Week Off मध्ये adjust करणार आहे)
+      </label>
+      <div id="swapDatesContainer" class="hidden" style="background:#fff1f2; border:1px solid #fecdd3; padding:10px; border-radius:12px; margin-bottom:10px;"></div>
       <button type="button" id="leaveSubmitBtn" style="width:100%;" onclick="openConflictPopup()">पुढे पाठवा</button>
     </div>
     <div class="card"><h3>माझे Leave Status</h3><div id="staffLeaveQuick"></div></div>
@@ -226,7 +223,6 @@
       <h3>माझे हजेरी कॅलेंडर</h3>
       <div id="staffSummary"></div>
       <div id="staffCalGrid" class="cal-grid"></div>
-      <!-- Point 1: Legend -->
       <div class="legend">
         <span><i class="leg-dot" style="background:#22c55e;"></i>Present</span>
         <span><i class="leg-dot" style="background:#f59e0b;"></i>Late</span>
@@ -234,7 +230,6 @@
         <span><i class="leg-dot" style="background:#6366f1;"></i>Week Off</span>
       </div>
     </div>
-    <!-- Point 2: Last 2 days photos + older button -->
     <div class="card">
       <h3>माझे सेल्फी फोटो (Right: In | Left: Out)</h3>
       <div id="staffRecentPhotos"></div>
@@ -274,7 +269,6 @@
     <div id="mgrTickCard" class="card hidden"><h3>दैनिक हजेरी (ब्रांच निवडा)</h3><div id="mgrTickBox"></div></div>
   </div>
 
-  <!-- Point 3: Separate Check-in & Check-out Grids + Red Border + Pending + Backdated toggle -->
   <div id="mgrTabPhotos" class="hidden">
     <div class="card"><h3>आजचे Check-in फोटो</h3><div id="mgrInGrid" class="photo-grid"></div></div>
     <div class="card"><h3>आजचे Check-out फोटो</h3><div id="mgrOutGrid" class="photo-grid"></div></div>
@@ -284,7 +278,6 @@
     </div>
   </div>
 
-  <!-- Point 11: Professional Approvals Tab -->
   <div id="mgrTabApprovals" class="hidden">
     <div class="card"><h3>लवकर Check-out परवानगी</h3><div id="mgrEarlyOutList"></div></div>
     <div class="card"><h3>सुट्टी मंजुरी (HR)</h3><div id="mgrLeaveList"></div></div>
@@ -364,7 +357,6 @@
     finally { if (loaderText) hideLoader(); }
   }
 
-  // Point 9 & 10: Employee ID + Category (Salesman S1/S2)
   function getRoleBadgeText(u) {
     if (u.role === 'Manager') return 'HR';
     if (u.role === 'Admin') return 'Admin';
@@ -430,25 +422,27 @@
     }
   }
 
-  // Point 12: Separate Today & Tomorrow Color Boxes
   function renderBoard(elId, board) {
     const grouped = {};
     (board || []).forEach(b => { const br = String(b.branch || 'Other').trim(); if (!grouped[br]) grouped[br] = []; grouped[br].push(b); });
     document.getElementById(elId).innerHTML = Object.keys(grouped).map(br => `
       <div class="board-branch-card">
         <div class="board-branch-hdr"><span>📍 ${br.toUpperCase()}</span><span>${grouped[br].length} Staff</span></div>
-        ${grouped[br].map(b => `
+        ${grouped[br].map(b => {
+          const tCls = b.today.color === 'green' ? 'box-today-g' : (b.today.color === 'orange' || b.today.color === 'yellow' ? 'box-today-o' : 'box-today-r');
+          const mCls = b.tomorrow.color === 'red' ? 'box-tom-red' : (b.tomorrow.color === 'orange' || b.tomorrow.color === 'yellow' ? 'box-tom-orange' : (b.tomorrow.color === 'green' ? 'box-tom-green' : 'box-tom-blue'));
+          return `
           <div class="staff-split-row">
             <b>${b.name} ${b.category ? `<span class="badge badge-yellow">${b.category}</span>` : ''}</b>
             <div class="split-boxes">
-              <div class="day-box box-today-${b.today.color[0]}">आज:<br>${b.today.label}</div>
-              <div class="day-box box-tom">उद्या:<br>${b.tomorrow.label}</div>
+              <div class="day-box ${tCls}">आज:<br>${b.today.label}</div>
+              <div class="day-box ${mCls}">उद्या:<br>${b.tomorrow.label}</div>
             </div>
-          </div>`).join('')}
+          </div>`;
+        }).join('')}
       </div>`).join('') || 'डेटा नाही.';
   }
 
-  // Point 3: Separate Check-in & Check-out Grids + Red Border (Late / GPS > 150m) + Pending
   function isPhotoRedAlert(p) {
     if (!p) return false;
     const isLate = String(p.status || '').includes('Late');
@@ -475,7 +469,6 @@
     }
   }
 
-  // Point 5: HR selects today's branch for Sharad / Anna
   function renderMgrTicks(list) {
     const c = document.getElementById('mgrTickCard');
     if (!list || !list.length) return c.classList.add('hidden');
@@ -496,7 +489,6 @@
     alert(r.message); initAfterLogin(true);
   }
 
-  // Point 7: HR Week Off Decision
   function renderMgrWeekOffs(list) {
     const c = document.getElementById('mgrWeekOffCard');
     if (!list || !list.length) return c.classList.add('hidden');
@@ -519,7 +511,7 @@
       ${eo.status==='Pending' ? `<div class="appr-actions"><button type="button" class="ok" onclick="actEarly('${eo.eId}','Approved')">Approve</button><button type="button" class="danger" onclick="actEarly('${eo.eId}','Rejected')">Reject</button></div>` : ''}</div>`).join('') || 'विनंती नाही.';
     document.getElementById('mgrLeaveList').innerHTML = (res.leaves || []).map(l => `
       <div class="appr-card"><div class="appr-head"><span>${l.name}</span><span class="badge badge-yellow">${l.managerStatus}</span></div>
-      <div class="appr-meta">${l.fromDate} • ${l.reason}</div>
+      <div class="appr-meta">${l.fromDate} • ${l.reason}${l.swapWorkDates ? `<br>Swap WO: ${l.swapWorkDates}` : ''}</div>
       ${l.managerStatus==='Pending' ? `<div class="appr-actions"><button type="button" class="ok" onclick="actLeave('${l.reqId}','Manager','Approved')">Approve</button><button type="button" class="danger" onclick="actLeave('${l.reqId}','Manager','Rejected')">Reject</button></div>` : ''}</div>`).join('') || 'विनंती नाही.';
     document.getElementById('mgrPermList').innerHTML = (res.perms || []).map(p => `
       <div class="appr-card"><div class="appr-head"><span>${p.name}</span><span class="badge badge-yellow">${p.status}</span></div>
@@ -558,7 +550,6 @@
     document.getElementById('profDob').value = currentUser.dob || '';
     document.getElementById('profInfo').innerHTML = `<h3>${currentUser.name}</h3><p style="font-size:12px;color:#64748b;">Employee ID: <b>${currentUser.empId}</b><br>Role: <b>${getRoleBadgeText(currentUser)}</b> | Branch: <b>${currentUser.branch}</b></p>`;
 
-    // Point 1: Calendar with Weekdays, Today highlight & Click for Day Log Popup
     if (res.monthData?.rows?.length) {
       const r = res.monthData.rows[0];
       document.getElementById('staffSummary').innerHTML = `<b>Present:</b> ${r.present} | <b>Absent:</b> ${r.absent} | <b style="color:#dc2626;">दंड:</b> ₹${r.totalFine}`;
@@ -576,7 +567,6 @@
       document.getElementById('staffCalGrid').innerHTML = ch;
     }
 
-    // Point 2: Last 2 days photos (Right: Check-in, Left: Check-out)
     function pairHtml(dateIso, label) {
       const dayLogs = (res.allSelfies || []).filter(l => l.date === dateIso);
       const pOut = dayLogs.find(l => l.type === 'OUT'), pIn = dayLogs.find(l => (l.type||'IN') === 'IN');
@@ -611,7 +601,6 @@
     document.getElementById('dayLogModal').classList.remove('hidden');
   }
 
-  // Point 13: Early Checkout Check (Before 20:00)
   async function handleCheckoutClick() {
     const hr = new Date().getHours();
     if (hr < 20 && !(cache?.myEarlyOut && cache.myEarlyOut.status === 'Approved')) {
@@ -665,25 +654,88 @@
   }
   function validateToDate() { const f=document.getElementById('reqFromDate'), t=document.getElementById('reqToDate'); if(t.value<f.value) t.value=f.value; }
 
+  function toggleNext3WeekOffs() {
+    const chk = document.getElementById('chkSwap').checked;
+    const box = document.getElementById('swapDatesContainer');
+    box.classList.toggle('hidden', !chk);
+    if (!chk) { box.innerHTML = ''; return; }
+
+    const dt = new Date(); dt.setDate(dt.getDate() + 1);
+    let found = 0;
+    let h = `<div style="font-size:12px; font-weight:800; margin-bottom:6px;">पुढील ३ Week Off पैकी कोणत्या Week Off ला येणार आहे ते टिक करा:</div>`;
+    while (found < 3) {
+      if (dt.toLocaleDateString('en-US', { weekday: 'long' }) === currentUser.weekOff) {
+        const iso = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+        h += `<label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; margin-bottom:4px;">
+          <input type="checkbox" name="swapChk" value="${iso}" style="width:auto;"> ${iso} (${currentUser.weekOff})
+        </label>`;
+        found++;
+      }
+      dt.setDate(dt.getDate() + 1);
+    }
+    box.innerHTML = h;
+  }
+
   async function openConflictPopup() {
     const f = document.getElementById('reqFromDate').value, t = document.getElementById('reqToDate').value || f;
     const reason = document.getElementById('reqLeaveReason').value.trim();
     if (!f || !reason) return alert('तारीख आणि कारण लिहा!');
-    const res = await apiCall({ action:'checkLeaveConflicts', branch:currentUser.branch, fromDate:f, toDate:t, empId:currentUser.empId }, 'तपासत आहे...');
+
+    const res = await apiCall({ action:'checkLeaveConflicts', branch:currentUser.branch, fromDate:f, toDate:t, empId:currentUser.empId }, 'Branchwise S1/S2 तपासत आहे...');
     const opts = [];
-    document.getElementById('conflictDetails').innerHTML = res.data.map(c => {
-      c.weekOffStaff.forEach(s => { if(!opts.find(o=>o.empId===s.empId)) opts.push(s); });
-      const clashTxt = c.catClash?.length ? `<div style="color:#dc2626;font-weight:700;">⚠️ S1/S2 Clash: ${c.catClash.join(', ')}</div>` : '';
-      return `<div><b>${c.displayDate}:</b> ${c.weekOffStaff.map(s=>`${s.name} (${s.branch})`).join(', ')||'नाही'}${clashTxt}</div>`;
+    document.getElementById('conflictDetails').innerHTML = (res.data || []).map(c => {
+      const woByBr = {};
+      (c.weekOffStaff || []).forEach(s => {
+        if (!opts.find(o => o.empId === s.empId)) opts.push(s);
+        if (!woByBr[s.branch]) woByBr[s.branch] = [];
+        woByBr[s.branch].push(`${s.name}${s.category ? ' (' + s.category + ')' : ''}`);
+      });
+
+      const woHtml = Object.keys(woByBr).length
+        ? Object.keys(woByBr).map(br => `<div>• <b>${br} (Week Off):</b> ${woByBr[br].join(', ')}</div>`).join('')
+        : `<div>कोणाचाही Week Off नाही.</div>`;
+
+      const absHtml = (c.absentStaff || []).length
+        ? `<div style="margin-top:4px;"><b>सुट्टीवर / Absent:</b> ${c.absentStaff.map(a => `${a.name} (${a.branch}${a.category ? ' - ' + a.category : ''})`).join(', ')}</div>`
+        : '';
+
+      const clashHtml = (c.catClash || []).length
+        ? `<div style="margin-top:6px; padding:8px; background:#fee2e2; color:#991b1b; border-radius:8px; font-weight:700;">
+            ⚠️ आठवण: तुमच्या ब्रांचमधील समान कॅटेगरी (${c.myCat}) चे स्टाफ:<br>${c.catClash.join('<br>')}<br>
+            एकाच दिवशी २ ${c.myCat} ला सुट्टी शक्यतो दिली जात नाही.
+          </div>`
+        : '';
+
+      return `<div style="padding:8px; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:8px;">
+        <div style="font-weight:800; color:#1e293b; margin-bottom:4px;">📅 ${c.displayDate}</div>
+        ${woHtml}${absHtml}${clashHtml}
+      </div>`;
     }).join('');
-    document.getElementById('coverStaffSelect').innerHTML = opts.length ? opts.map(o=>`<option value="${o.empId}|${o.name}">${o.name} (${o.branch})</option>`).join('') : `<option value="None|None">कोणी नाही</option>`;
+
+    document.getElementById('coverStaffSelect').innerHTML = opts.length
+      ? opts.map(o => `<option value="${o.empId}|${o.name}">${o.name} (${o.branch}${o.category ? ' - ' + o.category : ''})</option>`).join('')
+      : `<option value="None|None">कोणी नाही</option>`;
+
     document.getElementById('conflictModal').classList.remove('hidden');
   }
 
   async function confirmLeaveSubmit() {
     const cov = (document.getElementById('coverStaffSelect').value||'None|None').split('|');
+    const swapDates = Array.from(document.querySelectorAll('input[name="swapChk"]:checked')).map(c => c.value);
     document.getElementById('conflictModal').classList.add('hidden');
-    const r = await apiCall({ action:'submitLeave', empId:currentUser.empId, name:currentUser.name, branch:currentUser.branch, fromDate:document.getElementById('reqFromDate').value, toDate:document.getElementById('reqToDate').value, reason:document.getElementById('reqLeaveReason').value.trim(), coverEmpId:cov[0], coverStaff:cov[1] }, 'पाठवत आहे...');
+    const r = await apiCall({
+      action:'submitLeave',
+      empId:currentUser.empId,
+      name:currentUser.name,
+      branch:currentUser.branch,
+      fromDate:document.getElementById('reqFromDate').value,
+      toDate:document.getElementById('reqToDate').value,
+      reason:document.getElementById('reqLeaveReason').value.trim(),
+      adjustWeekOff:document.getElementById('chkSwap').checked,
+      swapWorkDates:swapDates,
+      coverEmpId:cov[0],
+      coverStaff:cov[1]
+    }, 'पाठवत आहे...');
     alert(r.message); initAfterLogin(true);
   }
 
