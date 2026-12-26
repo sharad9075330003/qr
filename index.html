@@ -645,15 +645,16 @@
   }
 
   function onLeaveDateChange() {
-    const f = document.getElementById('reqFromDate').value, tEl = document.getElementById('reqToDate');
-    if (!f) return; tEl.value = f; tEl.min = f;
-    const today = new Date(); today.setHours(0,0,0,0);
-    const diff = Math.round((new Date(f+'T00:00:00') - today) / 86400000);
-    const w = document.getElementById('leaveWarningBox'), btn = document.getElementById('leaveSubmitBtn');
-    if (diff <= 0) { w.className='status-tile tile-rejected'; w.classList.remove('hidden'); w.innerText='आजच्या किंवा मागील तारखेची सुट्टीची विनंती पाठवता येत नाही.'; btn.disabled=true; }
-    else if (diff === 1) { w.className='status-tile tile-pending'; w.classList.remove('hidden'); w.innerText='२ दिवस आधी req टाकत जा.'; btn.disabled=false; }
-    else { w.classList.add('hidden'); btn.disabled=false; }
+    const f = document.getElementById('reqFromDate').value;
+    const tEl = document.getElementById('reqToDate');
+    if (!f) return;
+    tEl.value = f;
+    tEl.min = f;
+    document.getElementById('leaveWarningBox').classList.add('hidden');
+    document.getElementById('leaveSubmitBtn').disabled = false;
   }
+
+  
   function validateToDate() { const f=document.getElementById('reqFromDate'), t=document.getElementById('reqToDate'); if(t.value<f.value) t.value=f.value; }
 
   function toggleNext3WeekOffs() {
@@ -679,9 +680,20 @@
   }
 
   async function openConflictPopup() {
-    const f = document.getElementById('reqFromDate').value, t = document.getElementById('reqToDate').value || f;
+    const f = document.getElementById('reqFromDate').value;
+    const t = document.getElementById('reqToDate').value || f;
     const reason = document.getElementById('reqLeaveReason').value.trim();
     if (!f || !reason) return alert('तारीख आणि कारण लिहा!');
+
+    const now = new Date();
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const diffDays = Math.round((new Date(f + 'T00:00:00') - today) / 86400000);
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+
+    if (diffDays < 0) return alert('मागील तारखेची सुट्टीची रिक्वेस्ट पाठवता येत नाही!');
+    if (diffDays === 0 && nowMins >= 570) {
+      return alert('आजच्या दिवशी सकाळी 09:30 नंतर apply होत नाही!');
+    }
 
     const res = await apiCall({ action:'checkLeaveConflicts', branch:currentUser.branch, fromDate:f, toDate:t, empId:currentUser.empId }, 'Branchwise S1/S2 तपासत आहे...');
     const opts = [];
