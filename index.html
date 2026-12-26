@@ -726,9 +726,10 @@
       </div>`;
     }).join('');
 
-    document.getElementById('coverStaffSelect').innerHTML = opts.length
-      ? opts.map(o => `<option value="${o.empId}|${o.name}">${o.name} (${o.branch}${o.category ? ' - ' + o.category : ''})</option>`).join('')
-      : `<option value="None|None">कोणी नाही</option>`;
+        document.getElementById('coverStaffSelect').innerHTML =
+      `<option value="None|None">-- कोणीही नाही (थेट पाठवा) --</option>` +
+      opts.map(o => `<option value="${o.empId}|${o.name}">${o.name} (${o.branch}${o.category ? ' - ' + o.category : ''})</option>`).join('');
+
 
     document.getElementById('conflictModal').classList.remove('hidden');
   }
