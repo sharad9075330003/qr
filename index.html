@@ -112,17 +112,19 @@
   <img id="imgModalSrc" style="max-width:95%; max-height:90vh; border-radius:14px;">
 </div>
 
-<div id="conflictModal" class="modal-overlay hidden">
-  <div class="modal-box">
+<div id="conflictModal" class="modal-overlay hidden" style="z-index:500;">
+  <div class="modal-box" onclick="event.stopPropagation()">
     <h3 style="margin-top:0; color:#e11d48;">Branchwise Week Off तपासा</h3>
     <div id="conflictDetails" style="font-size:12px; margin-bottom:10px; max-height:200px; overflow-y:auto;"></div>
     <select id="coverStaffSelect" style="margin:6px 0 12px;"></select>
     <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button class="sec" onclick="document.getElementById('conflictModal').classList.add('hidden')">रद्द</button>
-      <button onclick="confirmLeaveSubmit()">पाठवा</button>
+      <button type="button" class="sec" onclick="document.getElementById('conflictModal').classList.add('hidden')">रद्द</button>
+      <button type="button" onclick="confirmLeaveSubmit()">पाठवा</button>
     </div>
   </div>
 </div>
+
+
 
 <div class="hero-header">
   <div class="hero-top">
@@ -193,8 +195,10 @@
     <div class="card">
       <h3>सुट्टीची विनंती</h3>
       <div class="form-grid">
-        <div><small>From Date:</small><input type="date" id="reqFromDate"></div>
-        <div><small>To Date:</small><input type="date" id="reqToDate"></div>
+                        <div><small>From Date:</small><input type="date" id="reqFromDate" onchange="syncLeaveDates()"></div>
+        <div><small>To Date:</small><input type="date" id="reqToDate" onchange="validateToDate()"></div>
+
+
         <input type="text" id="reqLeaveReason" placeholder="कारण लिहा">
       </div>
       <button style="width:100%;" onclick="openConflictPopup()">पुढे पाठवा</button>
@@ -581,6 +585,104 @@
   async function actLeave(reqId, role, decision) { const r = await apiCall({ action: 'processLeave', reqId, role, decision }, 'सेव्ह होत आहे...'); alert(r.message); initAfterLogin(true); }
   async function actPerm(id, decision) { const r = await apiCall({ action: 'processPhotoPerm', permId: id, decision }, 'सेव्ह होत आहे...'); alert(r.message); initAfterLogin(true); }
   async function shareDailyWAReport() { const r = await apiCall({ action: 'getDailyWAReport', dateStr: isoDate }, 'रिपोर्ट तयार होत आहे...'); if (r.success) window.open('https://wa.me/?text=' + encodeURIComponent(r.reportText), '_blank'); }
+  // === Leave Date Sync + Fast Local Cache + Conflict Modal Fix ===
+  function syncLeaveDates() {
+    const fEl = document.getElementById('reqFromDate');
+    const tEl = document.getElementById('reqToDate');
+    if (!fEl || !tEl || !fEl.value) return;
+    tEl.value = fEl.value;
+    tEl.min = fEl.value;
+  }
+
+  function validateToDate() {
+    const fEl = document.getElementById('reqFromDate');
+    const tEl = document.getElementById('reqToDate');
+    if (fEl.value && tEl.value && tEl.value < fEl.value) {
+      alert('To Date ही From Date पेक्षा आधीची असू शकत नाही!');
+      tEl.value = fEl.value;
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('gs_user_session');
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      updateGreetingHeader();
+      document.getElementById('loginView').classList.add('hidden');
+      const cachedBoot = localStorage.getItem('gs_boot_' + currentUser.empId);
+      if (cachedBoot) {
+        try {
+          const res = JSON.parse(cachedBoot);
+          cache = res; branchGpsMap = res.branchGps || {};
+          if (currentUser.role === 'Staff') {
+            document.getElementById('staffView').classList.remove('hidden');
+            setupStaffUI(res);
+          }
+        } catch (e) {}
+      }
+      initAfterLogin(true);
+    }
+    syncLeaveDates();
+  });
+
+  async function openConflictPopup() {
+    const f = document.getElementById('reqFromDate').value;
+    const t = document.getElementById('reqToDate').value || f;
+    const reason = document.getElementById('reqLeaveReason').value.trim();
+    if (!f || !reason) return alert('कृपया तारीख आणि कारण लिहा!');
+    if (t < f) {
+      document.getElementById('reqToDate').value = f;
+      return alert('To Date ही From Date पेक्षा आधीची असू शकत नाही!');
+    }
+
+    const localEmps = (cache && cache.activeEmps) ? cache.activeEmps : [];
+    const dayName = new Date(f + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long' });
+    const localWO = localEmps.filter(e => e.role === 'Staff' && e.empId !== currentUser.empId && e.weekOff === dayName);
+
+    document.getElementById('conflictDetails').innerHTML = localWO.length
+      ? `<div><b>${f} रोजी Week Off असलेले स्टाफ:</b> ${localWO.map(s => `${s.name} (${s.branch})`).join(', ')}</div>`
+      : `<div><b>${f}</b> रोजी कोणाचाही Week Off नाही.</div>`;
+
+    document.getElementById('coverStaffSelect').innerHTML = localWO.length
+      ? localWO.map(o => `<option value="${o.empId}|${o.name}">${o.name} (${o.branch})</option>`).join('')
+      : `<option value="None|None">कोणी नाही</option>`;
+
+    document.getElementById('conflictModal').classList.remove('hidden');
+  }
+
+  async function confirmLeaveSubmit() {
+    const selVal = document.getElementById('coverStaffSelect').value || 'None|None';
+    const cov = selVal.split('|');
+    const f = document.getElementById('reqFromDate').value;
+    const t = document.getElementById('reqToDate').value || f;
+    const reason = document.getElementById('reqLeaveReason').value.trim();
+
+    document.getElementById('conflictModal').classList.add('hidden');
+    alert('तुमचे लीव एप्लीकेशन HR कडे पाठवले जात आहे. लीव एप्लीकेशन २ दिवस आधी करत जा.');
+
+    const r = await apiCall({
+      action: 'submitLeave',
+      empId: currentUser.empId,
+      name: currentUser.name,
+      branch: currentUser.branch,
+      fromDate: f,
+      toDate: t,
+      reason: reason,
+      coverEmpId: cov[0],
+      coverStaff: cov[1]
+    }, '');
+
+    if (r && r.success) {
+      document.getElementById('reqLeaveReason').value = '';
+      initAfterLogin(true);
+    } else {
+      alert((r && r.message) ? r.message : 'सबमिट करताना अडचण आली.');
+    }
+  }
+
+
+
+  
 </script>
 </body>
 </html>
