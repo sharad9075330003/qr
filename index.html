@@ -727,7 +727,7 @@
     }).join('');
 
         document.getElementById('coverStaffSelect').innerHTML =
-      `<option value="None|None">-- कोणीही नाही (थेट पाठवा) --</option>` +
+      `<option value="None|None">--Select --</option>` +
       opts.map(o => `<option value="${o.empId}|${o.name}">${o.name} (${o.branch}${o.category ? ' - ' + o.category : ''})</option>`).join('');
 
 
